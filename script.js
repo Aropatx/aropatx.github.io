@@ -485,7 +485,7 @@
         </header>
         ${!query ? spotlight() : ''}
         <section class="catalog" aria-labelledby="catalog-title">
-          <h2 id="catalog-title">${esc(query ? t('results') : t('allApps'))}</h2>
+          <h2 class="sec-title" id="catalog-title">${esc(query ? t('results') : t('allApps'))}</h2>
           ${grid}
         </section>
       </section>`;
@@ -499,8 +499,8 @@
   function renderDistribution(app) {
     if (!app.distribution) return '';
     return `
-      <section class="block distribution">
-        <h2>${esc(tx(app.distribution.title))}</h2>
+      <section class="distribution">
+        <h2 class="card-title">${esc(tx(app.distribution.title))}</h2>
         ${app.distribution.paragraphs.map((paragraph) => `<p>${esc(tx(paragraph))}</p>`).join('')}
         <div class="reference-links">${distributionLinks(app)}</div>
       </section>`;
@@ -547,18 +547,18 @@
 
         <div class="detail__grid">
           <div class="detail__main">
-            <section class="block">
-              <h2>${esc(t('about'))}</h2>
+            <section class="panel">
+              <h2 class="card-title">${esc(t('about'))}</h2>
               <p class="detail__desc">${esc(tx(app.description))}</p>
             </section>
-            ${feats ? `<section class="block"><h2>${esc(t('features'))}</h2><div class="feats">${feats}</div></section>` : ''}
+            ${feats ? `<section><h2 class="sec-title">${esc(t('features'))}</h2><div class="feats">${feats}</div></section>` : ''}
           </div>
-          ${info ? `<aside class="detail__side"><section class="panel"><h2>${esc(t('info'))}</h2><dl class="info">${info}</dl></section></aside>` : ''}
+          ${info ? `<aside class="detail__side"><section class="panel"><h2 class="card-title">${esc(t('info'))}</h2><dl class="info">${info}</dl></section></aside>` : ''}
         </div>
 
         ${others.length ? `
-        <section class="block more">
-          <h2>${esc(t('others'))}</h2>
+        <section class="more">
+          <h2 class="sec-title">${esc(t('others'))}</h2>
           <div class="minis">
             ${others.map((o) => `
               <a class="mini" href="#/${esc(o.id)}" style="${accent(o)}">
@@ -577,22 +577,22 @@
       <article class="privacy">
         <nav class="crumbs" aria-label="${esc(t('breadcrumbs'))}"><a href="#/">${ic('back', 'ic--sm')}${esc(t('back'))}</a></nav>
         <header class="page-head privacy__head"><h1>${esc(t('privacy'))}</h1><p>${esc(t('privacyIntro'))}</p></header>
-        <section class="block distribution">
-          <h2>${esc(t('privacyHosting'))}</h2>
+        <section class="distribution">
+          <h2 class="card-title">${esc(t('privacyHosting'))}</h2>
           <p>${esc(t('privacyHostingText'))}</p>
           <div class="reference-links">${externalLink('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', t('privacyGithubLink'))}</div>
         </section>
-        <section class="block distribution">
-          <h2>${esc(t('privacySettings'))}</h2>
+        <section class="distribution">
+          <h2 class="card-title">${esc(t('privacySettings'))}</h2>
           <p>${esc(t('privacySettingsText'))}</p>
         </section>
-        <section class="block distribution">
-          <h2>${esc(t('privacySupport'))}</h2>
+        <section class="distribution">
+          <h2 class="card-title">${esc(t('privacySupport'))}</h2>
           <p>${esc(t('privacySupportText'))}</p>
           <div class="reference-links">${externalLink('https://buymeacoffee.com/privacy-policy', t('privacySupportLink'))}</div>
         </section>
-        <section class="block distribution">
-          <h2>${esc(t('privacyContact'))}</h2>
+        <section class="distribution">
+          <h2 class="card-title">${esc(t('privacyContact'))}</h2>
           <p>${esc(t('privacyContactText'))}</p>
           <div class="reference-links">
             ${externalLink('https://github.com/Aropatx', t('privacyAuthorLink'))}

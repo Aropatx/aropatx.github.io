@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aropatx.github.io/sitemap.xml

@@ -756,6 +756,22 @@ svg .fill { fill: currentColor; stroke: none; }
 .feat h3 { font-size: .94rem; font-weight: 650; line-height: 1.33; }
 .feat p { margin-top: 4px; color: var(--muted); font-size: .84rem; line-height: 1.5; }
 .panel { padding: var(--pad-card); }
+.detail__side { display: grid; gap: 14px; }
+.side-links { display: grid; gap: 2px; margin-inline: -8px; }
+.side-links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px;
+  border-radius: var(--r-sm);
+  color: var(--muted);
+  font-size: var(--fs-small);
+  font-weight: 550;
+  transition: background .2s, color .2s;
+}
+.side-links a .ic { color: var(--gold); }
+.side-links a:hover { background: var(--raised); color: var(--gold-light); }
 .info > div + div { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line); }
 .info dt { color: var(--dim); font-size: .77rem; }
 .info dd { margin-top: 2px; font-size: var(--fs-small); font-weight: 540; }

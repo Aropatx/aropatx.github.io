@@ -553,7 +553,15 @@
             </section>
             ${feats ? `<section><h2 class="sec-title">${esc(t('features'))}</h2><div class="feats">${feats}</div></section>` : ''}
           </div>
-          ${info ? `<aside class="detail__side"><section class="panel"><h2 class="card-title">${esc(t('info'))}</h2><dl class="info">${info}</dl></section></aside>` : ''}
+          <aside class="detail__side">
+            ${info ? `<section class="panel"><h2 class="card-title">${esc(t('info'))}</h2><dl class="info">${info}</dl></section>` : ''}
+            ${app.repo ? `<section class="panel"><h2 class="card-title">${esc(t('links'))}</h2>
+              <div class="side-links">
+                <a href="${esc(repoUrl(app))}/releases/latest" data-notes="${esc(app.id)}" target="_blank" rel="noopener noreferrer">${ic('notes', 'ic--sm')}${esc(t('releaseNotes'))}</a>
+                <a href="${esc(repoUrl(app))}/releases" target="_blank" rel="noopener noreferrer">${ic('package', 'ic--sm')}${esc(t('allReleases'))}</a>
+                <a href="${esc(repoUrl(app))}" target="_blank" rel="noopener noreferrer">${ic('github', 'ic--sm')}${esc(t('repo'))}</a>
+              </div></section>` : ''}
+          </aside>
         </div>
 
         ${others.length ? `

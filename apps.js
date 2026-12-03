@@ -27,7 +27,6 @@
 window.APPS = [
   {
     id: 'downloader-studio',
-    demo: 'queue',
     name: 'Downloader Studio',
     icon: 'downloader-studio.png',
     colors: ['#6e6bf5', '#4a3fd0'],
@@ -72,7 +71,6 @@ window.APPS = [
 
   {
     id: 'replay',
-    demo: 'replay',
     name: 'Replay',
     icon: 'replay.png',
     colors: ['#4aa3ff', '#8b5cf6'],

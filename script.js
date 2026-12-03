@@ -543,7 +543,6 @@
           </dl>
         </div>
         ${osNote}
-        ${window.SATDemo ? window.SATDemo.html(app) : ''}
         ${renderDistribution(app)}
 
         <div class="detail__grid">
@@ -579,7 +578,6 @@
         </section>` : ''}
       </article>`;
     document.title = `${app.name} — SAT`;
-    if (window.SATDemo) window.SATDemo.mount(view);
     stickyBar(app);
   }
 

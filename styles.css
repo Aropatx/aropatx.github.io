@@ -990,3 +990,66 @@ svg .fill { fill: currentColor; stroke: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Demo: ilustracje działania ---------- */
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+  margin-top: 32px;
+  padding: clamp(18px, 2.4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-hero);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--a1) 14%, var(--surface)), var(--surface) 60%);
+}
+.demo__copy p { margin-top: 10px; color: var(--muted); max-width: 44ch; line-height: 1.65; }
+.demo__stage { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: var(--r-card); background: #0c0b0ecc; }
+.demo__row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.demo__sub { margin-top: 20px; font-size: .8rem; font-weight: 650; color: var(--dim); }
+.demo__note { grid-column: 1 / -1; color: var(--dim); font-size: .78rem; }
+.demo kbd {
+  display: inline-block; margin-inline-end: 8px; padding: 1px 7px;
+  border: 1px solid currentColor; border-radius: 6px; font: 600 .74rem/1.5 var(--mono); opacity: .85;
+}
+.buf { position: relative; height: 92px; }
+.buf__wave { position: absolute; inset: 0; display: flex; align-items: center; gap: 3px; }
+.buf__wave i { flex: 1; height: var(--h); border-radius: 2px; background: var(--line); transition: background .25s; }
+.buf__wave i.on { background: var(--a1); }
+.buf__head { position: absolute; top: -4px; bottom: -4px; left: calc(var(--p, 1) * 100%); width: 2px; background: var(--gold-light); box-shadow: 0 0 12px var(--gold); }
+.buf__clip { position: absolute; inset: -6px 0; border: 2px solid var(--gold); border-radius: 10px; background: #e8bd6d1f; }
+.buf__clip.flash { animation: clipflash 1.6s var(--ease); }
+@keyframes clipflash { from { opacity: 1; transform: scale(1.015); } to { opacity: .35; transform: none; } }
+.buf__legend { display: flex; justify-content: space-between; margin-top: 10px; color: var(--dim); font: .72rem var(--mono); }
+.clips, .queue { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.clips li, .queue li { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid var(--line-soft); border-radius: var(--r-ctl); background: var(--surface); font-size: .86rem; }
+.clips li time { margin-inline-start: auto; color: var(--dim); font: .74rem var(--mono); }
+.clips__none, .queue__none { color: var(--dim); }
+.q__name { flex: 0 0 9.5em; min-width: 0; }
+.q__bar { flex: 1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.q__bar i { display: block; height: 100%; background: var(--a1); transform-origin: left; transform: scaleX(0); }
+.is-done .q__bar i { background: var(--gold); }
+.q__pct { width: 4.2em; text-align: end; color: var(--muted); font: .76rem var(--mono); }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.chips b { width: 100%; margin-top: 4px; font-size: .74rem; color: var(--dim); font-weight: 600; }
+.chips b:first-child { margin-top: 0; }
+.chip { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; font: .76rem var(--mono); color: var(--muted); }
+
+/* ---------- Pasek pobierania przy przewijaniu ---------- */
+.sticky-dl {
+  position: fixed; z-index: 30; top: calc(var(--nav-h) + 10px); right: var(--gutter);
+  display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 12px;
+  border: 1px solid var(--gold-line); border-radius: 14px;
+  background: #17161bf2; backdrop-filter: blur(12px); box-shadow: 0 12px 40px #000a;
+  animation: stickyin .3s var(--ease);
+}
+.sticky-dl img { border-radius: 7px; }
+.sticky-dl__v { color: var(--dim); font: .76rem var(--mono); }
+@keyframes stickyin { from { opacity: 0; transform: translateY(-8px); } }
+@media (max-width: 860px) {
+  .demo { grid-template-columns: minmax(0, 1fr); }
+  .sticky-dl { inset: auto 12px 12px 12px; justify-content: space-between; }
+  .sticky-dl__v { display: none; }
+  .q__name { flex-basis: 7em; }
+}
+@media (prefers-reduced-motion: reduce) { .buf__clip.flash, .sticky-dl { animation: none; } }

@@ -990,3 +990,20 @@ svg .fill { fill: currentColor; stroke: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Pasek pobierania przy przewijaniu ---------- */
+.sticky-dl {
+  position: fixed; z-index: 30; top: calc(var(--nav-h) + 10px); right: var(--gutter);
+  display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 12px;
+  border: 1px solid var(--gold-line); border-radius: 14px;
+  background: #17161bf2; backdrop-filter: blur(12px); box-shadow: 0 12px 40px #000a;
+  animation: stickyin .3s var(--ease);
+}
+.sticky-dl img { border-radius: 7px; }
+.sticky-dl__v { color: var(--dim); font: .76rem var(--mono); }
+@keyframes stickyin { from { opacity: 0; transform: translateY(-8px); } }
+@media (max-width: 860px) {
+  .sticky-dl { inset: auto 12px 12px 12px; justify-content: space-between; }
+  .sticky-dl__v { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sticky-dl { animation: none; } }

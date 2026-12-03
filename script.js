@@ -578,6 +578,24 @@
         </section>` : ''}
       </article>`;
     document.title = `${app.name} — SAT`;
+    stickyBar(app);
+  }
+
+  /* Pasek pobierania przyklejony u góry, gdy główny przycisk wyjedzie z ekranu. */
+  let stickyObs = null;
+  function stickyBar(app) {
+    stickyObs && stickyObs.disconnect();
+    document.getElementById('stickyDl')?.remove();
+    const anchor = view.querySelector('.actionbar');
+    if (!anchor || !('IntersectionObserver' in window)) return;
+    const bar = document.createElement('div');
+    bar.id = 'stickyDl'; bar.className = 'sticky-dl'; bar.style.cssText = accent(app); bar.hidden = true;
+    bar.innerHTML = `<img src="${esc(app.icon)}" alt="" width="28" height="28"><b>${esc(app.name)}</b>
+      <span class="sticky-dl__v" data-ver="${esc(app.id)}">${esc(version(app))}</span>
+      <a class="btn btn--accent btn--sm" href="${esc(downloadUrl(app))}" data-download="${esc(app.id)}">${dlIcon()}${esc(t('download'))}</a>`;
+    document.body.append(bar);
+    stickyObs = new IntersectionObserver(([e]) => { bar.hidden = e.isIntersecting || e.boundingClientRect.top > 0; }, { rootMargin: '-70px 0px 0px 0px' });
+    stickyObs.observe(anchor);
   }
 
   function renderPrivacy() {
@@ -624,6 +642,7 @@
     const id = route();
     const app = id ? byId(id) : null;
     renderSidebar(id || null);
+    if (!app) { stickyObs && stickyObs.disconnect(); document.getElementById('stickyDl')?.remove(); }
     if (!id) renderHome();
     else if (id === 'privacy') renderPrivacy();
     else if (app) renderDetail(app);

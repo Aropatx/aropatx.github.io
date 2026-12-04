@@ -8,11 +8,11 @@
       "url": "https://github.com/Aropatx/DownloaderStudio-Installer/releases/tag/v6.1.7"
     },
     "replay": {
-      "v": "2.5.4",
-      "date": "2026-11-25T20:14:54Z",
-      "size": 65934553,
+      "v": "2.6.0",
+      "date": "2026-12-03T18:55:35Z",
+      "size": 65947524,
       "file": "Replay-Setup.exe",
-      "url": "https://github.com/Aropatx/Replay/releases/tag/v2.5.4"
+      "url": "https://github.com/Aropatx/Replay/releases/tag/v2.6.0"
     }
   }
 }

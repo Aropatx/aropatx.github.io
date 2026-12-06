@@ -1,11 +1,11 @@
 {
   "apps": {
     "downloader-studio": {
-      "v": "6.1.7",
-      "date": "2026-11-30T16:39:37Z",
-      "size": 54890485,
+      "v": "6.2.0",
+      "date": "2026-12-06T09:51:06Z",
+      "size": 54898119,
       "file": "DownloaderStudio-Setup.exe",
-      "url": "https://github.com/Aropatx/DownloaderStudio-Installer/releases/tag/v6.1.7"
+      "url": "https://github.com/Aropatx/DownloaderStudio-Installer/releases/tag/v6.2.0"
     },
     "replay": {
       "v": "2.6.0",

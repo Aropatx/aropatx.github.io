@@ -20,7 +20,7 @@
   const UI = {
     pl: {
       title: 'SAT — aplikacje dla Windows',
-      desc: 'Pobierz Downloader Studio i Replay na Windows ze strony SAT.',
+      desc: 'Pobierz Downloader Studio, Replay i Xylos na Windows ze strony SAT.',
       skip: 'Przejdź do treści',
       library: 'Biblioteka',
       allApps: 'Wszystkie aplikacje',
@@ -88,7 +88,7 @@
     },
     en: {
       title: 'SAT — apps for Windows',
-      desc: 'Download Downloader Studio and Replay for Windows from SAT.',
+      desc: 'Download Downloader Studio, Replay and Xylos for Windows from SAT.',
       skip: 'Skip to content',
       library: 'Library',
       allApps: 'All apps',

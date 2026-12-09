@@ -111,4 +111,35 @@ window.APPS = [
       { label: { pl: 'Język', en: 'Language' }, value: { pl: 'Polski, angielski', en: 'Polish, English' } },
     ],
   },
+
+  {
+    id: 'xylos',
+    name: 'Xylos',
+    icon: 'xylos.png',
+    colors: ['#8b5cf6', '#5b3fd0'],
+    repo: 'Aropatx/xylos',
+    asset: 'Xylos_1.2.0_x64-setup.exe',
+    fallbackVersion: '1.2.0',
+    tagline: {
+      pl: 'Wszystkie twoje gry ze Steam, Epic, GOG i Xbox w jednym miejscu.',
+      en: 'All your Steam, Epic, GOG and Xbox games in one place.',
+    },
+    description: {
+      pl: 'Launcher gier łączący biblioteki ze Steam, Epic Games, GOG Galaxy i Xbox (przez GOG Galaxy) w jednej bibliotece. Pokazuje czas gry, osiągnięcia, statystyki i kalendarz aktywności, a funkcja „Co dziś gramy?” losuje grę z biblioteki. Tryb TV z obsługą pada, ikona w zasobniku i powiadomienia o znajomych. Po instalacji Xylos aktualizuje się sam.',
+      en: 'A game launcher that merges your Steam, Epic Games, GOG Galaxy and Xbox (via GOG Galaxy) libraries into one. It shows playtime, achievements, statistics and an activity calendar, and "What are we playing today?" picks a random game from your library. TV mode with gamepad support, a tray icon and friend notifications. Xylos updates itself after installation.',
+    },
+    features: [
+      { icon: 'grid', title: { pl: 'Jedna biblioteka', en: 'One library' }, text: { pl: 'Gry ze Steam, Epic Games, GOG Galaxy i Xbox w jednym miejscu.', en: 'Games from Steam, Epic Games, GOG Galaxy and Xbox in one place.' } },
+      { icon: 'star', title: { pl: 'Statystyki i osiągnięcia', en: 'Stats and achievements' }, text: { pl: 'Czas gry, osiągnięcia i kalendarz aktywności.', en: 'Playtime, achievements and an activity calendar.' } },
+      { icon: 'sparkle', title: { pl: 'Co dziś gramy?', en: 'What are we playing?' }, text: { pl: 'Losowanie gry z twojej biblioteki.', en: 'Pick a random game from your library.' } },
+      { icon: 'user', title: { pl: 'Znajomi', en: 'Friends' }, text: { pl: 'Kto jest online, w co gra, wspólne gry i powiadomienia.', en: 'Who is online, what they play, shared games and notifications.' } },
+      { icon: 'monitor', title: { pl: 'Tryb TV', en: 'TV mode' }, text: { pl: 'Pełny ekran, duże okładki i sterowanie padem (Ctrl+B lub Start).', en: 'Fullscreen, large covers and gamepad control (Ctrl+B or Start).' } },
+      { icon: 'notes', title: { pl: 'Kolekcje i oceny', en: 'Collections and ratings' }, text: { pl: 'Kolekcje, oceny, notatki i statusy gier.', en: 'Collections, ratings, notes and game statuses.' } },
+    ],
+    info: [
+      { label: { pl: 'System', en: 'System' }, value: { pl: 'Windows, 64-bit', en: 'Windows, 64-bit' } },
+      { label: { pl: 'Język', en: 'Language' }, value: { pl: 'Polski', en: 'Polish' } },
+      { label: { pl: 'Aktualizacje', en: 'Updates' }, value: { pl: 'Automatyczne', en: 'Automatic' } },
+    ],
+  },
 ];

@@ -13,6 +13,13 @@
       "size": 65947524,
       "file": "Replay-Setup.exe",
       "url": "https://github.com/Aropatx/Replay/releases/tag/v2.6.0"
+    },
+    "xylos": {
+      "v": "1.2.0",
+      "date": "2026-12-09T16:49:53Z",
+      "size": 3756336,
+      "file": "Xylos_1.2.0_x64-setup.exe",
+      "url": "https://github.com/Aropatx/xylos/releases/tag/v1.2.0"
     }
   }
 }

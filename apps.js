@@ -9,6 +9,7 @@
 
    Pola:
    - isNew         true = plakietka „Nowa aplikacja” (usuń, gdy przestanie być nowością)
+   - earlyAccess   true = plakietka „Wczesny dostęp”
    - id            unikalny identyfikator w adresie (małe litery, myślniki)
    - name          nazwa aplikacji
    - icon          plik ikony
@@ -29,6 +30,7 @@ window.APPS = [
   {
     id: 'xylos',
     isNew: true,
+    earlyAccess: true,
     name: 'Xylos',
     icon: 'xylos.png',
     colors: ['#8b5cf6', '#5b3fd0'],

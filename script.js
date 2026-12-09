@@ -40,6 +40,7 @@
       next: 'Następna',
       newBadge: 'Nowa wersja',
       newApp: 'Nowość',
+      earlyAccess: 'Wczesny dostęp',
       download: 'Pobierz',
       downloadApp: 'Pobierz {app}',
       installer: 'Instalator',
@@ -109,6 +110,7 @@
       next: 'Next',
       newBadge: 'New version',
       newApp: 'New',
+      earlyAccess: 'Early access',
       download: 'Download',
       downloadApp: 'Download {app}',
       installer: 'Installer',
@@ -353,6 +355,7 @@
   const rings = (n = 3) => `<div class="rings" aria-hidden="true">${'<i></i>'.repeat(n)}</div>`;
   const dlIcon = () => `<span class="btn__ic">${ic('download', 'ic-dl')}${ic('check', 'ic-ok')}</span>`;
   const newBadge = (app) => app.isNew ? `<span class="badge badge--new">${esc(t('newApp'))}</span>` : `<span class="badge badge--new" data-new="${esc(app.id)}"${isFresh(app) ? '' : ' hidden'}>${esc(t('newBadge'))}</span>`;
+  const earlyBadge = (app) => app.earlyAccess ? `<span class="badge badge--early">${esc(t('earlyAccess'))}</span>` : '';
   const artwork = (app, transitionName = 'none') => `
     <div class="app-art" aria-hidden="true">
       ${rings(2)}
@@ -385,7 +388,7 @@
       <article class="spot__slide${i === spotIdx ? ' is-active' : ''}" style="${accent(app)}" aria-roledescription="slide" aria-label="${esc(app.name)}"${i === spotIdx ? '' : ' inert aria-hidden="true"'}>
         <div class="spot__content">
           <div class="spot__meta">
-            <span class="badge" data-ver="${esc(app.id)}">${esc(version(app))}</span>${newBadge(app)}
+            <span class="badge" data-ver="${esc(app.id)}">${esc(version(app))}</span>${newBadge(app)}${earlyBadge(app)}
           </div>
           <h2>${esc(app.name)}</h2>
           <p>${esc(tx(app.tagline))}</p>
@@ -458,7 +461,7 @@
         <a class="tile__link" href="#/${esc(app.id)}" aria-label="${esc(app.name)} — ${esc(t('details'))}"></a>
         <div class="tile__cover">
           <img class="tile__icon" src="${esc(app.icon)}" alt="" width="54" height="54" style="view-transition-name:${vtName(app)}">
-          <div class="tile__tags"><span class="badge" data-ver="${esc(app.id)}">${esc(version(app))}</span>${newBadge(app)}</div>
+          <div class="tile__tags"><span class="badge" data-ver="${esc(app.id)}">${esc(version(app))}</span>${newBadge(app)}${earlyBadge(app)}</div>
         </div>
         <div class="tile__body">
           <h3>${highlight(app.name)}</h3>
@@ -527,6 +530,7 @@
         </nav>
         <header class="banner">
           <div class="banner__content">
+            ${app.earlyAccess ? `<div class="banner__tags">${earlyBadge(app)}</div>` : ''}
             <h1>${esc(app.name)}</h1>
             <p>${esc(tx(app.tagline))}</p>
           </div>

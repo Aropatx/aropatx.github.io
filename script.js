@@ -39,6 +39,7 @@
       prev: 'Poprzednia',
       next: 'Następna',
       newBadge: 'Nowa wersja',
+      newApp: 'Nowość',
       download: 'Pobierz',
       downloadApp: 'Pobierz {app}',
       installer: 'Instalator',
@@ -107,6 +108,7 @@
       prev: 'Previous',
       next: 'Next',
       newBadge: 'New version',
+      newApp: 'New',
       download: 'Download',
       downloadApp: 'Download {app}',
       installer: 'Installer',
@@ -350,7 +352,7 @@
   const route = () => decodeURIComponent((location.hash || '').replace(/^#\/?/, '')) || '';
   const rings = (n = 3) => `<div class="rings" aria-hidden="true">${'<i></i>'.repeat(n)}</div>`;
   const dlIcon = () => `<span class="btn__ic">${ic('download', 'ic-dl')}${ic('check', 'ic-ok')}</span>`;
-  const newBadge = (app) => `<span class="badge badge--new" data-new="${esc(app.id)}"${isFresh(app) ? '' : ' hidden'}>${esc(t('newBadge'))}</span>`;
+  const newBadge = (app) => app.isNew ? `<span class="badge badge--new">${esc(t('newApp'))}</span>` : `<span class="badge badge--new" data-new="${esc(app.id)}"${isFresh(app) ? '' : ' hidden'}>${esc(t('newBadge'))}</span>`;
   const artwork = (app, transitionName = 'none') => `
     <div class="app-art" aria-hidden="true">
       ${rings(2)}
@@ -383,7 +385,7 @@
       <article class="spot__slide${i === spotIdx ? ' is-active' : ''}" style="${accent(app)}" aria-roledescription="slide" aria-label="${esc(app.name)}"${i === spotIdx ? '' : ' inert aria-hidden="true"'}>
         <div class="spot__content">
           <div class="spot__meta">
-            <span class="badge" data-ver="${esc(app.id)}">${esc(version(app))}</span>
+            <span class="badge" data-ver="${esc(app.id)}">${esc(version(app))}</span>${newBadge(app)}
           </div>
           <h2>${esc(app.name)}</h2>
           <p>${esc(tx(app.tagline))}</p>

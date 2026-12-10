@@ -163,6 +163,10 @@
   let lang = 'pl';
   const t = (k) => UI[lang][k];
   const tx = (obj) => (obj && typeof obj === 'object') ? (obj[lang] || obj.pl || obj.en || '') : (obj || '');
+  // Tekst aplikacji z miejscem na wersję: {v} -> aktualna wersja (bez "v"). Wersja odświeża się po pobraniu wydania.
+  const vnum = (app) => ((rel[app.id] && rel[app.id].v) || app.fallbackVersion || '');
+  const vplain = (app, obj) => tx(obj).split('{v}').join(vnum(app));
+  const vhtml = (app, obj) => esc(tx(obj)).split('{v}').join(`<span data-vnum="${esc(app.id)}">${esc(vnum(app))}</span>`);
 
   function detectLang() {
     const selected = new URLSearchParams(location.search).get('lang');
@@ -202,7 +206,7 @@
   const rel = {};
   const relState = {};
   // Nazwa instalatora: prawdziwa z najnowszego wydania, a do czasu jej pobrania — z apps.js.
-  const assetName = (app) => (rel[app.id] && rel[app.id].file) || app.asset;
+  const assetName = (app) => (rel[app.id] && rel[app.id].file) || String(app.asset || '').split('{v}').join(vnum(app));
   const downloadUrl = (app) => `https://github.com/${app.repo}/releases/latest/download/${encodeURIComponent(assetName(app))}`;
   const repoUrl = (app) => `https://github.com/${app.repo}`;
   const fmtSize = (b) => new Intl.NumberFormat(lang === 'pl' ? 'pl-PL' : 'en-US', { maximumFractionDigits: 1 }).format(b / 1048576) + ' MB';
@@ -224,6 +228,7 @@
       const pending = relState[app.id] === 'loading';
       const id = sel(app.id);
       $$(`[data-ver="${id}"]`).forEach((el) => { el.textContent = version(app); });
+      $$(`[data-vnum="${id}"]`).forEach((el) => { el.textContent = vnum(app); });
       $$(`[data-size="${id}"]`).forEach((el) => {
         el.classList.toggle('sk', pending && !d.size);
         el.textContent = d.size ? fmtSize(d.size) : (pending ? '' : '—');
@@ -341,7 +346,7 @@
   const vtName = (app) => 'icon-' + String(app.id).toLowerCase().replace(/[^a-z0-9_-]/g, '-');
   const matches = (app) => {
     if (!query) return true;
-    const hay = [app.name, tx(app.tagline), tx(app.description)].join(' ').toLowerCase();
+    const hay = [app.name, vplain(app, app.tagline), vplain(app, app.description)].join(' ').toLowerCase();
     return hay.includes(query);
   };
   const highlight = (text) => {
@@ -391,7 +396,7 @@
             <span class="badge" data-ver="${esc(app.id)}">${esc(version(app))}</span>${newBadge(app)}${earlyBadge(app)}
           </div>
           <h2>${esc(app.name)}</h2>
-          <p>${esc(tx(app.tagline))}</p>
+          <p>${vhtml(app, app.tagline)}</p>
           <div class="spot__actions">
             <a class="btn btn--accent btn--lg" href="${esc(downloadUrl(app))}" data-download="${esc(app.id)}">${dlIcon()}${esc(t('download'))}</a>
             <a class="btn btn--ghost btn--lg" href="#/${esc(app.id)}">${esc(t('details'))}${ic('arrow', 'ic--sm ic-arrow')}</a>
@@ -465,7 +470,7 @@
         </div>
         <div class="tile__body">
           <h3>${highlight(app.name)}</h3>
-          <p>${highlight(tx(app.tagline))}</p>
+          <p>${highlight(vplain(app, app.tagline))}</p>
         </div>
         <div class="tile__meta">
           <span class="tile__cta">${esc(t('details'))}${ic('arrow', 'ic--sm')}</span>
@@ -505,8 +510,8 @@
     if (!app.distribution) return '';
     return `
       <section class="distribution">
-        <h2 class="card-title">${esc(tx(app.distribution.title))}</h2>
-        ${app.distribution.paragraphs.map((paragraph) => `<p>${esc(tx(paragraph))}</p>`).join('')}
+        <h2 class="card-title">${vhtml(app, app.distribution.title)}</h2>
+        ${app.distribution.paragraphs.map((paragraph) => `<p>${vhtml(app, paragraph)}</p>`).join('')}
         <div class="reference-links">${distributionLinks(app)}</div>
       </section>`;
   }
@@ -515,9 +520,9 @@
     const feats = (app.features || []).map((f) => `
       <div class="feat">
         <span class="feat__ic">${ic(f.icon || 'check')}</span>
-        <div><h3>${esc(tx(f.title))}</h3><p>${esc(tx(f.text))}</p></div>
+        <div><h3>${vhtml(app, f.title)}</h3><p>${vhtml(app, f.text)}</p></div>
       </div>`).join('');
-    const info = (app.info || []).map((r) => `<div><dt>${esc(tx(r.label))}</dt><dd>${esc(tx(r.value))}</dd></div>`).join('');
+    const info = (app.info || []).map((r) => `<div><dt>${esc(tx(r.label))}</dt><dd>${vhtml(app, r.value)}</dd></div>`).join('');
     const others = APPS.filter((a) => a.id !== app.id);
     const osNote = userOs ? `
       <div class="os-note">${ic('monitor')}<p>${esc(t('os').replace('{os}', userOs))}</p>
@@ -530,9 +535,9 @@
         </nav>
         <header class="banner">
           <div class="banner__content">
-            ${app.earlyAccess ? `<div class="banner__tags">${earlyBadge(app)}</div>` : ''}
+            <div class="banner__tags"><span class="badge" data-ver="${esc(app.id)}">${esc(version(app))}</span>${newBadge(app)}${earlyBadge(app)}</div>
             <h1>${esc(app.name)}</h1>
-            <p>${esc(tx(app.tagline))}</p>
+            <p>${vhtml(app, app.tagline)}</p>
           </div>
           ${artwork(app, vtName(app))}
         </header>
@@ -549,13 +554,12 @@
           </dl>
         </div>
         ${osNote}
-        ${renderDistribution(app)}
 
         <div class="detail__grid">
           <div class="detail__main">
             <section class="panel">
               <h2 class="card-title">${esc(t('about'))}</h2>
-              <p class="detail__desc">${esc(tx(app.description))}</p>
+              <p class="detail__desc">${vhtml(app, app.description)}</p>
             </section>
             ${feats ? `<section><h2 class="sec-title">${esc(t('features'))}</h2><div class="feats">${feats}</div></section>` : ''}
           </div>
@@ -570,6 +574,8 @@
           </aside>
         </div>
 
+        ${renderDistribution(app)}
+
         ${others.length ? `
         <section class="more">
           <h2 class="sec-title">${esc(t('others'))}</h2>
@@ -577,7 +583,7 @@
             ${others.map((o) => `
               <a class="mini" href="#/${esc(o.id)}" style="${accent(o)}">
                 <img src="${esc(o.icon)}" alt="" width="48" height="48" style="view-transition-name:${vtName(o)}">
-                <span class="mini__txt"><b>${esc(o.name)}</b><small>${esc(tx(o.tagline))}</small></span>
+                <span class="mini__txt"><b>${esc(o.name)}</b><small>${vhtml(o, o.tagline)}</small></span>
                 ${ic('arrow')}
               </a>`).join('')}
           </div>

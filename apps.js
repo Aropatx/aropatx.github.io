@@ -16,7 +16,7 @@
    - colors        dwa kolory akcentu [główny, drugi] — banner, przycisk, poświata
    - repo          repozytorium GitHub "właściciel/nazwa" (wersja, rozmiar i data
                    wydania są pobierane automatycznie z najnowszego wydania)
-   - asset         nazwa pliku instalatora w wydaniu
+   - asset         nazwa pliku instalatora w wydaniu ({v} = aktualna wersja)
    - fallbackVersion  wersja pokazywana, gdy GitHub nie odpowie
    - tagline       krótki opis (kafelek i banner)
    - description   pełny opis (strona aplikacji)
@@ -24,6 +24,8 @@
    - features      lista funkcji: icon = id ikony z index.html (np. "film", "music")
    - info          dodatkowe informacje w panelu bocznym
    Teksty podajesz w dwóch językach: { pl: '...', en: '...' }.
+   W każdym tekście (opis, funkcje, informacje) możesz wpisać {v} — strona podstawi
+   tam aktualną wersję z najnowszego wydania i będzie ją aktualizować sama.
    ========================================================= */
 
 window.APPS = [
@@ -35,7 +37,7 @@ window.APPS = [
     icon: 'xylos.png',
     colors: ['#8b5cf6', '#5b3fd0'],
     repo: 'Aropatx/xylos',
-    asset: 'Xylos_1.2.0_x64-setup.exe',
+    asset: 'Xylos_{v}_x64-setup.exe',
     fallbackVersion: '1.2.0',
     tagline: {
       pl: 'Wszystkie twoje gry ze Steam, Epic, GOG i Xbox w jednym miejscu.',
@@ -121,11 +123,11 @@ window.APPS = [
       en: 'A screen recording application that keeps the last moments of gameplay in a background buffer. F8 saves a clip and F10 takes a screenshot. Records system audio and microphone, and saved clips can be browsed and trimmed in the library.',
     },
     distribution: {
-      title: { pl: 'FFmpeg i ffprobe w Replay 2.5.3', en: 'FFmpeg and ffprobe in Replay 2.5.3' },
+      title: { pl: 'FFmpeg i ffprobe w Replay {v}', en: 'FFmpeg and ffprobe in Replay {v}' },
       paragraphs: [
         {
-          pl: 'Replay 2.5.3 zawiera kompilację FFmpeg i ffprobe z 31 sierpnia 2026 r. na licencji GPLv3 lub nowszej. Skrypty budowania wskazują wersje bibliotek dołączonych do tej kompilacji.',
-          en: 'Replay 2.5.3 bundles the FFmpeg and ffprobe build from August 31, 2026 under GPLv3 or later. The build scripts identify the dependency versions included in this build.',
+          pl: 'Replay {v} zawiera kompilację FFmpeg i ffprobe z 31 sierpnia 2026 r. na licencji GPLv3 lub nowszej. Skrypty budowania wskazują wersje bibliotek dołączonych do tej kompilacji.',
+          en: 'Replay {v} bundles the FFmpeg and ffprobe build from August 31, 2026 under GPLv3 or later. The build scripts identify the dependency versions included in this build.',
         },
       ],
       links: [

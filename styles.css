@@ -565,7 +565,7 @@ svg .fill { fill: currentColor; stroke: none; }
   text-align: left;
 }
 .spot__thumb img { width: 26px; height: 26px; flex: none; border-radius: 6px; }
-.spot__thumb span { min-width: 0; overflow-wrap: anywhere; }
+.spot__thumb span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .spot__thumb:hover { color: var(--text); border-color: var(--gold-line); }
 .spot__thumb.is-active { background: #2a231a; border-color: var(--gold-line); color: var(--gold-light); }
 .spot__bar { position: absolute; inset: auto 0 0; height: 2px; pointer-events: none; }
@@ -582,7 +582,7 @@ svg .fill { fill: currentColor; stroke: none; }
 .spot__arrows [data-spot-step="-1"] .ic { transform: rotate(180deg); }
 
 .catalog { margin-top: 34px; }
-.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; }
 .tile {
   position: relative;
   isolation: isolate;
@@ -916,7 +916,9 @@ svg .fill { fill: currentColor; stroke: none; }
     border-bottom: 1px solid var(--line-soft);
   }
   .sidebar__nav { display: block; margin: 7px 0 0; }
-  .sidebar__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .sidebar__list { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-snap-type: x proximity; }
+  .sidebar__list::-webkit-scrollbar { display: none; }
+  .sidebar__list > * { flex: none; scroll-snap-align: start; }
   .sidebar__label, .side-home, .side-item small, .search__kbd, .coffee--side { display: none; }
   .side-item { padding: 6px 8px; background: var(--surface); border-color: var(--line-soft); }
   .side-item img { width: 27px; height: 27px; }
@@ -1014,3 +1016,21 @@ svg .fill { fill: currentColor; stroke: none; }
   .sticky-dl__v { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sticky-dl { animation: none; } }
+
+/* ---- Dopracowanie wyglądu ---- */
+.detail__desc { max-width: 68ch; }
+.distribution { margin-top: 26px; }
+.banner__tags { flex-wrap: wrap; }
+.tile__cover { background-image: radial-gradient(120% 90% at 0 0, color-mix(in srgb, var(--a1, #8b5cf6) 26%, transparent), transparent 70%); }
+.tile:hover .tile__cover img, .tile:focus-within .tile__cover img { transform: scale(1.06); }
+.tile__cover img { transition: transform .3s var(--ease); }
+.facts > div { transition: background-color .2s; }
+.feat:hover { border-color: var(--gold-line); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .tiles > .tile, .feats > .feat, .minis > .mini, .detail__main > *, .detail__side > * { animation: rise .5s var(--ease) both; }
+  .tiles > :nth-child(2), .feats > :nth-child(2), .minis > :nth-child(2) { animation-delay: .06s; }
+  .tiles > :nth-child(3), .feats > :nth-child(3) { animation-delay: .12s; }
+  .tiles > :nth-child(4), .feats > :nth-child(4) { animation-delay: .18s; }
+  .feats > :nth-child(n+5) { animation-delay: .24s; }
+}

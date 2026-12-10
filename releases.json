@@ -1,11 +1,11 @@
 {
   "apps": {
     "xylos": {
-      "v": "1.2.0",
-      "date": "2026-12-09T16:49:53Z",
-      "size": 3756336,
-      "file": "Xylos_1.2.0_x64-setup.exe",
-      "url": "https://github.com/Aropatx/xylos/releases/tag/v1.2.0"
+      "v": "1.3.0",
+      "date": "2026-12-09T17:00:38Z",
+      "size": 3839210,
+      "file": "Xylos_1.3.0_x64-setup.exe",
+      "url": "https://github.com/Aropatx/xylos/releases/tag/v1.3.0"
     },
     "downloader-studio": {
       "v": "6.2.0",

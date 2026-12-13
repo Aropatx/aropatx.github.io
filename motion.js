@@ -265,6 +265,27 @@
     root.style.setProperty('--vy', '40%');
   }, { capture: true });
 
+  /* ---------- Połysk kafelków ---------- */
+  view.addEventListener('pointermove', (e) => {
+    const tl = e.target.closest && e.target.closest('.tile');
+    if (!tl) return;
+    const r = tl.getBoundingClientRect();
+    tl.style.setProperty('--mx-p', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+  }, { passive: true });
+
+  /* ---------- Karuzela ze strzałek na klawiaturze ---------- */
+  document.addEventListener('keydown', (e) => {
+    if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey) return;
+    const a = document.activeElement;
+    const inSpot = a && a.closest && a.closest('.spot');
+    if (!inSpot && a && a !== document.body && a !== view) return;
+    if (document.getElementById('dlModal')?.open) return;
+    const btn = view.querySelector(`.spot [data-spot-step="${e.key === 'ArrowLeft' ? -1 : 1}"]`);
+    if (!btn) return;
+    e.preventDefault();
+    btn.click();
+  });
+
   /* ---------- Konfetti 0/1 przy pobieraniu ---------- */
   if (!reduce && Element.prototype.animate) {
     let layer = null;

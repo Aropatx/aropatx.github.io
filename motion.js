@@ -123,6 +123,7 @@
     syncAccent();
     if (reduce) return;
     splitLetters(view.querySelector('.home__head h1'));
+    marquee();
     setupReveal();
     const banner = view.querySelector('.banner h1');
     if (banner && !banner.dataset.text) decode(banner);
@@ -155,6 +156,114 @@
   afterRender();
   onScroll();
   window.addEventListener('beforeprint', () => view.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in')));
+
+  /* ---------- Pasek z funkcjami aplikacji (marquee) ---------- */
+  function marquee() {
+    const spot = view.querySelector('.spot');
+    if (!spot || view.querySelector('.marquee') || !Array.isArray(window.APPS)) return;
+    const lang = root.lang === 'en' ? 'en' : 'pl';
+    const words = [];
+    window.APPS.forEach((a) => (a.features || []).forEach((f) => {
+      const w = f.title && (f.title[lang] || f.title.pl);
+      if (w && !words.includes(w)) words.push(w);
+    }));
+    if (!words.length) return;
+    const esc = (x) => String(x).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+    const row = words.map((w, i) => `<span class="marquee__w${i % 2 ? ' is-out' : ''}">${esc(w)}</span><svg class="marquee__s" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg>`).join('');
+    const el = document.createElement('div');
+    el.className = 'marquee';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = `<div class="marquee__track"><div class="marquee__row">${row}</div><div class="marquee__row">${row}</div></div>`;
+    spot.after(el);
+  }
+
+  /* Prędkość przewijania pochyla pasek */
+  if (!reduce) {
+    let lastY = window.scrollY, skew = 0, raf = 0;
+    const tick = () => {
+      const y = window.scrollY;
+      const v = y - lastY; lastY = y;
+      skew += (Math.max(-14, Math.min(14, v * 0.35)) - skew) * 0.15;
+      const m = view.querySelector('.marquee');
+      if (m) m.style.setProperty('--skew', skew.toFixed(2) + 'deg');
+      raf = Math.abs(skew) > 0.05 ? requestAnimationFrame(tick) : 0;
+    };
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  }
+
+  /* ---------- Litery „Biblioteka” podskakują przy kursorze ---------- */
+  const fineP = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!reduce && fineP) {
+    view.addEventListener('pointermove', (e) => {
+      const h = e.target.closest && e.target.closest('.home__head h1');
+      if (!h) return;
+      h.querySelectorAll('.ch').forEach((c) => {
+        const r = c.getBoundingClientRect();
+        const d = Math.abs(e.clientX - (r.left + r.width / 2));
+        c.style.setProperty('--lift', Math.max(0, 1 - d / 90).toFixed(3));
+      });
+    }, { passive: true });
+    view.addEventListener('pointerout', (e) => {
+      const h = e.target.closest && e.target.closest('.home__head h1');
+      if (h && !h.contains(e.relatedTarget)) h.querySelectorAll('.ch').forEach((c) => c.style.setProperty('--lift', 0));
+    });
+  }
+
+  /* ---------- Magnetyczne przyciski ---------- */
+  if (!reduce && fineP) {
+    let mg = null;
+    document.addEventListener('pointermove', (e) => {
+      const b = e.target.closest && e.target.closest('.spot__actions .btn, .tile__dl, .icon-btn, .modal__x, .sticky-dl .btn');
+      if (mg && mg !== b) { mg.style.translate = ''; mg = null; }
+      if (!b) return;
+      mg = b;
+      const r = b.getBoundingClientRect();
+      b.style.translate = `${((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1)}px`;
+    }, { passive: true });
+  }
+
+  /* ---------- Własny kursor ---------- */
+  if (!reduce && fineP) {
+    const dot = document.createElement('div');
+    const ring = document.createElement('div');
+    dot.className = 'cur-dot'; ring.className = 'cur-ring';
+    ring.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><svg class="ic cur-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>';
+    dot.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
+    document.body.append(ring, dot);
+    root.classList.add('has-cursor');
+    const c = { x: -100, y: -100, rx: -100, ry: -100 };
+    let shown = false;
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      c.x = e.clientX; c.y = e.clientY;
+      if (!shown) { shown = true; c.rx = c.x; c.ry = c.y; root.classList.add('cur-on'); }
+      const t = e.target;
+      const dl = t.closest && t.closest('[data-download]');
+      const open = !dl && t.closest && t.closest('.tile, .mini, .spot__thumb');
+      const link = !dl && !open && t.closest && t.closest('a, button, [role="button"], label, summary, .lang');
+      const text = t.closest && t.closest('input, textarea');
+      ring.dataset.state = dl ? 'dl' : open ? 'open' : link ? 'link' : text ? 'text' : '';
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { root.classList.remove('cur-on'); shown = false; });
+    window.addEventListener('pointerdown', () => ring.classList.add('is-down'));
+    window.addEventListener('pointerup', () => ring.classList.remove('is-down'));
+    (function loop() {
+      requestAnimationFrame(loop);
+      c.rx += (c.x - c.rx) * 0.2; c.ry += (c.y - c.ry) * 0.2;
+      dot.style.transform = `translate3d(${c.x}px, ${c.y}px, 0)`;
+      ring.style.transform = `translate3d(${c.rx}px, ${c.ry}px, 0)`;
+    })();
+  }
+
+  /* ---------- Przejście kołowe od miejsca kliknięcia ---------- */
+  document.addEventListener('pointerdown', (e) => {
+    root.style.setProperty('--vx', e.clientX + 'px');
+    root.style.setProperty('--vy', e.clientY + 'px');
+  }, { passive: true, capture: true });
+  document.addEventListener('keydown', () => {
+    root.style.setProperty('--vx', '50%');
+    root.style.setProperty('--vy', '40%');
+  }, { capture: true });
 
   /* ---------- Konfetti 0/1 przy pobieraniu ---------- */
   if (!reduce && Element.prototype.animate) {

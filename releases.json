@@ -1,25 +1,28 @@
 {
   "apps": {
     "xylos": {
-      "v": "1.5.0",
-      "date": "2026-12-12T18:33:04Z",
-      "size": 3879687,
-      "file": "Xylos_1.5.0_x64-setup.exe",
-      "url": "https://github.com/Aropatx/xylos/releases/tag/v1.5.0"
+      "v": "2.0.0",
+      "date": "2026-12-13T18:06:46Z",
+      "size": 3945222,
+      "file": "Xylos_2.0.0_x64-setup.exe",
+      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.0.0",
+      "notes": "Xylos 2.0: logowanie przez Steam, czat ze znajomymi (wiadomości znikają po godzinie), łączna wartość biblioteki widoczna na profilu, poprawki\n\n**Instalacja:** pobierz `Xylos_2.0.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
     },
     "downloader-studio": {
-      "v": "6.2.0",
-      "date": "2026-12-06T09:51:06Z",
-      "size": 54898119,
+      "v": "6.4.0",
+      "date": "2026-12-13T19:04:02Z",
+      "size": 54917611,
       "file": "DownloaderStudio-Setup.exe",
-      "url": "https://github.com/Aropatx/DownloaderStudio-Installer/releases/tag/v6.2.0"
+      "url": "https://github.com/Aropatx/DownloaderStudio-Installer/releases/tag/v6.4.0",
+      "notes": "## Polski\r\n\r\n- **Teksty piosenek:** przy pobieraniu dźwięku zaznacz **Tekst piosenki**. Aplikacja znajdzie tekst w bezpłatnej bazie LRCLIB i zapisze go w pliku MP3, M4A, FLAC lub Opus. Odtwarzacze muzyki, które czytają teksty (np. Poweramp, MusicBee, foobar2000, Musicolet), pokażą go przy piosence.\r\n- **Tekst z synchronizacją:** gdy baza ma tekst z czasami, aplikacja zapisuje też plik `.lrc` obok utworu, więc tekst przewija się razem z muzyką.\r\n- Aby zaktualizować aplikację, kliknij **Zaktualizuj**. Biblioteka pobrań, kolejka i ustawienia zostają.\r\n- Aktualizujesz z wersji 6.1.4 lub starszej? Najpierw dokończ kolejkę i przeczytaj warunki licencji dołączonych składników Microsoftu.\r\n\r\n## English\r\n\r\n- **Song lyrics:** when downloading audio, check **Song lyrics**. The app finds the lyrics in the free LRCLIB database and saves them in the MP3, M4A, FLAC or Opus file. Music players that read lyrics (such as Poweramp, MusicBee, foobar2000 or Musicolet) show them with the song.\r\n- **Time-synced lyrics:** when the database has timed lyrics, the app also saves an `.lrc` file next to the song, so the lyrics scroll along with the music.\r\n- Select **Update** in the app. Your library, queue and settings carry over.\r\n- Upgrading from 6.1.4 or earlier? Finish your queue first and review the license terms for the included Microsoft components.\r\n"
     },
     "replay": {
-      "v": "2.6.0",
-      "date": "2026-12-03T18:55:35Z",
-      "size": 65947524,
+      "v": "2.8.0",
+      "date": "2026-12-13T16:41:54Z",
+      "size": 66309594,
       "file": "Replay-Setup.exe",
-      "url": "https://github.com/Aropatx/Replay/releases/tag/v2.6.0"
+      "url": "https://github.com/Aropatx/Replay/releases/tag/v2.8.0",
+      "notes": "﻿[Pobierz Replay 2.8.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v2.8.0/Replay-Setup.exe)\r\n\r\n[Pobierz kompletne źródła FFmpeg i ffprobe 9.1-Replay.1](https://github.com/Aropatx/Replay/releases/download/v2.8.0/ffmpeg-9.1-Replay.1-win64-corresponding-source.tar.gz)\r\n\r\n## Replay 2.8.0 — płynność na słabszych komputerach\n\n- **Lżejsze nagrywanie jednym kliknięciem.** Gdy nagrywanie nie nadąża i klipy zaczynają się ciąć, karta stanu pokazuje przycisk „Lżejsze nagrywanie” (720p, 30 FPS, 4 Mb/s, priorytet gry i kodowanie na karcie graficznej). Gdy Replay jest schowany w zasobniku podczas gry, raz na sesję pojawi się dymek, którego kliknięcie włącza ten profil.\n- **Dobre ustawienia od startu na słabszym PC.** Nowa instalacja na komputerze z 4 lub mniej wątkami procesora albo poniżej ~7 GB RAM zaczyna od lekkiego profilu. Istniejące ustawienia nie są zmieniane.\n- **Dźwięk bez przerw w ciężkich grach.** Przechwytywanie dźwięku korzysta z harmonogramu multimediów Windows (MMCSS), więc obciążony procesor nie wycina fragmentów audio z klipów.\n- **Mniej pracy w tle.** Rzadsze skanowanie procesów dla statusu Discord.\n- **Poprawka wyglądu.** Filtr gier w Bibliotece od razu pokazuje „Wszystkie gry i aplikacje”.\n\nInstalator nie jest podpisany certyfikatem; Windows SmartScreen może poprosić o potwierdzenie („Więcej informacji” → „Uruchom mimo to”).\r\n"
     }
   }
 }

@@ -57,6 +57,8 @@
       links: 'Linki',
       others: 'Inne aplikacje',
       releaseNotes: 'Informacje o wydaniu',
+      whatsNew: 'Co nowego w wersji {v}',
+      notesMore: 'Pełne informacje o wydaniu',
       repo: 'Repozytorium GitHub',
       allReleases: 'Wszystkie wydania',
       notFound: 'Nie znaleziono aplikacji.',
@@ -127,6 +129,8 @@
       links: 'Links',
       others: 'More apps',
       releaseNotes: 'Release notes',
+      whatsNew: "What's new in {v}",
+      notesMore: 'Full release notes',
       repo: 'GitHub repository',
       allReleases: 'All releases',
       notFound: 'App not found.',
@@ -222,6 +226,42 @@
     return age >= 0 && age < FRESH_DAYS * 864e5;
   };
 
+  /* Informacje o wydaniu z GitHuba: bezpieczny, uproszczony Markdown. */
+  function mdInline(str) {
+    let h = esc(str);
+    h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
+    h = h.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/__([^_]+)__/g, '<b>$1</b>');
+    h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, txt, url) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${txt}</a>`);
+    return h;
+  }
+  function mdLite(src) {
+    const lines = String(src || '').replace(/\r/g, '').replace(/<!--[\s\S]*?-->/g, '').split('\n');
+    let out = '', list = null, para = [];
+    const flushP = () => { if (para.length) { out += `<p>${mdInline(para.join(' '))}</p>`; para = []; } };
+    const flushL = () => { if (list) { out += `</${list}>`; list = null; } };
+    let n = 0;
+    for (const raw of lines) {
+      if (n > 60) break;
+      const line = raw.trim();
+      let m;
+      if (!line) { flushP(); flushL(); continue; }
+      n++;
+      if ((m = line.match(/^#{1,6}\s+(.*)$/))) { flushP(); flushL(); out += `<h4>${mdInline(m[1].replace(/#+$/, ''))}</h4>`; continue; }
+      if ((m = line.match(/^[-*+]\s+(.*)$/)) || (m = line.match(/^\d+[.)]\s+(.*)$/))) {
+        flushP();
+        const kind = /^\d/.test(line) ? 'ol' : 'ul';
+        if (list !== kind) { flushL(); out += `<${kind}>`; list = kind; }
+        out += `<li>${mdInline(m[1].replace(/^\[[ xX]\]\s*/, ''))}</li>`;
+        continue;
+      }
+      if (/^(-{3,}|\*{3,}|_{3,})$/.test(line) || /^!\[/.test(line) || /^<\/?[a-z]/i.test(line)) continue;
+      flushL();
+      para.push(line.replace(/^>\s?/, ''));
+    }
+    flushP(); flushL();
+    return out;
+  }
+
   function fillMeta() {
     for (const app of APPS) {
       const d = rel[app.id] || {};
@@ -240,6 +280,16 @@
       });
       $$(`[data-new="${id}"]`).forEach((el) => { el.hidden = !isFresh(app); });
       $$(`[data-notes="${id}"]`).forEach((el) => { if (d.url) el.href = d.url; });
+      $$(`[data-whatsnew="${id}"]`).forEach((el) => {
+        const html = d.notes ? mdLite(d.notes) : '';
+        el.hidden = !html;
+        if (!html) return;
+        el.querySelector('.whatsnew__title').textContent = t('whatsNew').replace('{v}', version(app));
+        const body = el.querySelector('.whatsnew__body');
+        if (body.dataset.src !== d.notes) { body.dataset.src = d.notes; body.innerHTML = html; }
+        const more = el.querySelector('.whatsnew__more');
+        if (d.url) more.href = d.url;
+      });
       if (app.repo) $$(`[data-download="${id}"]`).forEach((el) => { el.href = downloadUrl(app); });
     }
   }
@@ -298,6 +348,7 @@
         size: asset ? asset.size : null,
         file: asset ? asset.name : null,
         url: j.html_url || null,
+        notes: typeof j.body === 'string' ? j.body.slice(0, 6000) : null,
       };
       // Brakujące pola uzupełnij z kopii, jeśli dotyczy tej samej wersji.
       if (!data.size || !data.date) {
@@ -306,6 +357,7 @@
           data.size = data.size || s.size || null;
           data.date = data.date || s.date || null;
           data.file = data.file || s.file || null;
+          data.notes = data.notes || s.notes || null;
         }
       }
     } catch (e) {
@@ -573,6 +625,12 @@
               </div></section>` : ''}
           </aside>
         </div>
+
+        <section class="whatsnew" data-whatsnew="${esc(app.id)}" hidden>
+          <div class="whatsnew__head">${ic('sparkle')}<h2 class="card-title whatsnew__title"></h2></div>
+          <div class="whatsnew__body"></div>
+          <a class="whatsnew__more" href="${esc(repoUrl(app))}/releases/latest" target="_blank" rel="noopener noreferrer">${esc(t('notesMore'))}${ic('external', 'ic--sm')}</a>
+        </section>
 
         ${renderDistribution(app)}
 

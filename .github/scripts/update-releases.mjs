@@ -41,6 +41,7 @@ for (const app of apps) {
       size: asset ? asset.size : null,
       file: asset ? asset.name : null,
       url: j.html_url || null,
+      notes: typeof j.body === 'string' && j.body.trim() ? j.body.slice(0, 6000) : null,
     };
     console.log(`${app.id}: v${result[app.id].v}, ${result[app.id].size} B, ${result[app.id].date}`);
   } catch (e) {

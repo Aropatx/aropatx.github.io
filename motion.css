@@ -280,7 +280,7 @@
 }
 
 /* =========================================================
-   Warstwa 2: WebGL, cząsteczki, kursor, pasek funkcji
+   Warstwa 2: WebGL, cząsteczki, kursor
    ========================================================= */
 
 /* ---------- Tło WebGL ---------- */
@@ -310,29 +310,6 @@
 .home__head h1 { font-size: clamp(2.8rem, 6.4vw, 5.2rem); line-height: 1; letter-spacing: -.055em; }
 .ch { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), color .3s; }
 .motion-ok .ch.ch { translate: 0 calc(var(--lift, 0) * -.16em); color: color-mix(in srgb, var(--gold-light) calc(var(--lift, 0) * 100%), var(--text)); transition: translate .3s cubic-bezier(.3, 1.6, .5, 1), color .3s; }
-
-/* ---------- Pasek funkcji ---------- */
-.marquee {
-  --skew: 0deg;
-  position: relative;
-  margin: clamp(26px, 4vw, 46px) calc(var(--gutter) * -1) 6px;
-  padding-block: 14px;
-  overflow: hidden;
-  border-block: 1px solid #3a3226;
-  background: linear-gradient(90deg, #0d0c0f, #19150f 50%, #0d0c0f);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  transform: skewY(calc(var(--skew) * .25));
-}
-.marquee__track { display: flex; width: max-content; transform: skewX(calc(var(--skew) * -1)); }
-.marquee__row { display: flex; align-items: center; gap: 28px; padding-right: 28px; flex: none; }
-.motion-ok .marquee__track { animation: marq 46s linear infinite; }
-.marquee:hover .marquee__track { animation-play-state: paused; }
-@keyframes marq { to { transform: translateX(-50%) skewX(calc(var(--skew) * -1)); } }
-.marquee__w { font-size: clamp(1.4rem, 3vw, 2.3rem); font-weight: 720; letter-spacing: -.035em; white-space: nowrap; color: var(--text); transition: color .3s; }
-.marquee__w.is-out { color: transparent; -webkit-text-stroke: 1px #e8bd6daa; }
-.marquee__w:hover { color: var(--gold-light); -webkit-text-stroke: 0; }
-.marquee__s { width: 24px; height: 24px; flex: none; fill: var(--gold); stroke: var(--gold); stroke-width: 1; stroke-linejoin: round; }
-.motion-ok .marquee__s { animation: orbit 6s linear infinite; }
 
 /* ---------- Karuzela odpływa przy przewijaniu ---------- */
 @supports (animation-timeline: view()) {
@@ -390,9 +367,6 @@
   to { clip-path: circle(150vmax at var(--vx, 50%) var(--vy, 40%)); }
 }
 
-@media (max-width: 840px) {
-  .marquee { margin-inline: calc(var(--gutter) * -1); }
-}
 @media (prefers-reduced-motion: reduce) {
   .cur-dot, .cur-ring, .swarm { display: none; }
 }
@@ -415,3 +389,31 @@
   mix-blend-mode: screen;
 }
 .tile:hover::before { opacity: 1; }
+
+/* ---------- Zmiana slajdu: koło rozchodzące się od ikony ---------- */
+.motion-ok .spot__slide.is-active { animation: slideReveal .9s cubic-bezier(.7, 0, .2, 1) both; z-index: 1; }
+.motion-ok .spot__slide:not(.is-active) { transition: opacity .5s .45s, visibility 0s .95s; }
+@keyframes slideReveal { from { clip-path: circle(0 at 82% 50%); } to { clip-path: circle(140% at 82% 50%); } }
+
+/* ---------- Duża nazwa w tle banera i slajdu ---------- */
+.ghost {
+  position: absolute;
+  z-index: -1;
+  right: -.04em;
+  bottom: -.2em;
+  white-space: nowrap;
+  font-size: clamp(5rem, 11vw, 9.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--a1) 40%, #ffffff22);
+  opacity: .35;
+  pointer-events: none;
+  user-select: none;
+  translate: calc(var(--px, 0) * -24px) 0;
+  transition: translate .6s var(--ease);
+}
+.motion-ok .spot__slide.is-active .ghost, .motion-ok .banner .ghost { animation: ghostIn 1.4s .2s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes ghostIn { from { opacity: 0; transform: translateX(8%); letter-spacing: .02em; } }
+@media (max-width: 840px) { .ghost { display: none; } }

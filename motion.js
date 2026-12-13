@@ -88,6 +88,20 @@
     decodeTimers.set(el, requestAnimationFrame(step));
   }
 
+  /* ---------- Duża nazwa aplikacji w tle banera ---------- */
+  function ghostName() {
+    view.querySelectorAll('.banner, .spot__slide').forEach((el) => {
+      if (el.querySelector('.ghost')) return;
+      const h = el.querySelector('h1, h2');
+      if (!h) return;
+      const g = document.createElement('span');
+      g.className = 'ghost';
+      g.setAttribute('aria-hidden', 'true');
+      g.textContent = h.dataset.text || h.getAttribute('aria-label') || h.textContent;
+      el.prepend(g);
+    });
+  }
+
   /* ---------- Pojawianie się przy przewijaniu ---------- */
   const io = 'IntersectionObserver' in window && !reduce
     ? new IntersectionObserver((entries) => {
@@ -123,7 +137,7 @@
     syncAccent();
     if (reduce) return;
     splitLetters(view.querySelector('.home__head h1'));
-    marquee();
+    ghostName();
     setupReveal();
     const banner = view.querySelector('.banner h1');
     if (banner && !banner.dataset.text) decode(banner);
@@ -156,40 +170,6 @@
   afterRender();
   onScroll();
   window.addEventListener('beforeprint', () => view.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in')));
-
-  /* ---------- Pasek z funkcjami aplikacji (marquee) ---------- */
-  function marquee() {
-    const spot = view.querySelector('.spot');
-    if (!spot || view.querySelector('.marquee') || !Array.isArray(window.APPS)) return;
-    const lang = root.lang === 'en' ? 'en' : 'pl';
-    const words = [];
-    window.APPS.forEach((a) => (a.features || []).forEach((f) => {
-      const w = f.title && (f.title[lang] || f.title.pl);
-      if (w && !words.includes(w)) words.push(w);
-    }));
-    if (!words.length) return;
-    const esc = (x) => String(x).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
-    const row = words.map((w, i) => `<span class="marquee__w${i % 2 ? ' is-out' : ''}">${esc(w)}</span><svg class="marquee__s" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg>`).join('');
-    const el = document.createElement('div');
-    el.className = 'marquee';
-    el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = `<div class="marquee__track"><div class="marquee__row">${row}</div><div class="marquee__row">${row}</div></div>`;
-    spot.after(el);
-  }
-
-  /* Prędkość przewijania pochyla pasek */
-  if (!reduce) {
-    let lastY = window.scrollY, skew = 0, raf = 0;
-    const tick = () => {
-      const y = window.scrollY;
-      const v = y - lastY; lastY = y;
-      skew += (Math.max(-14, Math.min(14, v * 0.35)) - skew) * 0.15;
-      const m = view.querySelector('.marquee');
-      if (m) m.style.setProperty('--skew', skew.toFixed(2) + 'deg');
-      raf = Math.abs(skew) > 0.05 ? requestAnimationFrame(tick) : 0;
-    };
-    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
-  }
 
   /* ---------- Litery „Biblioteka” podskakują przy kursorze ---------- */
   const fineP = window.matchMedia('(hover: hover) and (pointer: fine)').matches;

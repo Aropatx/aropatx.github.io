@@ -234,8 +234,21 @@
     h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, txt, url) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${txt}</a>`);
     return h;
   }
+  // Gdy opis ma sekcje „## Polski” i „## English”, pokaż tylko tę w języku strony.
+  function pickLang(src) {
+    const text = String(src || '').replace(/^\uFEFF/, '');
+    const re = /^#{1,6}\s*(polski|polish|po polsku|english|angielski|in english)\s*$/gim;
+    const marks = [];
+    let m;
+    while ((m = re.exec(text))) marks.push({ at: m.index, end: re.lastIndex, pl: /pol/i.test(m[1]) });
+    if (marks.length < 2) return text;
+    const want = lang === 'pl';
+    const i = marks.findIndex((x) => x.pl === want);
+    if (i < 0) return text;
+    return text.slice(0, marks[0].at) + text.slice(marks[i].end, i + 1 < marks.length ? marks[i + 1].at : undefined);
+  }
   function mdLite(src) {
-    const lines = String(src || '').replace(/\r/g, '').replace(/<!--[\s\S]*?-->/g, '').split('\n');
+    const lines = pickLang(src).replace(/\r/g, '').replace(/<!--[\s\S]*?-->/g, '').split('\n');
     let out = '', list = null, para = [];
     const flushP = () => { if (para.length) { out += `<p>${mdInline(para.join(' '))}</p>`; para = []; } };
     const flushL = () => { if (list) { out += `</${list}>`; list = null; } };

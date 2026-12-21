@@ -12,7 +12,7 @@
       title: 'Gry i aplikacje na Androida', soon: 'Kiedyś tu będą.',
       lead: 'Nie ma jeszcze daty ani listy tytułów. Gdy coś będzie gotowe, znajdziesz to na tej stronie.',
       games: 'Gry', apps: 'Aplikacje', planned: 'W planach',
-      win: 'Zobacz aplikacje na Windows', gh: 'Profil na GitHubie',
+      win: 'Zobacz aplikacje na Windows',
       try: 'Na razie w tym telefonie działa jedna minigra. Dotknij ikony „Wieża”.',
       phone: 'Interaktywny telefon', tower: 'Wieża', home: 'Ekran główny',
       emptyGames: 'Tu pojawi się pierwsza gra.', emptyApps: 'Tu pojawi się pierwsza aplikacja.',
@@ -23,7 +23,7 @@
       title: 'Games and apps for Android', soon: 'Coming someday.',
       lead: 'There is no date and no list of titles yet. When something is ready, you will find it on this page.',
       games: 'Games', apps: 'Apps', planned: 'Planned',
-      win: 'See the Windows apps', gh: 'GitHub profile',
+      win: 'See the Windows apps',
       try: 'For now, this phone has one working mini game. Tap the “Tower” icon.',
       phone: 'Interactive phone', tower: 'Tower', home: 'Home screen',
       emptyGames: 'The first game will show up here.', emptyApps: 'The first app will show up here.',
@@ -189,7 +189,6 @@
           <p class="droid__try">${T.try}</p>
           <div class="droid__acts">
             <a class="btn btn--accent btn--lg" href="/">${ic('monitor')}${T.win}</a>
-            <a class="btn btn--ghost btn--lg" href="https://github.com/Aropatx" target="_blank" rel="noopener noreferrer">${ic('github')}${T.gh}</a>
           </div>
         </div>
         <div class="ph" role="group" aria-label="${T.phone}">

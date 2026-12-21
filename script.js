@@ -33,6 +33,10 @@
       homeSub: 'Lekkie aplikacje na Windows 10 i 11.',
       homeTry: 'Wypróbuj je w przeglądarce',
       updates: 'Ostatnie aktualizacje',
+      android: 'Na Androida',
+      planned: 'W planach',
+      androidMore: 'Zajrzyj i zagraj w minigrę',
+      osAndroid: 'Ta aplikacja działa na Windows. Gry i aplikacje na Androida są dopiero w planach.',
       showApp: 'Pokaż {app}',
       noResults: 'Brak aplikacji pasujących do wyszukiwania.',
       noResultsFor: 'Nic nie pasuje do „{q}”.',
@@ -108,6 +112,10 @@
       homeSub: 'Lightweight apps for Windows 10 and 11.',
       homeTry: 'Try them in your browser',
       updates: 'Latest updates',
+      android: 'For Android',
+      planned: 'Planned',
+      androidMore: 'Take a look and play a mini game',
+      osAndroid: 'This app runs on Windows. Games and apps for Android are still being planned.',
       showApp: 'Show {app}',
       noResults: 'No apps match your search.',
       noResultsFor: 'Nothing matches “{q}”.',
@@ -433,7 +441,7 @@
     if (i < 0) return esc(s);
     return esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + query.length)) + '</mark>' + esc(s.slice(i + query.length));
   };
-  // Adresy: /  ·  /<id>/  ·  /privacy/ . Pliki pod tymi adresami tworzy .github/scripts/build-pages.mjs.
+  // Adresy: /  ·  /<id>/  ·  /android/  ·  /privacy/ . Pliki pod tymi adresami tworzy .github/scripts/build-pages.mjs.
   const pathOf = (id) => (id ? `/${encodeURIComponent(id)}/` : '/');
   const iconUrl = (app) => (/^(https?:|\/|data:)/.test(app.icon || '') ? app.icon : '/' + (app.icon || ''));
   const route = () => {
@@ -615,6 +623,11 @@
   }
   const updates = () => `<section class="updates" data-updates hidden><h2 class="sec-title">${esc(t('updates'))}</h2><ol class="upds"></ol></section>`;
 
+  function androidBand() {
+    const a = window.SAT_ANDROID.text(lang);
+    return `<a class="droid-band" href="/android/"><div><h2>${esc(a.title)}</h2><p>${esc(a.soon)}</p><span class="droid-band__link">${esc(t('androidMore'))}${ic('arrow', 'ic--sm')}</span></div><span class="droid-band__ph" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>`;
+  }
+
   function renderHome() {
     const list = APPS.filter(matches);
     const grid = list.length
@@ -631,7 +644,7 @@
           <h2 class="sec-title" id="catalog-title">${esc(query ? t('results') : t('allApps'))}</h2>
           ${grid}
         </section>
-        ${!query ? updates() : ''}
+        ${!query ? updates() + androidBand() : ''}
       </section>`;
     document.title = t('title');
   }
@@ -659,7 +672,7 @@
     const info = (app.info || []).map((r) => `<div><dt>${esc(tx(r.label))}</dt><dd>${vhtml(app, r.value)}</dd></div>`).join('');
     const others = APPS.filter((a) => a.id !== app.id);
     const osNote = userOs ? `
-      <div class="os-note">${ic('monitor')}<p>${esc(t('os').replace('{os}', userOs))}</p>
+      <div class="os-note">${ic('monitor')}<p>${userOs === 'Android' ? `${esc(t('osAndroid'))} <a href="/android/">${esc(t('androidMore'))}</a>` : esc(t('os').replace('{os}', userOs))}</p>
       <button type="button" class="btn btn--sm btn--ghost" data-copy>${ic('copy')}${esc(t('copy'))}</button></div>` : '';
 
     view.innerHTML = `
@@ -793,13 +806,19 @@
   function render() {
     const id = route();
     const app = id ? byId(id) : null;
+    window.SAT_ANDROID.stop();
     renderSidebar(id || null);
     if (!app) { stickyObs && stickyObs.disconnect(); document.getElementById('stickyDl')?.remove(); }
     if (!id) renderHome();
     else if (id === 'privacy') renderPrivacy();
+    else if (id === 'android') document.title = window.SAT_ANDROID.render(view, { lang, ic });
     else if (app) renderDetail(app);
     else renderNotFound();
     $('#navLibrary').classList.toggle('is-active', !id);
+    for (const el of [$('#navAndroid'), $('#sideAndroid')]) {
+      el.classList.toggle('is-active', id === 'android');
+      if (id === 'android') el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+    }
     $('#privacyLink')?.setAttribute('aria-current', id === 'privacy' ? 'page' : 'false');
     fillMeta();
   }
@@ -841,7 +860,7 @@
     const a = e.target.closest('a[href]');
     if (!a || a.target || a.origin !== location.origin || a.hash) return;
     const id = decodeURIComponent(a.pathname.replace(/^\/+|\/+$/g, ''));
-    if (id && id !== 'privacy' && !byId(id)) return;
+    if (id && id !== 'privacy' && id !== 'android' && !byId(id)) return;
     e.preventDefault();
     go(id);
   });

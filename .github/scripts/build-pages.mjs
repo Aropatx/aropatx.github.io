@@ -64,9 +64,15 @@ writeFileSync('privacy/index.html', page({
   desc: 'Jakie dane przetwarza strona SAT i serwisy, z których korzysta.',
 }, '<h1>Prywatność</h1><p>Strona nie ma kont użytkowników, reklam ani narzędzi analitycznych.</p>'));
 
+mkdirSync('android', { recursive: true });
+writeFileSync('android/index.html', page({
+  title: 'Gry i aplikacje na Androida — SAT', path: '/android/', image: '/og/android.jpg',
+  desc: 'Gry i aplikacje SAT na Androida są w planach. Na razie możesz zagrać w minigrę w przeglądarce.',
+}, '<h1>Gry i aplikacje na Androida</h1><p>Kiedyś tu będą. Nie ma jeszcze daty ani listy tytułów.</p><p><a href="/">Zobacz aplikacje na Windows</a></p>'));
+
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['/', ...apps.map((a) => `/${a.id}/`), '/privacy/'].map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}
+${['/', ...apps.map((a) => `/${a.id}/`), '/android/', '/privacy/'].map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}
 </urlset>
 `);
-console.log(`Zapisano strony: ${apps.map((a) => a.id).join(', ')}, privacy`);
+console.log(`Zapisano strony: ${apps.map((a) => a.id).join(', ')}, android, privacy`);

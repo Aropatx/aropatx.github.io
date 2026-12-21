@@ -17,7 +17,7 @@
   /* ---------- Kolory atmosfery: aktywna aplikacja ---------- */
   let lastAccent = '';
   function syncAccent() {
-    const src = view.querySelector('.spot__slide.is-active, .detail');
+    const src = view.querySelector('.spot__slide.is-active, .detail, .droid');
     let a1 = '', a2 = '';
     if (src) {
       a1 = src.style.getPropertyValue('--a1').trim();
@@ -116,7 +116,7 @@
   const GROUPS = [
     '.catalog > .sec-title', '.tiles > .tile',
     '.actionbar', '.os-note', '.detail__main > .panel', '.detail__main .sec-title', '.feats > .feat',
-    '.detail__side > .panel', '.distribution', '.updates > .sec-title', '.more > .sec-title', '.minis > .mini',
+    '.detail__side > .panel', '.distribution', '.updates > .sec-title', '.droid-band', '.more > .sec-title', '.minis > .mini',
   ];
   function setupReveal() {
     if (!io) return;

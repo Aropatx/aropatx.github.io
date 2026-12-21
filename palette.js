@@ -14,12 +14,12 @@
   const TXT = {
     pl: {
       open: 'Szybkie wyszukiwanie', ph: 'Wpisz nazwę aplikacji lub polecenie…', go: 'Otwórz', dl: 'Pobierz', home: 'Biblioteka',
-      priv: 'Prywatność', andr: 'Gry i aplikacje na Androida', lang: 'Switch to English', coffee: 'Kup mi kawę', gh: 'Profil na GitHubie', none: 'Brak wyników.',
+      priv: 'Prywatność', andr: 'Gry i aplikacje na Androida', lang: 'Switch to English', coffee: 'Kup mi kawę', none: 'Brak wyników.',
       gApps: 'Aplikacje', gDl: 'Pobieranie', gMore: 'Inne', hint: 'Enter, aby wybrać · Esc, aby zamknąć',
     },
     en: {
       open: 'Quick search', ph: 'Type an app name or command…', go: 'Open', dl: 'Download', home: 'Library',
-      priv: 'Privacy', andr: 'Games and apps for Android', lang: 'Przełącz na polski', coffee: 'Buy me a coffee', gh: 'GitHub profile', none: 'No results.',
+      priv: 'Privacy', andr: 'Games and apps for Android', lang: 'Przełącz na polski', coffee: 'Buy me a coffee', none: 'No results.',
       gApps: 'Apps', gDl: 'Download', gMore: 'More', hint: 'Enter to select · Esc to close',
     },
   };
@@ -54,7 +54,6 @@
     a.push({ g: T('gMore'), ic: 'globe', label: T('lang'), run: () => document.querySelector(`.lang__btn[data-lang="${L() === 'pl' ? 'en' : 'pl'}"]`)?.click() });
     a.push({ g: T('gMore'), ic: 'shield', label: T('priv'), run: () => { window.SAT.go('privacy'); } });
     a.push({ g: T('gMore'), ic: 'coffee', label: T('coffee'), run: () => window.open('https://buymeacoffee.com/aropatx', '_blank', 'noopener') });
-    a.push({ g: T('gMore'), ic: 'github', label: T('gh'), run: () => window.open('https://github.com/Aropatx', '_blank', 'noopener') });
     return a;
   }
 

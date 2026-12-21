@@ -82,8 +82,7 @@
       privacySupportText: 'Przycisk „Kup mi kawę” otwiera zewnętrzny serwis Buy Me a Coffee. Przy wpłacie serwis może udostępnić twórcy nazwę, adres e-mail, wiadomość oraz kwotę i datę wpłaty.',
       privacySupportLink: 'Polityka prywatności Buy Me a Coffee',
       privacyContact: 'Kontakt',
-      privacyContactText: 'Profil autora katalogu znajduje się na GitHubie. W sprawach danych przetwarzanych przez GitHub skorzystaj z jego formularza dotyczącego prywatności.',
-      privacyAuthorLink: 'Aropatx na GitHubie',
+      privacyContactText: 'W sprawach danych przetwarzanych przez GitHub skorzystaj z jego formularza dotyczącego prywatności.',
       privacyGithubContactLink: 'Formularz GitHub Privacy',
       close: 'Zamknij',
       mdTitle: 'Pobieranie {app}',
@@ -161,8 +160,7 @@
       privacySupportText: 'The “Buy me a coffee” link opens the external Buy Me a Coffee website. For a contribution, the service may share your name, email address, message, and the amount and date of the contribution with the creator.',
       privacySupportLink: 'Buy Me a Coffee Privacy Policy',
       privacyContact: 'Contact',
-      privacyContactText: 'The catalog maintainer has a profile on GitHub. For questions about data handled by GitHub, use its privacy contact form.',
-      privacyAuthorLink: 'Aropatx on GitHub',
+      privacyContactText: 'For questions about data handled by GitHub, use its privacy contact form.',
       privacyGithubContactLink: 'GitHub privacy contact form',
       close: 'Close',
       mdTitle: 'Downloading {app}',
@@ -786,7 +784,6 @@
           <h2 class="card-title">${esc(t('privacyContact'))}</h2>
           <p>${esc(t('privacyContactText'))}</p>
           <div class="reference-links">
-            ${externalLink('https://github.com/Aropatx', t('privacyAuthorLink'))}
             ${externalLink('https://support.github.com/contact/privacy', t('privacyGithubContactLink'))}
           </div>
         </section>

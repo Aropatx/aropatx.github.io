@@ -1,0 +1,89 @@
+/* Strona /android/ i jej zapowiedź na stronie głównej */
+.droid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(28px, 6vw, 96px); }
+.droid h1 { max-width: 11ch; font-size: clamp(2.5rem, 5.2vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -.055em; text-wrap: balance; }
+.droid p { max-width: 46ch; margin: 0; color: var(--muted); }
+.droid .droid__soon { margin: 20px 0 8px; color: var(--a1); font-size: clamp(1.3rem, 2.2vw, 1.8rem); font-weight: 650; letter-spacing: -.02em; }
+.droid__plan { max-width: 430px; margin: 26px 0; padding: 0; list-style: none; }
+.droid__plan li { display: flex; align-items: center; gap: 13px; padding: 14px 2px; }
+.droid__plan li + li { border-top: 1px solid var(--line); }
+.droid__plan .ic { color: var(--a1); }
+.droid__plan b { font-weight: 650; }
+.droid__plan span { margin-left: auto; color: var(--muted); font-size: var(--fs-small); }
+.droid__acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+/* ---------- Telefon ---------- */
+.ph {
+  position: relative;
+  width: 318px;
+  padding: 9px;
+  border-radius: 50px;
+  background: linear-gradient(145deg, #4b5550, #191c1b 30%, #0d0f0e 70%, #3a423e);
+  box-shadow: 0 50px 90px -30px #000, 0 30px 140px -30px color-mix(in srgb, var(--a1) 55%, transparent);
+}
+.ph::after { content: ""; position: absolute; right: -3px; top: 150px; width: 3px; height: 62px; border-radius: 0 3px 3px 0; background: #39403c; }
+.ph__screen { position: relative; aspect-ratio: 1 / 2; border-radius: 42px; overflow: hidden; isolation: isolate; background: radial-gradient(130% 60% at 85% 8%, #3ddc84, transparent 62%), radial-gradient(120% 70% at 0 60%, #0c6b78, transparent 70%), #06281f; color: #fff; }
+.ph__status { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 13px 24px; font-size: 13px; font-weight: 600; pointer-events: none; }
+.ph__status::before { content: ""; position: absolute; left: 50%; top: 13px; width: 17px; height: 17px; margin-left: -8px; border-radius: 50%; background: #050706; }
+.ph__status i { width: 22px; height: 11px; border: 1.5px solid #fff; border-radius: 3.5px; background: linear-gradient(90deg, #fff 70%, transparent 0) content-box; padding: 1.5px; }
+.ph__desk { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 82px 24px 62px; }
+.ph__clock b { display: block; font-size: 74px; font-weight: 300; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.ph__clock span { display: block; margin-top: 8px; font-size: 15px; }
+.ph__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ph__grid button { display: grid; justify-items: center; gap: 8px; padding: 6px 0; border: 0; border-radius: 16px; background: none; color: #fff; font-size: 13px; font-weight: 550; }
+.ph__ic { display: grid; width: 64px; height: 64px; border-radius: 21px; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.ph__grid button:hover .ph__ic { transform: scale(1.08); }
+.ph__ic--games, .ph__ic--apps { grid-template-columns: 1fr 1fr; gap: 6px; padding: 12px; background: #ffffff2b; }
+.ph__ic--games i, .ph__ic--apps i, .ph__slots i { border: 1.5px dashed #ffffffb0; border-radius: 6px; }
+.ph__ic--games i { border-radius: 50%; }
+.ph__ic--tower { align-content: end; justify-items: center; gap: 2px; padding: 0 0 13px; background: linear-gradient(160deg, #123c55, #0a1b2b); }
+.ph__ic--tower i { height: 10px; border-radius: 2px; }
+.ph__ic--tower i:nth-child(1) { width: 20px; background: #ffd76e; translate: 5px 0; }
+.ph__ic--tower i:nth-child(2) { width: 30px; background: #46c8c0; translate: 2px 0; }
+.ph__ic--tower i:nth-child(3) { width: 40px; background: #3ddc84; }
+.motion-ok .ph__ic--tower i:nth-child(1) { animation: twHop 2.6s ease-in-out infinite; }
+@keyframes twHop { 0%, 55%, 100% { transform: none; } 70% { transform: translate(-5px, -9px); } 85% { transform: translate(-5px, 0); } }
+.ph__app { position: absolute; inset: 0; z-index: 2; overflow: hidden; background: #0b2620; }
+.ph__app[hidden] { display: none; }
+.ph__home { position: absolute; inset: auto 0 0; z-index: 4; width: 170px; height: 34px; margin-inline: auto; padding: 0; border: 0; background: none; }
+.ph__home::after { content: ""; position: absolute; inset: auto 28px 10px; height: 5px; border-radius: 5px; background: #fff; }
+.ph__empty { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 40px 28px; text-align: center; }
+.ph__empty h3 { font-size: 27px; font-weight: 650; letter-spacing: -.03em; }
+.ph__slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 26px 0; }
+.ph__slots i { aspect-ratio: 1; border-radius: 19px; opacity: .55; }
+.ph__empty p { color: #ffffffd0; }
+.tw { display: block; width: 100%; height: 100%; touch-action: manipulation; cursor: pointer; }
+.tw:focus-visible { outline: none; }
+.tw__say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Zapowiedź na stronie głównej ---------- */
+.droid-band {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px;
+  margin-top: clamp(40px, 6vw, 72px); min-height: 168px; padding: 24px clamp(20px, 3vw, 36px);
+  border-radius: var(--r-hero); border: 1px solid #2b5b46; overflow: hidden;
+  background: radial-gradient(70% 180% at 88% 100%, #3ddc8455, transparent 70%), #101c18;
+}
+.droid-band h2 { font-size: clamp(1.35rem, 2.5vw, 2rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.12; }
+.droid-band p { margin: 7px 0 0; color: #c4d6cd; }
+.droid-band .ic { color: #3ddc84; }
+.droid-band__link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: #7ff0b0; font-weight: 650; }
+.droid-band__ph { align-self: end; width: 128px; height: 126px; margin: 0 clamp(0px, 4vw, 60px) -24px 0; padding: 26px 16px 0; border: 5px solid #26302b; border-bottom: 0; border-radius: 26px 26px 0 0; background: linear-gradient(150deg, #3ddc84, #0c6b52); display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 12px; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+.droid-band__ph i { aspect-ratio: 1; border: 1.5px dashed #ffffffc0; border-radius: 11px; }
+.droid-band:hover .droid-band__ph { transform: translateY(-9px) rotate(-3deg); }
+
+.side-soon { margin-top: 12px; }
+.side-soon .side-home__ic { background: #3ddc841f; color: #3ddc84; }
+.side-soon small { display: block; margin-top: 2px; color: var(--dim); font-size: .75rem; }
+
+@media (max-width: 1080px) { .ph { width: 286px; } }
+@media (max-width: 840px) {
+  .droid { grid-template-columns: minmax(0, 1fr); }
+  .droid h1 { max-width: none; }
+  .ph { width: min(318px, 100%); margin-inline: auto; }
+}
+@media (max-width: 580px) {
+  .brand__name { display: none; }
+  .nav__links { margin-left: -4px; }
+  .droid__acts .btn { flex: 1 1 100%; }
+  .droid-band__ph { width: 92px; height: 110px; padding: 20px 11px 0; gap: 8px; margin-right: 0; }
+}
+@media (max-width: 385px) { .coffee--nav .coffee__short { display: none !important; } }

@@ -24,10 +24,13 @@
   <script>document.documentElement.classList.add("js")</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f8e6a8'/%3E%3Cstop offset='.5' stop-color='%23d4af37'/%3E%3Cstop offset='1' stop-color='%23a07a1c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230d0b08'/%3E%3Cpath d='M32 14v22m-10-10 10 10 10-10M18 46h28' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/sat-192.png">
   <link rel="preconnect" href="https://api.github.com" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261221">
-  <link rel="stylesheet" href="/motion.css?v=20261221">
-  <link rel="stylesheet" href="/showcase.css?v=20261221">
+  <link rel="stylesheet" href="/styles.css?v=20261222">
+  <link rel="stylesheet" href="/motion.css?v=20261222">
+  <link rel="stylesheet" href="/showcase.css?v=20261222">
+  <link rel="stylesheet" href="/android.css?v=20261222">
 </head>
 <body>
 <noscript><p style="margin:0;padding:12px 18px;background:#292117;color:#f6d68d;text-align:center;font:15px system-ui,sans-serif">Ta strona wymaga JavaScriptu. / This site requires JavaScript.</p><p style="margin:0;padding:12px 18px;text-align:center;font:15px system-ui,sans-serif;color:#c0bac0">Downloader Studio: <a style="color:#f6d68d" href="https://github.com/Aropatx/DownloaderStudio-Installer/releases/latest">GitHub</a> · Replay: <a style="color:#f6d68d" href="https://github.com/Aropatx/Replay/releases/latest">GitHub</a> · Xylos: <a style="color:#f6d68d" href="https://github.com/Aropatx/xylos/releases/latest">GitHub</a></p></noscript>
@@ -56,6 +59,8 @@
     <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 6h10a5 5 0 0 1 5 5.4l-.4 4.4a2.6 2.6 0 0 1-4.6 1.4L15 15H9l-2 2.2a2.6 2.6 0 0 1-4.6-1.4L2 11.4A5 5 0 0 1 7 6z"/><path d="M8 9v4M6 11h4M15.5 9.5h.01M17.5 12h.01"/></symbol>
     <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
     <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path class="coffee__steam" d="M6 2v2M10 2v2M14 2v2"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
@@ -98,6 +103,7 @@
     </a>
     <nav class="nav__links" aria-label="Menu">
       <a href="/" class="is-active" id="navLibrary" data-ui="library">Biblioteka</a>
+      <a href="/android/" id="navAndroid">Android</a>
     </nav>
     <div class="nav__actions">
       <a class="coffee coffee--nav" href="https://buymeacoffee.com/aropatx" target="_blank" rel="noopener noreferrer" data-ui-aria="coffee" aria-label="Kup mi kawę">
@@ -126,6 +132,7 @@
       <a class="side-home" href="/" id="sideHome"><span class="side-home__ic"><svg class="ic ic--sm"><use href="#i-grid"/></svg></span><span data-ui="allApps">Wszystkie aplikacje</span></a>
       <div class="sidebar__label" data-ui="appsNav">Aplikacje</div>
       <div class="sidebar__list" id="sideList"></div>
+      <a class="side-home side-soon" href="/android/" id="sideAndroid"><span class="side-home__ic"><svg class="ic ic--sm"><use href="#i-phone"/></svg></span><span><span data-ui="android">Na Androida</span><small data-ui="planned">W planach</small></span></a>
     </nav>
     <a class="coffee coffee--side" href="https://buymeacoffee.com/aropatx" target="_blank" rel="noopener noreferrer">
       <span class="coffee__ic" aria-hidden="true"><svg class="ic"><use href="#i-coffee"/></svg></span>
@@ -165,13 +172,14 @@
 <div class="snack" id="snack" role="status" aria-live="polite"></div>
 <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-<script src="/apps.js?v=20261221"></script>
-<script src="/script.js?v=20261221" defer></script>
-<script src="/effects.js?v=20261221" defer></script>
-<script src="/motion.js?v=20261221" defer></script>
-<script src="/gl.js?v=20261221" defer></script>
-<script src="/demos.js?v=20261221" defer></script>
-<script src="/showcase.js?v=20261221" defer></script>
-<script src="/palette.js?v=20261221" defer></script>
+<script src="/apps.js?v=20261222"></script>
+<script src="/android.js?v=20261222" defer></script>
+<script src="/script.js?v=20261222" defer></script>
+<script src="/effects.js?v=20261222" defer></script>
+<script src="/motion.js?v=20261222" defer></script>
+<script src="/gl.js?v=20261222" defer></script>
+<script src="/demos.js?v=20261222" defer></script>
+<script src="/showcase.js?v=20261222" defer></script>
+<script src="/palette.js?v=20261222" defer></script>
 </body>
 </html>

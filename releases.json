@@ -1,28 +1,28 @@
 {
   "apps": {
     "xylos": {
-      "v": "2.0.0",
-      "date": "2026-12-13T18:06:46Z",
-      "size": 3945222,
-      "file": "Xylos_2.0.0_x64-setup.exe",
-      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.0.0",
-      "notes": "Xylos 2.0: logowanie przez Steam, czat ze znajomymi (wiadomości znikają po godzinie), łączna wartość biblioteki widoczna na profilu, poprawki\n\n**Instalacja:** pobierz `Xylos_2.0.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      "v": "2.1.1",
+      "date": "2026-12-21T16:18:18Z",
+      "size": 3947553,
+      "file": "Xylos_2.1.1_x64-setup.exe",
+      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.1.1",
+      "notes": "## Logowanie tylko przez Steam\n\nW Xylosie wybierz **Zaloguj przez Steam**, potwierdź logowanie w przeglądarce i wróć do aplikacji. Przy pierwszym logowaniu Xylos utworzy profil powiązany z Twoim SteamID.\n\n**Jeśli korzystasz z konta e-mail**, aktualizacja sama Cię nie wyloguje. Po wylogowaniu lub wygaśnięciu sesji nie zalogujesz się już w aplikacji przez e-mail i hasło. Profil Steam jest osobny. Lista znajomych ze starego profilu nie przeniesie się automatycznie.\n\nAktualizacja jest dostępna automatycznie. Przy pierwszej instalacji na Windows x64 pobierz plik `Xylos_2.1.1_x64-setup.exe`.\n"
     },
     "downloader-studio": {
-      "v": "6.4.1",
-      "date": "2026-12-14T16:37:55Z",
-      "size": 54923149,
+      "v": "6.5.0",
+      "date": "2026-12-21T17:06:06Z",
+      "size": 54923111,
       "file": "DownloaderStudio-Setup.exe",
-      "url": "https://github.com/Aropatx/DownloaderStudio-Installer/releases/tag/v6.4.1",
-      "notes": "## Polski\n\n- **Więcej tekstów piosenek:** gdy w bazie LRCLIB nie ma tekstu, aplikacja szuka dalej: w NetEase i Megalobiz (często z czasami do przewijania), a na końcu w napisach, które autor dodał do filmu. Nie trzeba zakładać żadnego konta.\n- **Lepsze dopasowanie:** jeśli LRCLIB ma tylko zwykły tekst, a inne źródło ma wersję z czasami, zapisywana jest ta z czasami. W dzienniku widać, skąd pochodzi tekst.\n- Aby zaktualizować aplikację, kliknij **Zaktualizuj**. Biblioteka pobrań, kolejka i ustawienia zostają.\n\n## English\n\n- **More song lyrics:** when LRCLIB has no lyrics, the app keeps looking: on NetEase and Megalobiz (often with time stamps), and finally in the subtitles the uploader added to the video. No account needed.\n- **Better matches:** if LRCLIB only has plain lyrics and another source has time-synced ones, the synced lyrics are saved. The activity log shows where the lyrics came from.\n- Select **Update** in the app. Your library, queue and settings carry over.\n"
+      "url": "https://github.com/Aropatx/DownloaderStudio-Installer/releases/tag/v6.5.0",
+      "notes": "## Polski\n\n- W bibliotece wybierz **Audio** lub **Wideo** i od razu zobacz, ile plików pasuje.\n- Wpisz kilka słów w dowolnej kolejności. Na przykład `lodz mp3` znajdzie utwór „Łódź” w formacie MP3. Wyszukiwarka sprawdza tytuły i nazwy plików.\n- Sortuj według daty pobrania lub tytułu w obu kierunkach. **Ctrl+F** przenosi do wyszukiwarki, a **Esc** w polu wyszukiwania usuwa tekst i zachowuje filtr rodzaju pliku.\n- Kliknij **Zaktualizuj** w aplikacji. Biblioteka, kolejka i ustawienia zostaną zachowane.\n\n## English\n\n- Choose **Audio** or **Video** in the library and see the number of matching files.\n- Combine words in any order across titles, file names and formats. For example, `lodz mp3` finds “Łódź” in MP3 format.\n- Sort by download date or title in either direction. **Ctrl+F** focuses search. **Esc** in the search box clears the text and keeps the file type filter.\n- Select **Update** in the app. Your library, queue and settings carry over.\r\n"
     },
     "replay": {
-      "v": "2.8.0",
-      "date": "2026-12-13T16:41:54Z",
-      "size": 66309594,
+      "v": "2.9.0",
+      "date": "2026-12-21T16:43:15Z",
+      "size": 66304351,
       "file": "Replay-Setup.exe",
-      "url": "https://github.com/Aropatx/Replay/releases/tag/v2.8.0",
-      "notes": "﻿[Pobierz Replay 2.8.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v2.8.0/Replay-Setup.exe)\r\n\r\n[Pobierz kompletne źródła FFmpeg i ffprobe 9.1-Replay.1](https://github.com/Aropatx/Replay/releases/download/v2.8.0/ffmpeg-9.1-Replay.1-win64-corresponding-source.tar.gz)\r\n\r\n## Replay 2.8.0 — płynność na słabszych komputerach\n\n- **Lżejsze nagrywanie jednym kliknięciem.** Gdy nagrywanie nie nadąża i klipy zaczynają się ciąć, karta stanu pokazuje przycisk „Lżejsze nagrywanie” (720p, 30 FPS, 4 Mb/s, priorytet gry i kodowanie na karcie graficznej). Gdy Replay jest schowany w zasobniku podczas gry, raz na sesję pojawi się dymek, którego kliknięcie włącza ten profil.\n- **Dobre ustawienia od startu na słabszym PC.** Nowa instalacja na komputerze z 4 lub mniej wątkami procesora albo poniżej ~7 GB RAM zaczyna od lekkiego profilu. Istniejące ustawienia nie są zmieniane.\n- **Dźwięk bez przerw w ciężkich grach.** Przechwytywanie dźwięku korzysta z harmonogramu multimediów Windows (MMCSS), więc obciążony procesor nie wycina fragmentów audio z klipów.\n- **Mniej pracy w tle.** Rzadsze skanowanie procesów dla statusu Discord.\n- **Poprawka wyglądu.** Filtr gier w Bibliotece od razu pokazuje „Wszystkie gry i aplikacje”.\n\nInstalator nie jest podpisany certyfikatem; Windows SmartScreen może poprosić o potwierdzenie („Więcej informacji” → „Uruchom mimo to”).\r\n"
+      "url": "https://github.com/Aropatx/Replay/releases/tag/v2.9.0",
+      "notes": "[Pobierz Replay 2.9.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v2.9.0/Replay-Setup.exe)\r\n\r\n[Pobierz kompletne źródła FFmpeg i ffprobe 9.1-Replay.1](https://github.com/Aropatx/Replay/releases/download/v2.9.0/ffmpeg-9.1-Replay.1-win64-corresponding-source.tar.gz)\r\n\r\n## Replay 2.9.0 — łatwiejsze przeglądanie biblioteki\n\n- Wybierz „Nagrania” lub „Zrzuty ekranu” obok przycisku resetowania filtrów. Możesz połączyć ten wybór z grą, datą i ulubionymi.\n- Wciśnij Ctrl+F i wpisz kilka słów w dowolnej kolejności. Na przykład „mecz Valorant 21.12” odnajdzie klip z „mecz” w nazwie, przypisany do gry Valorant i utworzony 21 grudnia.\n- Dodano sortowanie nazw od Z do A. Replay zapamiętuje wybraną kolejność.\n- Zmiana strony korzysta z gotowej listy wyników i przewija widok do początku. Resetowanie filtrów odświeża listę tylko raz.\n- Filtr gry zachowuje wybór po zmianie wielkości liter w jej nazwie.\n\nInstalator dla Windows x64 nie ma podpisu cyfrowego. Sumy SHA-256 są dostępne w plikach wydania.\r\n\r\n"
     }
   }
 }

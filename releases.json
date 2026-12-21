@@ -1,12 +1,12 @@
 {
   "apps": {
     "xylos": {
-      "v": "2.1.1",
-      "date": "2026-12-21T16:18:18Z",
-      "size": 3947553,
-      "file": "Xylos_2.1.1_x64-setup.exe",
-      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.1.1",
-      "notes": "## Logowanie tylko przez Steam\n\nW Xylosie wybierz **Zaloguj przez Steam**, potwierdź logowanie w przeglądarce i wróć do aplikacji. Przy pierwszym logowaniu Xylos utworzy profil powiązany z Twoim SteamID.\n\n**Jeśli korzystasz z konta e-mail**, aktualizacja sama Cię nie wyloguje. Po wylogowaniu lub wygaśnięciu sesji nie zalogujesz się już w aplikacji przez e-mail i hasło. Profil Steam jest osobny. Lista znajomych ze starego profilu nie przeniesie się automatycznie.\n\nAktualizacja jest dostępna automatycznie. Przy pierwszej instalacji na Windows x64 pobierz plik `Xylos_2.1.1_x64-setup.exe`.\n"
+      "v": "2.2.0",
+      "date": "2026-12-21T21:08:33Z",
+      "size": 3982948,
+      "file": "Xylos_2.2.0_x64-setup.exe",
+      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.2.0",
+      "notes": "Nowy wygląd i pięć nowych funkcji.\n\n- Start: duża grafika ostatniej gry, obok reszta ostatnio granych. Okno przejmuje kolory z grafiki gry.\n- Ustawienia wyglądu: pięć teł, zwijany pasek boczny, własna kolejność sekcji na Starcie.\n- Łowca osiągnięć: najłatwiejsze brakujące osiągnięcia z wielu gier w jednym miejscu.\n- Planer: tydzień grania z przypomnieniami.\n- Do zrobienia: lista zadań na stronie każdej gry.\n- Aktualności: patche i ogłoszenia twoich gier ze Steam.\n- Własna okładka i tło gry: z pliku albo ze sklepu Steam.\n\n**Instalacja:** pobierz `Xylos_2.2.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
     },
     "downloader-studio": {
       "v": "6.5.0",

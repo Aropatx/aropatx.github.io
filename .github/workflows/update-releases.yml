@@ -8,7 +8,7 @@ on:
     types: [release-published]
   push:
     branches: [main]
-    paths: [apps.js, .github/scripts/update-releases.mjs, .github/workflows/update-releases.yml]
+    paths: [apps.js, index.html, .github/scripts/update-releases.mjs, .github/scripts/build-pages.mjs, .github/workflows/update-releases.yml]
 
 permissions:
   contents: write
@@ -32,14 +32,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node .github/scripts/update-releases.mjs
 
+      - name: Zbuduj strony aplikacji
+        run: node .github/scripts/build-pages.mjs
+
       - name: Zapisz zmiany
         run: |
-          if git diff --quiet -- releases.json && git ls-files --error-unmatch releases.json >/dev/null 2>&1; then
-            echo "Brak nowych wersji."
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Brak zmian."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add releases.json
           git commit -m "Aktualizacja wersji aplikacji"
           git push

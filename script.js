@@ -30,7 +30,10 @@
       appsLabel: 'Aplikacje',
       appsNav: 'Aplikacje',
       search: 'Szukaj',
-      homeSub: 'Aplikacje na Windows 10 i 11',
+      homeSub: 'Lekkie aplikacje na Windows 10 i 11.',
+      homeTry: 'Wypróbuj je w przeglądarce',
+      updates: 'Ostatnie aktualizacje',
+      showApp: 'Pokaż {app}',
       noResults: 'Brak aplikacji pasujących do wyszukiwania.',
       noResultsFor: 'Nic nie pasuje do „{q}”.',
       noResultsHint: 'Spróbuj innej nazwy albo wyczyść wyszukiwanie.',
@@ -102,7 +105,10 @@
       appsLabel: 'Apps',
       appsNav: 'Apps',
       search: 'Search',
-      homeSub: 'Apps for Windows 10 and 11',
+      homeSub: 'Lightweight apps for Windows 10 and 11.',
+      homeTry: 'Try them in your browser',
+      updates: 'Latest updates',
+      showApp: 'Show {app}',
       noResults: 'No apps match your search.',
       noResultsFor: 'Nothing matches “{q}”.',
       noResultsHint: 'Try another name or clear the search.',
@@ -276,6 +282,12 @@
   }
 
   function fillMeta() {
+    $$('[data-updates]').forEach((el) => {
+      const rows = updatesRows();
+      const ol = el.querySelector('.upds');
+      if (ol.dataset.src !== rows) { ol.dataset.src = rows; ol.innerHTML = rows; }
+      el.hidden = !rows;
+    });
     for (const app of APPS) {
       const d = rel[app.id] || {};
       const pending = relState[app.id] === 'loading';
@@ -318,7 +330,7 @@
   // Używana, gdy API GitHuba odmówi (limit 60 zapytań/h na adres IP).
   const SNAPSHOT_URLS = [
     'https://raw.githubusercontent.com/Aropatx/aropatx.github.io/main/releases.json',
-    'releases.json',
+    '/releases.json',
   ];
   let snapshotPromise = null;
   const loadSnapshot = () => snapshotPromise || (snapshotPromise = (async () => {
@@ -421,7 +433,13 @@
     if (i < 0) return esc(s);
     return esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + query.length)) + '</mark>' + esc(s.slice(i + query.length));
   };
-  const route = () => decodeURIComponent((location.hash || '').replace(/^#\/?/, '')) || '';
+  // Adresy: /  ·  /<id>/  ·  /privacy/ . Pliki pod tymi adresami tworzy .github/scripts/build-pages.mjs.
+  const pathOf = (id) => (id ? `/${encodeURIComponent(id)}/` : '/');
+  const iconUrl = (app) => (/^(https?:|\/|data:)/.test(app.icon || '') ? app.icon : '/' + (app.icon || ''));
+  const route = () => {
+    const p = location.pathname.replace(/^\/+|\/+$/g, '').replace(/(^|\/)index\.html$/, '');
+    try { return decodeURIComponent(p); } catch (e) { return p; }
+  };
   const rings = (n = 3) => `<div class="rings" aria-hidden="true">${'<i></i>'.repeat(n)}</div>`;
   const dlIcon = () => `<span class="btn__ic">${ic('download', 'ic-dl')}${ic('check', 'ic-ok')}</span>`;
   const newBadge = (app) => app.isNew ? `<span class="badge badge--new">${esc(t('newApp'))}</span>` : `<span class="badge badge--new" data-new="${esc(app.id)}"${isFresh(app) ? '' : ' hidden'}>${esc(t('newBadge'))}</span>`;
@@ -430,7 +448,7 @@
     <div class="app-art" aria-hidden="true">
       ${rings(2)}
       <span class="app-art__frame">
-        <img src="${esc(app.icon)}" alt="" width="180" height="180" style="view-transition-name:${transitionName}">
+        <img src="${esc(iconUrl(app))}" alt="" width="180" height="180" style="view-transition-name:${transitionName}">
       </span>
     </div>`;
 
@@ -438,8 +456,8 @@
   function renderSidebar(activeId) {
     const list = APPS.filter(matches);
     sideList.innerHTML = list.map((app) => `
-      <a class="side-item${app.id === activeId ? ' is-active' : ''}" href="#/${esc(app.id)}" style="${accent(app)}"${app.id === activeId ? ' aria-current="page"' : ''}>
-        <img src="${esc(app.icon)}" alt="" width="34" height="34">
+      <a class="side-item${app.id === activeId ? ' is-active' : ''}" href="${esc(pathOf(app.id))}" style="${accent(app)}"${app.id === activeId ? ' aria-current="page"' : ''}>
+        <img src="${esc(iconUrl(app))}" alt="" width="34" height="34">
         <span><b>${highlight(app.name)}</b><small data-ver="${esc(app.id)}">${esc(version(app))}</small></span>
       </a>`).join('') || `<p class="side-empty">${esc(t('noResults'))}</p>`;
     const home = $('#sideHome');
@@ -464,7 +482,7 @@
           <p>${vhtml(app, app.tagline)}</p>
           <div class="spot__actions">
             <a class="btn btn--accent btn--lg" href="${esc(downloadUrl(app))}" data-download="${esc(app.id)}">${dlIcon()}${esc(t('download'))}</a>
-            <a class="btn btn--ghost btn--lg" href="#/${esc(app.id)}">${esc(t('details'))}${ic('arrow', 'ic--sm ic-arrow')}</a>
+            <a class="btn btn--ghost btn--lg" href="${esc(pathOf(app.id))}">${esc(t('details'))}${ic('arrow', 'ic--sm ic-arrow')}</a>
           </div>
         </div>
         ${artwork(app)}
@@ -473,7 +491,7 @@
       <div class="spot__nav">
         ${APPS.map((app, i) => `
           <button type="button" class="spot__thumb${i === spotIdx ? ' is-active' : ''}" data-spot="${i}" aria-label="${esc(app.name)}" aria-pressed="${i === spotIdx}">
-            <img src="${esc(app.icon)}" alt="" width="32" height="32"><span>${esc(app.name)}</span>
+            <img src="${esc(iconUrl(app))}" alt="" width="32" height="32"><span>${esc(app.name)}</span>
             <span class="spot__bar" aria-hidden="true"><i></i></span>
           </button>`).join('')}
         <div class="spot__arrows">
@@ -496,6 +514,7 @@
       s.inert = !on;
       if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
     });
+    $$('.verb').forEach((b) => b.classList.toggle('is-on', Number(b.dataset.spot) === spotIdx));
     $$('.spot__thumb', spot).forEach((b, k) => {
       b.classList.toggle('is-active', k === spotIdx);
       b.setAttribute('aria-pressed', String(k === spotIdx));
@@ -503,6 +522,11 @@
   }
 
   view.addEventListener('click', (e) => {
+    if (e.target.closest('[data-try]')) {
+      e.preventDefault();
+      $('#try')?.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
+      return;
+    }
     const th = e.target.closest('[data-spot]');
     if (th) { spotGo(Number(th.dataset.spot)); return; }
     const st = e.target.closest('[data-spot-step]');
@@ -528,9 +552,9 @@
   function tile(app) {
     return `
       <article class="tile" style="${accent(app)}">
-        <a class="tile__link" href="#/${esc(app.id)}" aria-label="${esc(app.name)} — ${esc(t('details'))}"></a>
+        <a class="tile__link" href="${esc(pathOf(app.id))}" aria-label="${esc(app.name)} — ${esc(t('details'))}"></a>
         <div class="tile__cover">
-          <img class="tile__icon" src="${esc(app.icon)}" alt="" width="54" height="54" style="view-transition-name:${vtName(app)}">
+          <img class="tile__icon" src="${esc(iconUrl(app))}" alt="" width="54" height="54" style="view-transition-name:${vtName(app)}">
           <div class="tile__tags"><span class="badge" data-ver="${esc(app.id)}">${esc(version(app))}</span>${newBadge(app)}${earlyBadge(app)}</div>
         </div>
         <div class="tile__body">
@@ -547,6 +571,50 @@
       </article>`;
   }
 
+  // Nagłówek z czasowników aplikacji („Graj. Pobieraj. Nagrywaj.”). Kliknięcie pokazuje aplikację w banerze.
+  function headline() {
+    const list = APPS.filter((a) => a.verb);
+    if (query || !list.length) return `<h1>${esc(t('library'))}</h1>`;
+    return `<h1 class="verbs">${list.map((a) => {
+      const i = APPS.indexOf(a);
+      return `<button type="button" class="verb${i === spotIdx ? ' is-on' : ''}" data-spot="${i}" style="${accent(a)}" title="${esc(t('showApp').replace('{app}', a.name))}">${esc(tx(a.verb))}.</button>`;
+    }).join(' ')}</h1>`;
+  }
+
+  /* Ostatnie aktualizacje: najnowsze wydanie każdej aplikacji, od najświeższego. */
+  const relDays = (iso) => {
+    const day = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const n = Math.round((day(new Date(iso)) - day(new Date())) / 864e5);
+    if (n > 0 || n < -30) return fmtDate(iso);
+    const s = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }).format(n, 'day');
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  };
+  // Pierwsza konkretna zmiana z opisu wydania, bez Markdownu i bez „Nazwa 1.2.3 — ”.
+  function noteLead(app, notes) {
+    for (const raw of pickLang(notes).replace(/\r/g, '').split('\n')) {
+      const m = raw.trim().match(/^(?:#{1,6}|[-*+]|\d+[.)])\s+(.+)$/);
+      if (!m || /^(polski|english)$/i.test(m[1].trim())) continue;
+      let s = m[1].replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*`]|__/g, '').trim();
+      const head = s.match(/^(.*?\d+(?:\.\d+)+)\s*(?:[—–:-]\s*(.*))?$/);
+      if (head && head[1].toLowerCase().startsWith(app.name.toLowerCase())) s = head[2] || '';
+      if (s) return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+    return '';
+  }
+  function updatesRows() {
+    return APPS.filter((a) => rel[a.id] && rel[a.id].date)
+      .sort((a, b) => new Date(rel[b.id].date) - new Date(rel[a.id].date))
+      .map((a) => {
+        const d = rel[a.id];
+        return `<li><a class="upd" href="${esc(pathOf(a.id))}" style="${accent(a)}">
+          <time datetime="${esc(d.date)}">${esc(relDays(d.date))}</time>
+          <img src="${esc(iconUrl(a))}" alt="" width="32" height="32">
+          <span class="upd__txt"><b>${esc(a.name)} ${esc(vnum(a))}</b><span>${esc(noteLead(a, d.notes || ''))}</span></span>
+          ${ic('chevron', 'ic--sm')}</a></li>`;
+      }).join('');
+  }
+  const updates = () => `<section class="updates" data-updates hidden><h2 class="sec-title">${esc(t('updates'))}</h2><ol class="upds"></ol></section>`;
+
   function renderHome() {
     const list = APPS.filter(matches);
     const grid = list.length
@@ -555,14 +623,15 @@
     view.innerHTML = `
       <section class="home">
         <header class="page-head home__head">
-          <h1>${esc(t('library'))}</h1>
-          <p>${ic('monitor', 'ic--sm')}${esc(t('homeSub'))}</p>
+          ${headline()}
+          <p>${esc(t('homeSub'))}${query ? '' : ` <a href="#try" data-try>${esc(t('homeTry'))}</a>`}</p>
         </header>
         ${!query ? spotlight() : ''}
         <section class="catalog" aria-labelledby="catalog-title">
           <h2 class="sec-title" id="catalog-title">${esc(query ? t('results') : t('allApps'))}</h2>
           ${grid}
         </section>
+        ${!query ? updates() : ''}
       </section>`;
     document.title = t('title');
   }
@@ -594,9 +663,9 @@
       <button type="button" class="btn btn--sm btn--ghost" data-copy>${ic('copy')}${esc(t('copy'))}</button></div>` : '';
 
     view.innerHTML = `
-      <article class="detail" style="${accent(app)}">
+      <article class="detail" data-app="${esc(app.id)}" style="${accent(app)}">
         <nav class="crumbs" aria-label="${esc(t('breadcrumbs'))}">
-          <a href="#/">${ic('back', 'ic--sm')}${esc(t('back'))}</a>${ic('chevron', 'ic--xs')}<span aria-current="page">${esc(app.name)}</span>
+          <a href="/">${ic('back', 'ic--sm')}${esc(t('back'))}</a>${ic('chevron', 'ic--xs')}<span aria-current="page">${esc(app.name)}</span>
         </nav>
         <header class="banner">
           <div class="banner__content">
@@ -652,8 +721,8 @@
           <h2 class="sec-title">${esc(t('others'))}</h2>
           <div class="minis">
             ${others.map((o) => `
-              <a class="mini" href="#/${esc(o.id)}" style="${accent(o)}">
-                <img src="${esc(o.icon)}" alt="" width="48" height="48" style="view-transition-name:${vtName(o)}">
+              <a class="mini" href="${esc(pathOf(o.id))}" style="${accent(o)}">
+                <img src="${esc(iconUrl(o))}" alt="" width="48" height="48" style="view-transition-name:${vtName(o)}">
                 <span class="mini__txt"><b>${esc(o.name)}</b><small>${vhtml(o, o.tagline)}</small></span>
                 ${ic('arrow')}
               </a>`).join('')}
@@ -673,7 +742,7 @@
     if (!anchor || !('IntersectionObserver' in window)) return;
     const bar = document.createElement('div');
     bar.id = 'stickyDl'; bar.className = 'sticky-dl'; bar.style.cssText = accent(app); bar.hidden = true;
-    bar.innerHTML = `<img src="${esc(app.icon)}" alt="" width="28" height="28"><b>${esc(app.name)}</b>
+    bar.innerHTML = `<img src="${esc(iconUrl(app))}" alt="" width="28" height="28"><b>${esc(app.name)}</b>
       <span class="sticky-dl__v" data-ver="${esc(app.id)}">${esc(version(app))}</span>
       <a class="btn btn--accent btn--sm" href="${esc(downloadUrl(app))}" data-download="${esc(app.id)}">${dlIcon()}${esc(t('download'))}</a>`;
     document.body.append(bar);
@@ -684,7 +753,7 @@
   function renderPrivacy() {
     view.innerHTML = `
       <article class="privacy">
-        <nav class="crumbs" aria-label="${esc(t('breadcrumbs'))}"><a href="#/">${ic('back', 'ic--sm')}${esc(t('back'))}</a></nav>
+        <nav class="crumbs" aria-label="${esc(t('breadcrumbs'))}"><a href="/">${ic('back', 'ic--sm')}${esc(t('back'))}</a></nav>
         <header class="page-head privacy__head"><h1>${esc(t('privacy'))}</h1><p>${esc(t('privacyIntro'))}</p></header>
         <section class="distribution">
           <h2 class="card-title">${esc(t('privacyHosting'))}</h2>
@@ -715,7 +784,7 @@
   function renderNotFound() {
     view.innerHTML = `
       <section class="home">
-        <nav class="crumbs"><a href="#/">${ic('back', 'ic--sm')}${esc(t('back'))}</a></nav>
+        <nav class="crumbs"><a href="/">${ic('back', 'ic--sm')}${esc(t('back'))}</a></nav>
         <div class="empty">${ic('info')}<b>${esc(t('notFound'))}</b><span>${esc(t('notFoundHint'))}</span></div>
       </section>`;
     document.title = t('title');
@@ -736,10 +805,10 @@
   }
 
   /* ---------------- Routing with view transitions ---------------- */
-  function navigate() {
+  function navigate(y = 0) {
     const update = () => {
       render();
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: y, behavior: 'instant' });
       view.focus({ preventScroll: true });
     };
     if (document.startViewTransition && !reduceMotion) {
@@ -749,7 +818,33 @@
       view.classList.remove('is-entering'); void view.offsetWidth; view.classList.add('is-entering');
     }
   }
-  window.addEventListener('hashchange', navigate);
+  // Stare adresy (#/xylos) prowadzą do nowych (/xylos/).
+  function adoptHash() {
+    if (!/^#\//.test(location.hash)) return false;
+    let id = location.hash.slice(2).split('?')[0].replace(/\/+$/, '');
+    try { id = decodeURIComponent(id); } catch (e) { /* zostaw jak jest */ }
+    history.replaceState(history.state, '', pathOf(id) + location.search);
+    return true;
+  }
+  function go(id) {
+    if (id === route()) { window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' }); return; }
+    history.replaceState({ y: window.scrollY }, '');
+    history.pushState(null, '', pathOf(id) + location.search);
+    navigate();
+  }
+  window.SAT = { go, iconUrl, pathOf };
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('popstate', (e) => { adoptHash(); navigate((e.state && e.state.y) || 0); });
+  window.addEventListener('hashchange', () => { if (adoptHash()) navigate(); });
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href]');
+    if (!a || a.target || a.origin !== location.origin || a.hash) return;
+    const id = decodeURIComponent(a.pathname.replace(/^\/+|\/+$/g, ''));
+    if (id && id !== 'privacy' && !byId(id)) return;
+    e.preventDefault();
+    go(id);
+  });
   $('.skip').addEventListener('click', (event) => {
     event.preventDefault();
     view.focus({ preventScroll: true });
@@ -767,7 +862,7 @@
   search.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       const first = APPS.find(matches);
-      if (first) { location.hash = '#/' + first.id; search.blur(); }
+      if (first) { go(first.id); search.blur(); }
     } else if (e.key === 'Escape' && search.value) {
       e.preventDefault();
       search.value = '';
@@ -852,7 +947,7 @@
     if (!modal || typeof modal.showModal !== 'function') return;
     modal.style.setProperty('--a1', app.colors[0]);
     modal.style.setProperty('--a2', app.colors[1]);
-    $('#mdIcon').src = app.icon;
+    $('#mdIcon').src = iconUrl(app);
     $('#mdTitle').textContent = t('mdTitle').replace('{app}', app.name);
     $('#mdSub').textContent = t('mdSub');
     $('#mdSteps').innerHTML = ['md1', 'md2', 'md3'].map((k) => `<li>${t(k).replace('{file}', esc(assetName(app)))}</li>`).join('');
@@ -884,6 +979,7 @@
   $('#year').textContent = String(new Date().getFullYear());
   APPS.forEach((a) => { relState[a.id] = a.repo ? 'loading' : 'fail'; });
   lang = detectLang();
+  adoptHash();
   applyStaticText();
   render();
   APPS.forEach(loadRelease);

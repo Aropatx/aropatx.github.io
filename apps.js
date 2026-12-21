@@ -2,10 +2,10 @@
    LISTA APLIKACJI — tu dodajesz kolejne aplikacje
    ---------------------------------------------------------
    Aby dodać nową aplikację:
-   1. Wrzuć ikonę (PNG, najlepiej 512×512 lub większą) do folderu strony.
+   1. Wrzuć ikonę (PNG lub WebP, najlepiej 384×384) do folderu icons/.
    2. Skopiuj jeden z obiektów poniżej, wklej na końcu listy i zmień pola.
    3. Gotowe — aplikacja pojawi się w bibliotece i dostanie własną stronę
-      pod adresem  #/<id>  (np. #/replay).
+      pod adresem  /<id>/  (np. /replay/). Plik tej strony tworzy sam GitHub Actions.
 
    Pola:
    - isNew         true = plakietka „Nowa aplikacja” (usuń, gdy przestanie być nowością)
@@ -18,6 +18,7 @@
                    wydania są pobierane automatycznie z najnowszego wydania)
    - asset         nazwa pliku instalatora w wydaniu ({v} = aktualna wersja)
    - fallbackVersion  wersja pokazywana, gdy GitHub nie odpowie
+   - verb          czasownik do nagłówka strony głównej („Graj”), opcjonalny
    - tagline       krótki opis (kafelek i banner)
    - description   pełny opis (strona aplikacji)
    - distribution  opcjonalna informacja przy instalatorze i odnośniki do dokumentacji
@@ -34,11 +35,12 @@ window.APPS = [
     isNew: true,
     earlyAccess: true,
     name: 'Xylos',
-    icon: 'xylos.png',
+    verb: { pl: 'Graj', en: 'Play' },
+    icon: 'icons/xylos.webp',
     colors: ['#8b5cf6', '#5b3fd0'],
     repo: 'Aropatx/xylos',
     asset: 'Xylos_{v}_x64-setup.exe',
-    fallbackVersion: '1.2.0',
+    fallbackVersion: '2.1.1',
     tagline: {
       pl: 'Wszystkie twoje gry ze Steam, Epic, GOG i Xbox w jednym miejscu.',
       en: 'All your Steam, Epic, GOG and Xbox games in one place.',
@@ -65,11 +67,12 @@ window.APPS = [
   {
     id: 'downloader-studio',
     name: 'Downloader Studio',
-    icon: 'downloader-studio.png',
+    verb: { pl: 'Pobieraj', en: 'Download' },
+    icon: 'icons/downloader-studio.webp',
     colors: ['#6e6bf5', '#4a3fd0'],
     repo: 'Aropatx/DownloaderStudio-Installer',
     asset: 'DownloaderStudio-Setup.exe',
-    fallbackVersion: '6.1.4',
+    fallbackVersion: '6.5.0',
     tagline: {
       pl: 'Pobieranie wideo i muzyki z obsługą kolejki i playlist.',
       en: 'Video and music downloads with queue and playlist support.',
@@ -99,6 +102,8 @@ window.APPS = [
       { icon: 'music', title: { pl: 'Formaty audio', en: 'Audio formats' }, text: { pl: 'MP3, M4A, Opus oraz bezstratne FLAC i WAV.', en: 'MP3, M4A, Opus and lossless FLAC and WAV.' } },
       { icon: 'list', title: { pl: 'Kolejka pobierania', en: 'Download queue' }, text: { pl: 'Wiele linków naraz i równoległe pobieranie plików.', en: 'Multiple links at once and parallel downloads.' } },
       { icon: 'playlist', title: { pl: 'Playlisty', en: 'Playlists' }, text: { pl: 'Wybór pojedynczych filmów z playlisty.', en: 'Select individual videos from a playlist.' } },
+      { icon: 'search', title: { pl: 'Szukanie po tytule', en: 'Search by title' }, text: { pl: 'Wklej link albo wpisz tytuł filmu.', en: 'Paste a link or type a video title.' } },
+      { icon: 'folder', title: { pl: 'Biblioteka plików', en: 'File library' }, text: { pl: 'Filtr audio i wideo, sortowanie i szukanie po tytule lub nazwie pliku.', en: 'Audio and video filters, sorting, and search by title or file name.' } },
     ],
     info: [
       { label: { pl: 'System', en: 'System' }, value: { pl: 'Windows 10 (1809+) lub 11, 64-bit', en: 'Windows 10 (1809+) or 11, 64-bit' } },
@@ -109,11 +114,12 @@ window.APPS = [
   {
     id: 'replay',
     name: 'Replay',
-    icon: 'replay.png',
+    verb: { pl: 'Nagrywaj', en: 'Record' },
+    icon: 'icons/replay.webp',
     colors: ['#4aa3ff', '#8b5cf6'],
     repo: 'Aropatx/Replay',
     asset: 'Replay-Setup.exe',
-    fallbackVersion: '2.5.3',
+    fallbackVersion: '2.9.0',
     tagline: {
       pl: 'Nagrywanie ekranu z buforem powtórek i zapisem klipów.',
       en: 'Screen recording with a replay buffer and clip saving.',
@@ -126,14 +132,12 @@ window.APPS = [
       title: { pl: 'FFmpeg i ffprobe w Replay {v}', en: 'FFmpeg and ffprobe in Replay {v}' },
       paragraphs: [
         {
-          pl: 'Replay {v} zawiera kompilację FFmpeg i ffprobe z 31 sierpnia 2026 r. na licencji GPLv3 lub nowszej. Skrypty budowania wskazują wersje bibliotek dołączonych do tej kompilacji.',
-          en: 'Replay {v} bundles the FFmpeg and ffprobe build from August 31, 2026 under GPLv3 or later. The build scripts identify the dependency versions included in this build.',
+          pl: 'Replay {v} zawiera FFmpeg i ffprobe na licencji GPLv3 lub nowszej. Kompletny kod źródłowy dołączonej kompilacji jest wśród plików wydania na GitHubie.',
+          en: 'Replay {v} bundles FFmpeg and ffprobe under GPLv3 or later. The complete source code of the bundled build is among the release files on GitHub.',
         },
       ],
       links: [
-        { href: 'https://github.com/FFmpeg/FFmpeg/archive/089a48eb36b2c0d185867522a1fc2613b5bbb96f.tar.gz', label: { pl: 'Kod źródłowy FFmpeg', en: 'FFmpeg source code' } },
-        { href: 'https://github.com/yt-dlp/FFmpeg-Builds/archive/ea2ec3c0e0dfb11069729b7df5cb234bb2145956.tar.gz', label: { pl: 'Skrypty i wersje bibliotek', en: 'Build scripts and dependency versions' } },
-        { href: 'https://github.com/yt-dlp/FFmpeg-Builds/releases/tag/autobuild-2026-08-31-20-15', label: { pl: 'Oryginalne wydanie kompilacji', en: 'Original build release' } },
+        { href: 'https://github.com/Aropatx/Replay/releases/latest', label: { pl: 'Pliki wydania i kod źródłowy', en: 'Release files and source code' } },
         { href: 'https://www.gnu.org/licenses/gpl-3.0.html', label: { pl: 'Licencja GPLv3', en: 'GPLv3 license' } },
       ],
     },
@@ -141,7 +145,7 @@ window.APPS = [
       { icon: 'replay', title: { pl: 'Bufor powtórek', en: 'Replay buffer' }, text: { pl: 'Ciągłe nagrywanie ostatnich chwil w tle.', en: 'Continuous background recording of the last moments.' } },
       { icon: 'keyboard', title: { pl: 'Skróty klawiszowe', en: 'Keyboard shortcuts' }, text: { pl: 'F8 zapisuje klip, F10 robi zrzut ekranu. Skróty można zmienić.', en: 'F8 saves a clip, F10 takes a screenshot. Shortcuts can be changed.' } },
       { icon: 'mic', title: { pl: 'Dźwięk i mikrofon', en: 'Audio and microphone' }, text: { pl: 'Dźwięk systemowy i mikrofon z wyborem urządzeń.', en: 'System audio and microphone with device selection.' } },
-      { icon: 'scissors', title: { pl: 'Biblioteka nagrań', en: 'Recording library' }, text: { pl: 'Przeglądanie i przycinanie zapisanych klipów.', en: 'Browse and trim saved clips.' } },
+      { icon: 'scissors', title: { pl: 'Biblioteka nagrań', en: 'Recording library' }, text: { pl: 'Przycinanie klipów oraz filtry według gry, daty i ulubionych.', en: 'Trim clips and filter them by game, date and favorites.' } },
     ],
     info: [
       { label: { pl: 'System', en: 'System' }, value: { pl: 'Windows 10 (1809+) lub 11, 64-bit', en: 'Windows 10 (1809+) or 11, 64-bit' } },

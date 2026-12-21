@@ -1034,3 +1034,8 @@ svg .fill { fill: currentColor; stroke: none; }
   .tiles > :nth-child(4), .feats > :nth-child(4) { animation-delay: .18s; }
   .feats > :nth-child(n+5) { animation-delay: .24s; }
 }
+
+/* Treść dla wyszukiwarek i bez JavaScriptu; skrypt od razu ją zastępuje. */
+.js .prerender { visibility: hidden; }
+.prerender { display: grid; gap: 14px; max-width: var(--measure); }
+.prerender a { color: var(--gold-light); }

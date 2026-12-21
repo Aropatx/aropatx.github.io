@@ -110,13 +110,13 @@
         e.target.classList.add('is-in');
         io.unobserve(e.target);
       }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
+    }, { rootMargin: '0px 0px 6% 0px', threshold: 0 })
     : null;
 
   const GROUPS = [
     '.catalog > .sec-title', '.tiles > .tile',
     '.actionbar', '.os-note', '.detail__main > .panel', '.detail__main .sec-title', '.feats > .feat',
-    '.detail__side > .panel', '.distribution', '.more > .sec-title', '.minis > .mini',
+    '.detail__side > .panel', '.distribution', '.updates > .sec-title', '.more > .sec-title', '.minis > .mini',
   ];
   function setupReveal() {
     if (!io) return;
@@ -136,7 +136,8 @@
   function afterRender() {
     syncAccent();
     if (reduce) return;
-    splitLetters(view.querySelector('.home__head h1'));
+    const verbs = view.querySelectorAll('.home__head .verb');
+    (verbs.length ? verbs : view.querySelectorAll('.home__head h1')).forEach(splitLetters);
     ghostName();
     setupReveal();
     const banner = view.querySelector('.banner h1');
@@ -227,12 +228,16 @@
     document.addEventListener('pointerleave', () => { root.classList.remove('cur-on'); shown = false; });
     window.addEventListener('pointerdown', () => ring.classList.add('is-down'));
     window.addEventListener('pointerup', () => ring.classList.remove('is-down'));
-    (function loop() {
-      requestAnimationFrame(loop);
+    let moving = false;
+    const wakeCursor = () => { if (!moving) { moving = true; requestAnimationFrame(loop); } };
+    window.addEventListener('pointermove', wakeCursor, { passive: true });
+    function loop() {
+      moving = Math.abs(c.x - c.rx) + Math.abs(c.y - c.ry) > 0.1;
+      if (moving) requestAnimationFrame(loop);
       c.rx += (c.x - c.rx) * 0.2; c.ry += (c.y - c.ry) * 0.2;
       dot.style.transform = `translate3d(${c.x}px, ${c.y}px, 0)`;
       ring.style.transform = `translate3d(${c.rx}px, ${c.ry}px, 0)`;
-    })();
+    }
   }
 
   /* ---------- Przejście kołowe od miejsca kliknięcia ---------- */

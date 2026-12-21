@@ -43,15 +43,15 @@
 
   function actions() {
     const a = [];
-    APPS.forEach((app) => a.push({ g: T('gApps'), icon: app.icon, label: app.name, sub: (app.tagline && (app.tagline[L()] || app.tagline.pl)) || '', run: () => { location.hash = '#/' + app.id; } }));
+    APPS.forEach((app) => a.push({ g: T('gApps'), icon: window.SAT.iconUrl(app), label: app.name, sub: (app.tagline && (app.tagline[L()] || app.tagline.pl)) || '', run: () => { window.SAT.go(app.id); } }));
     APPS.forEach((app) => a.push({ g: T('gDl'), ic: 'download', label: `${T('dl')} ${app.name}`, sub: '.exe', key: app.name, run: () => {
       const btn = document.querySelector(`[data-download="${CSS.escape(app.id)}"]`);
       if (btn) btn.click();
-      else { location.hash = '#/' + app.id; setTimeout(() => document.querySelector(`.actionbar [data-download="${CSS.escape(app.id)}"]`)?.click(), 700); }
+      else { window.SAT.go(app.id); setTimeout(() => document.querySelector(`.actionbar [data-download="${CSS.escape(app.id)}"]`)?.click(), 700); }
     } }));
-    a.push({ g: T('gMore'), ic: 'grid', label: T('home'), run: () => { location.hash = '#/'; } });
+    a.push({ g: T('gMore'), ic: 'grid', label: T('home'), run: () => { window.SAT.go(''); } });
     a.push({ g: T('gMore'), ic: 'globe', label: T('lang'), run: () => document.querySelector(`.lang__btn[data-lang="${L() === 'pl' ? 'en' : 'pl'}"]`)?.click() });
-    a.push({ g: T('gMore'), ic: 'shield', label: T('priv'), run: () => { location.hash = '#/privacy'; } });
+    a.push({ g: T('gMore'), ic: 'shield', label: T('priv'), run: () => { window.SAT.go('privacy'); } });
     a.push({ g: T('gMore'), ic: 'coffee', label: T('coffee'), run: () => window.open('https://buymeacoffee.com/aropatx', '_blank', 'noopener') });
     a.push({ g: T('gMore'), ic: 'github', label: T('gh'), run: () => window.open('https://github.com/Aropatx', '_blank', 'noopener') });
     return a;

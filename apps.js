@@ -10,6 +10,8 @@
    Pola:
    - isNew         true = plakietka „Nowa aplikacja” (usuń, gdy przestanie być nowością)
    - earlyAccess   true = plakietka „Wczesny dostęp”
+   - earlyBeta     true = plakietka „Wczesna beta”
+   - limitedAccess true = plakietka „Ograniczony dostęp” (sama informacja, pobieranie działa normalnie)
    - id            unikalny identyfikator w adresie (małe litery, myślniki)
    - name          nazwa aplikacji
    - icon          plik ikony
@@ -153,6 +155,61 @@ window.APPS = [
     info: [
       { label: { pl: 'System', en: 'System' }, value: { pl: 'Windows 10 (1809+) lub 11, 64-bit', en: 'Windows 10 (1809+) or 11, 64-bit' } },
       { label: { pl: 'Język', en: 'Language' }, value: { pl: 'Polski, angielski', en: 'Polish, English' } },
+    ],
+  },
+
+  {
+    id: 'autoclicker',
+    isNew: true,
+    earlyBeta: true,
+    limitedAccess: true,
+    name: 'AutoClicker',
+    verb: { pl: 'Klikaj', en: 'Click' },
+    icon: 'icons/autoclicker.webp',
+    colors: ['#2f6fed', '#1b3fa8'],
+    repo: 'Aropatx/autoclicker',
+    asset: 'AutoClicker-Setup.exe',
+    fallbackVersion: '2.1.0',
+    tagline: {
+      pl: 'Automatyczne klikanie i nagrywanie makr pod jednym klawiszem.',
+      en: 'Automatic clicking and macro recording at the press of a key.',
+    },
+    description: {
+      pl: 'Prosty autoclicker dla Windows. Ustawiasz przycisk myszy, szybkość i miejsce, a potem naciskasz F6. Nagrywa też makra z kliknięciami, przeciąganiem, kółkiem i klawiszami, a każdy krok można później zmienić. Osobne profile przechowują ustawienia i makro do każdego zadania. Instalacja nie wymaga uprawnień administratora.',
+      en: 'A simple autoclicker for Windows. Set the mouse button, speed and position, then press F6. It also records macros with clicks, drags, scrolling and keys, and you can edit every step afterwards. Separate profiles keep the settings and macro for each task. Installing it does not require administrator rights.',
+    },
+    distribution: {
+      notice: { pl: 'Wczesna beta z ograniczonym dostępem. Mogą pojawiać się błędy.', en: 'Early beta with limited access. You may run into bugs.' },
+      title: { pl: 'Zanim zaczniesz', en: 'Before you start' },
+      paragraphs: [
+        {
+          pl: 'AutoClicker jest we wczesnej becie i ma ograniczony dostęp. Mogą pojawiać się błędy, a funkcje mogą się zmieniać.',
+          en: 'AutoClicker is in early beta with limited access. You may run into bugs, and features may change.',
+        },
+        {
+          pl: 'Niektóre gry i serwisy zabraniają autoclickerów i mogą za nie zablokować konto. Sprawdź regulamin, zanim użyjesz programu.',
+          en: 'Some games and services forbid autoclickers and may ban accounts that use them. Check the rules before you use the app.',
+        },
+        {
+          pl: 'Instalator nie ma podpisu cyfrowego, więc Windows może pokazać ostrzeżenie SmartScreen.',
+          en: 'The installer is not digitally signed, so Windows may show a SmartScreen warning.',
+        },
+      ],
+    },
+    features: [
+      { icon: 'power', title: { pl: 'Start pod F6', en: 'Start with F6' }, text: { pl: 'F6 włącza i wyłącza klikanie, F8 to pauza, a F9 awaryjny stop. Skróty można zmienić.', en: 'F6 starts and stops clicking, F8 pauses and F9 is the emergency stop. Shortcuts can be changed.' } },
+      { icon: 'gear', title: { pl: 'Klikanie po twojemu', en: 'Clicking your way' }, text: { pl: 'Lewy, prawy lub środkowy przycisk, przy kursorze albo w stałym miejscu.', en: 'Left, right or middle button, at the cursor or in a fixed spot.' } },
+      { icon: 'replay', title: { pl: 'Nagrywanie makr', en: 'Macro recording' }, text: { pl: 'Kliknięcia, przeciąganie, kółko, klawisze i kombinacje typu Ctrl+C.', en: 'Clicks, drags, scrolling, keys and combinations such as Ctrl+C.' } },
+      { icon: 'user', title: { pl: 'Profile', en: 'Profiles' }, text: { pl: 'Osobne ustawienia i makro do każdej gry lub zadania.', en: 'Separate settings and a macro for each game or task.' } },
+      { icon: 'bell', title: { pl: 'Praca w tle', en: 'Runs in the background' }, text: { pl: 'Chowa się do ikony przy zegarze, a skróty działają dalej.', en: 'Hides in the system tray while the shortcuts keep working.' } },
+      { icon: 'shield', title: { pl: 'Szybkie zatrzymanie', en: 'Quick stop' }, text: { pl: 'Przesunięcie kursora w lewy górny róg ekranu zatrzymuje klikanie.', en: 'Moving the cursor to the top left corner of the screen stops the clicking.' } },
+    ],
+    info: [
+      { label: { pl: 'Etap', en: 'Stage' }, value: { pl: 'Wczesna beta', en: 'Early beta' } },
+      { label: { pl: 'Dostęp', en: 'Access' }, value: { pl: 'Ograniczony', en: 'Limited' } },
+      { label: { pl: 'System', en: 'System' }, value: { pl: 'Windows 10 lub 11', en: 'Windows 10 or 11' } },
+      { label: { pl: 'Język', en: 'Language' }, value: { pl: 'Polski', en: 'Polish' } },
+      { label: { pl: 'Aktualizacje', en: 'Updates' }, value: { pl: 'Automatyczne, można wyłączyć', en: 'Automatic, can be turned off' } },
     ],
   },
 ];

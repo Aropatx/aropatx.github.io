@@ -437,5 +437,91 @@
     return () => { clearInterval(timer); if (spinning) { spinning.onfinish = null; spinning.cancel(); } };
   }
 
-  window.SAT_DEMOS = { replay, xylos, 'downloader-studio': downloader };
+  /* =========================================================
+     AutoClicker: klika w pole obok zamiast w prawdziwy ekran
+     ========================================================= */
+  function autoclicker(host) {
+    const seg = (name, list) => `<div class="ac__seg" role="group" aria-label="${name}">${list.map((l, i) => `<button type="button" data-seg="${name}" data-i="${i}" aria-pressed="${!i}">${l}</button>`).join('')}</div>`;
+    host.innerHTML = `<div class="dm ac">
+      <div class="ac__set">
+        <span>Przycisk</span>${seg('Przycisk', ['Lewy', 'Prawy', 'Środkowy'])}
+        <label for="acMs">Szybkość</label><div class="ac__ms"><input type="text" id="acMs" inputmode="numeric" maxlength="5" value="100"><span>ms</span><output data-o="rate"></output></div>
+        <span>Gdzie</span>${seg('Gdzie', ['Przy kursorze', 'Stałe miejsce'])}
+        <p class="ac__hint"></p>
+        <span>Ile</span>${seg('Ile', ['Bez końca', '50 razy'])}
+        <button type="button" class="is-main"></button>
+        <p class="ac__state" role="status"></p>
+      </div>
+      <div class="ac__pad"><b>0</b><span>kliknięć w polu testowym</span><i class="ac__spot"></i></div>
+    </div>`;
+    const $ = (s) => host.querySelector(s);
+    const pad = $('.ac__pad'), total = $('.ac__pad b'), spotEl = $('.ac__spot'), ms = $('#acMs'), go = $('.is-main'), state = $('.ac__state');
+    const opt = { Przycisk: 0, Gdzie: 0, Ile: 0 };
+    let on = false, visible = false, raf = 0, last = 0, acc = 0, drawn = 0, count = 0, left = 0;
+    let cur = [0.5, 0.72], spot = [0.5, 0.72];
+    const delay = () => clamp(parseInt(ms.value, 10) || 100, 10, 60000);
+
+    function ui() {
+      host.querySelectorAll('[data-seg]').forEach((b) => b.setAttribute('aria-pressed', String(opt[b.dataset.seg] === Number(b.dataset.i))));
+      const r = 1000 / delay();
+      $('[data-o="rate"]').textContent = `około ${r.toLocaleString('pl-PL', { maximumFractionDigits: r < 1 ? 2 : 0 })} klik./s`;
+      $('.ac__hint').textContent = opt.Gdzie ? 'Kliknij w pole, żeby wybrać miejsce.' : 'Klika tam, gdzie trzymasz kursor nad polem.';
+      go.innerHTML = `${on ? 'STOP' : 'START'} <kbd>F6</kbd>`;
+      go.classList.toggle('is-on', on);
+      spotEl.hidden = !opt.Gdzie;
+      spotEl.style.cssText = `left:${spot[0] * 100}%;top:${spot[1] * 100}%`;
+    }
+    function click([x, y], n, now) {
+      count += n;
+      total.textContent = count.toLocaleString('pl-PL');
+      if (reduce || now - drawn < 70) return; // przy dużej szybkości nie rysuj każdego kliknięcia
+      drawn = now;
+      const d = document.createElement('i');
+      d.className = `ac__dot ac__dot--${opt.Przycisk}`;
+      d.style.cssText = `left:${x * 100}%;top:${y * 100}%`;
+      d.addEventListener('animationend', () => d.remove());
+      pad.append(d);
+    }
+    function set(next, msg) {
+      on = next;
+      if (on) { acc = 0; left = opt.Ile ? 50 : Infinity; last = performance.now(); if (!raf) raf = requestAnimationFrame(loop); }
+      state.textContent = msg || (on ? 'Klika…' : 'Zatrzymano');
+      ui();
+    }
+    function loop(now) {
+      raf = 0;
+      if (!on) return;
+      acc += now - last; last = now;
+      const n = Math.min(Math.floor(acc / delay()), left);
+      if (n > 0) { acc %= delay(); left -= n; click(opt.Gdzie ? spot : cur, n, now); }
+      if (!left) { set(false, 'Gotowe'); return; }
+      raf = requestAnimationFrame(loop);
+    }
+    const at = (e) => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+    pad.addEventListener('pointermove', (e) => { cur = at(e); });
+    pad.addEventListener('pointerdown', (e) => { cur = at(e); if (opt.Gdzie) { spot = cur; ui(); } else click(cur, 1, performance.now()); });
+    ms.addEventListener('input', () => { ms.value = ms.value.replace(/\D/g, ''); ui(); });
+    ms.addEventListener('change', () => { ms.value = delay(); ui(); });
+    host.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b === go) { set(!on); return; }
+      opt[b.dataset.seg] = Number(b.dataset.i);
+      if (on && b.dataset.seg === 'Ile') left = opt.Ile ? 50 : Infinity;
+      ui();
+    });
+    // F6 i F9 działają tak jak w aplikacji, ale tylko gdy okno próbki jest na ekranie.
+    const onKey = (e) => {
+      if (!visible || e.repeat || e.ctrlKey || e.altKey || e.shiftKey || e.metaKey || document.querySelector('dialog[open]')) return;
+      if (e.key === 'F6') { e.preventDefault(); set(!on); } else if (e.key === 'F9' && on) { e.preventDefault(); set(false); }
+    };
+    document.addEventListener('keydown', onKey);
+    const io = new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; if (!visible && on) set(false); }, { threshold: 0.2 });
+    io.observe(host.firstElementChild);
+    state.textContent = 'Gotowy';
+    ui();
+    return () => { on = false; cancelAnimationFrame(raf); io.disconnect(); document.removeEventListener('keydown', onKey); };
+  }
+
+  window.SAT_DEMOS = { replay, xylos, 'downloader-studio': downloader, autoclicker };
 })();

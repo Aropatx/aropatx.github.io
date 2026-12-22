@@ -11,7 +11,6 @@
    - isNew         true = plakietka „Nowa aplikacja” (usuń, gdy przestanie być nowością)
    - earlyAccess   true = plakietka „Wczesny dostęp”
    - earlyBeta     true = plakietka „Wczesna beta”
-   - limitedAccess true = plakietka „Ograniczony dostęp” (sama informacja, pobieranie działa normalnie)
    - id            unikalny identyfikator w adresie (małe litery, myślniki)
    - name          nazwa aplikacji
    - icon          plik ikony
@@ -162,7 +161,6 @@ window.APPS = [
     id: 'autoclicker',
     isNew: true,
     earlyBeta: true,
-    limitedAccess: true,
     name: 'AutoClicker',
     verb: { pl: 'Klikaj', en: 'Click' },
     icon: 'icons/autoclicker.webp',
@@ -179,12 +177,12 @@ window.APPS = [
       en: 'A simple autoclicker for Windows. Set the mouse button, speed and position, then press F6. It also records macros with clicks, drags, scrolling and keys, and you can edit every step afterwards. Separate profiles keep the settings and macro for each task. Installing it does not require administrator rights.',
     },
     distribution: {
-      notice: { pl: 'Wczesna beta z ograniczonym dostępem. Mogą pojawiać się błędy.', en: 'Early beta with limited access. You may run into bugs.' },
+      notice: { pl: 'Wczesna beta. Mogą pojawiać się błędy.', en: 'Early beta. You may run into bugs.' },
       title: { pl: 'Zanim zaczniesz', en: 'Before you start' },
       paragraphs: [
         {
-          pl: 'AutoClicker jest we wczesnej becie i ma ograniczony dostęp. Mogą pojawiać się błędy, a funkcje mogą się zmieniać.',
-          en: 'AutoClicker is in early beta with limited access. You may run into bugs, and features may change.',
+          pl: 'AutoClicker jest we wczesnej becie. Mogą pojawiać się błędy, a funkcje mogą się zmieniać.',
+          en: 'AutoClicker is in early beta. You may run into bugs, and features may change.',
         },
         {
           pl: 'Niektóre gry i serwisy zabraniają autoclickerów i mogą za nie zablokować konto. Sprawdź regulamin, zanim użyjesz programu.',
@@ -206,7 +204,6 @@ window.APPS = [
     ],
     info: [
       { label: { pl: 'Etap', en: 'Stage' }, value: { pl: 'Wczesna beta', en: 'Early beta' } },
-      { label: { pl: 'Dostęp', en: 'Access' }, value: { pl: 'Ograniczony', en: 'Limited' } },
       { label: { pl: 'System', en: 'System' }, value: { pl: 'Windows 10 lub 11', en: 'Windows 10 or 11' } },
       { label: { pl: 'Język', en: 'Language' }, value: { pl: 'Polski', en: 'Polish' } },
       { label: { pl: 'Aktualizacje', en: 'Updates' }, value: { pl: 'Automatyczne, można wyłączyć', en: 'Automatic, can be turned off' } },

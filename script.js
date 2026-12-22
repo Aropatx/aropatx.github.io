@@ -307,7 +307,7 @@
       // Rozmiar instalatora w cyfrach: jedna to 0,1 MB.
       $$(`[data-bits="${id}"]`).forEach((el) => {
         const n = d.size ? Math.max(1, Math.round(d.size / 104857.6)) : 0;
-        if (el.textContent.length !== n) el.textContent = Array.from({ length: n }, (_, i) => (Math.sin(i * 12.9898 + n) * 43758.5453 % 1 > 0 ? 1 : 0)).join('');
+        if (el.textContent.length !== n) el.textContent = Array.from({ length: n }, (_, i) => (Math.abs(Math.sin(i * 12.9898 + n) * 43758.5453) % 1 > 0.5 ? 1 : 0)).join('');
       });
       $$(`[data-size="${id}"]`).forEach((el) => {
         el.classList.toggle('sk', pending && !d.size);

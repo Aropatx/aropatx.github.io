@@ -19,7 +19,7 @@
                    wydania są pobierane automatycznie z najnowszego wydania)
    - asset         nazwa pliku instalatora w wydaniu ({v} = aktualna wersja)
    - fallbackVersion  wersja pokazywana, gdy GitHub nie odpowie
-   - verb          czasownik do nagłówka strony głównej („Graj”), opcjonalny
+   - verb          czasownik do nagłówka strony głównej („Graj”), opcjonalny; pokaz po kliknięciu jest w acts.js
    - tagline       krótki opis (kafelek i banner)
    - description   pełny opis (strona aplikacji)
    - distribution  opcjonalna informacja przy instalatorze i odnośniki do dokumentacji.

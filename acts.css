@@ -1,0 +1,107 @@
+/* =========================================================
+   Nagłówek z czasowników i jego pokazy (acts.js)
+   oraz rozmiary instalatorów w cyfrach 0 i 1.
+   ========================================================= */
+
+/* ---------- Słowa na całą szerokość ---------- */
+.hero { position: relative; container: hero / inline-size; }
+.home__head h1.verbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .2em;
+  width: auto;
+  max-width: none;
+  padding: 0;
+  font-size: clamp(2.6rem, 11.6cqw, 9.4rem);
+  font-weight: 760;
+  line-height: .98;
+  letter-spacing: -.06em;
+}
+.home__head h1.verbs::after { content: none; }
+.verb {
+  position: relative;
+  padding: 0 0 .1em;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  letter-spacing: inherit;
+  opacity: .5;
+  transition: opacity .35s;
+}
+.verb:hover { opacity: .85; }
+.verb.is-on { opacity: 1; }
+.verb::after {
+  content: "";
+  position: absolute;
+  inset: auto .06em .02em 0;
+  height: .045em;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--a1) 75%, #fff);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .6s var(--ease);
+}
+.verb:hover::after { transform: scaleX(.25); }
+.verb.is-on::after { transform: none; }
+@container hero (max-width: 560px) {
+  .home__head h1.verbs { flex-direction: column; align-items: flex-start; font-size: 18.6cqw; line-height: .94; }
+}
+
+/* ---------- Pokaz ---------- */
+.is-measuring .ch.ch { translate: none !important; animation: none !important; transition: none !important; }
+.act { position: absolute; inset: 0; z-index: 5; max-width: none; pointer-events: none; }
+.act--page { position: fixed; z-index: 55; }
+.is-acting:not([data-act="replay"]) .verbs { opacity: 0; }
+.is-acting:not([data-act="replay"]) { user-select: none; }
+.is-acting:is([data-act="xylos"], [data-act="autoclicker"]) .home__head,
+.is-acting[data-act="xylos"] { touch-action: none; }
+.spot { transition: opacity .3s; }
+.is-acting[data-act="xylos"] .spot { animation: none; opacity: 0; }
+
+/* Opis pokazu zajmuje miejsce opisu strony, więc układ nie skacze. */
+.hero .home__head { display: grid; }
+.hero .home__head > p, .act-hud { grid-area: 2 / 1; align-self: start; }
+.hero[data-act] .home__head > p { visibility: hidden; }
+.act-hud { position: relative; z-index: 6; display: flex; align-items: center; gap: 8px 16px; margin-top: 6px; }
+.act-hud p { min-width: 0; margin: 0; max-width: none; color: var(--text); font-size: 1.02rem; }
+.act-hud b { color: var(--gold-light); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.act-hud b:empty { display: none; }
+.act-hud .btn { flex: none; min-height: 40px; margin-left: auto; padding: 0 14px; }
+.act-hud kbd { color: var(--muted); font: 500 .74rem/1 var(--mono); }
+.hero[data-act="done"] .act-hud .btn { visibility: hidden; }
+@container hero (max-width: 560px) {
+  .act-hud { flex-wrap: wrap; }
+  .act-hud p { flex: 1 0 100%; font-size: .92rem; }
+  .act-hud kbd { display: none; }
+}
+
+/* ---------- Lekkie z założenia: jedna cyfra to 0,1 MB ---------- */
+.weigh { margin-top: clamp(44px, 6vw, 76px); }
+.weigh > p { max-width: 68ch; margin-top: 10px; color: var(--muted); }
+.weigh ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: clamp(10px, 2.4vw, 32px); margin: 22px 0 0; padding: 0; list-style: none; }
+.weigh li a { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 0 10px; color: var(--text); text-decoration: none; }
+.weigh__bits {
+  grid-column: 1 / -1;
+  margin-bottom: 14px;
+  color: color-mix(in srgb, var(--a1) 62%, #fff);
+  font: 500 12px/13px var(--mono);
+  letter-spacing: .12em;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  transition: color .25s;
+}
+.weigh li a:hover .weigh__bits { color: #fff; }
+.weigh img { grid-row: span 2; border-radius: 7px; }
+.weigh b { font-weight: 650; line-height: 1.25; }
+.weigh [data-size] { color: var(--muted); font-size: .88rem; }
+.weigh li a:hover b { color: var(--gold-light); }
+@media (max-width: 580px) {
+  .weigh ul { gap: 10px; }
+  .weigh li a { grid-template-columns: minmax(0, 1fr); align-content: end; gap: 4px; }
+  .weigh li { display: grid; grid-template-rows: 1fr; }
+  .weigh__bits { margin-bottom: 6px; font-size: 9px; line-height: 10px; letter-spacing: .06em; }
+  .weigh img { grid-row: auto; width: 24px; height: 24px; }
+  .weigh b { min-height: 2.5em; font-size: .78rem; }
+  .weigh [data-size] { font-size: .76rem; }
+}

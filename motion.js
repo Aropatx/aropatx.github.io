@@ -180,7 +180,7 @@
       if (!h) return;
       h.querySelectorAll('.ch').forEach((c) => {
         const r = c.getBoundingClientRect();
-        const d = Math.abs(e.clientX - (r.left + r.width / 2));
+        const d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
         c.style.setProperty('--lift', Math.max(0, 1 - d / 90).toFixed(3));
       });
     }, { passive: true });
@@ -220,7 +220,7 @@
       if (!shown) { shown = true; c.rx = c.x; c.ry = c.y; root.classList.add('cur-on'); }
       const t = e.target;
       const dl = t.closest && t.closest('[data-download]');
-      const open = !dl && t.closest && t.closest('.tile, .mini, .spot__thumb');
+      const open = !dl && t.closest && t.closest('.tile, .mini');
       const link = !dl && !open && t.closest && t.closest('a, button, [role="button"], label, summary, .lang');
       const text = t.closest && t.closest('input, textarea');
       ring.dataset.state = dl ? 'dl' : open ? 'open' : link ? 'link' : text ? 'text' : '';
@@ -265,10 +265,9 @@
     const inSpot = a && a.closest && a.closest('.spot');
     if (!inSpot && a && a !== document.body && a !== view) return;
     if (document.getElementById('dlModal')?.open) return;
-    const btn = view.querySelector(`.spot [data-spot-step="${e.key === 'ArrowLeft' ? -1 : 1}"]`);
-    if (!btn) return;
+    if (e.defaultPrevented || !view.querySelector('.spot')) return;
     e.preventDefault();
-    btn.click();
+    window.SAT.spotStep(e.key === 'ArrowLeft' ? -1 : 1);
   });
 
   /* ---------- Konfetti 0/1 przy pobieraniu ---------- */

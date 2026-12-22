@@ -21,7 +21,9 @@
    - verb          czasownik do nagłówka strony głównej („Graj”), opcjonalny
    - tagline       krótki opis (kafelek i banner)
    - description   pełny opis (strona aplikacji)
-   - distribution  opcjonalna informacja przy instalatorze i odnośniki do dokumentacji
+   - distribution  opcjonalna informacja przy instalatorze i odnośniki do dokumentacji.
+                   notice = krótka nota pod przyciskiem pobierania. Link z source: true prowadzi
+                   do kodu źródłowego z opisu wydania (wymóg licencji GPL, zostaw go)
    - features      lista funkcji: icon = id ikony z index.html (np. "film", "music")
    - info          dodatkowe informacje w panelu bocznym
    Teksty podajesz w dwóch językach: { pl: '...', en: '...' }.
@@ -129,15 +131,16 @@ window.APPS = [
       en: 'A screen recording application that keeps the last moments of gameplay in a background buffer. F8 saves a clip and F10 takes a screenshot. Records system audio and microphone, and saved clips can be browsed and trimmed in the library.',
     },
     distribution: {
+      notice: { pl: 'Instalator zawiera FFmpeg i ffprobe (GPLv3 lub nowsza).', en: 'The installer includes FFmpeg and ffprobe (GPLv3 or later).' },
       title: { pl: 'FFmpeg i ffprobe w Replay {v}', en: 'FFmpeg and ffprobe in Replay {v}' },
       paragraphs: [
         {
-          pl: 'Replay {v} zawiera FFmpeg i ffprobe na licencji GPLv3 lub nowszej. Kompletny kod źródłowy dołączonej kompilacji jest wśród plików wydania na GitHubie.',
-          en: 'Replay {v} bundles FFmpeg and ffprobe under GPLv3 or later. The complete source code of the bundled build is among the release files on GitHub.',
+          pl: 'Replay {v} zawiera FFmpeg i ffprobe na licencji GPLv3 lub nowszej. Kompletny kod źródłowy dołączonej kompilacji możesz pobrać poniżej.',
+          en: 'Replay {v} bundles FFmpeg and ffprobe under GPLv3 or later. The complete source code of the bundled build is available below.',
         },
       ],
       links: [
-        { href: 'https://github.com/Aropatx/Replay/releases/latest', label: { pl: 'Pliki wydania i kod źródłowy', en: 'Release files and source code' } },
+        { source: true, label: { pl: 'Kod źródłowy FFmpeg i ffprobe', en: 'FFmpeg and ffprobe source code' } },
         { href: 'https://www.gnu.org/licenses/gpl-3.0.html', label: { pl: 'Licencja GPLv3', en: 'GPLv3 license' } },
       ],
     },

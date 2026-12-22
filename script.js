@@ -66,11 +66,9 @@
       releaseNotes: 'Informacje o wydaniu',
       whatsNew: 'Co nowego w wersji {v}',
       notesMore: 'Pełne informacje o wydaniu',
-      repo: 'Repozytorium GitHub',
-      allReleases: 'Wszystkie wydania',
       notFound: 'Nie znaleziono aplikacji.',
       notFoundHint: 'Ta aplikacja nie istnieje albo została przeniesiona.',
-      disclaimer: 'Aplikacje nie są powiązane z YouTube ani Google. Znaki towarowe należą do ich właścicieli.',
+      disclaimer: 'SAT to niezależny projekt. Nie jest powiązany z firmami Google, Microsoft, Valve, Epic Games ani GOG i nie jest przez nie wspierany. Android i YouTube są znakami towarowymi Google LLC. Pozostałe znaki należą do ich właścicieli.',
       privacy: 'Prywatność',
       privacyIntro: 'SAT to katalog aplikacji prowadzony przez Aropatx. Strona nie ma kont użytkowników, reklam ani narzędzi analitycznych.',
       privacyHosting: 'Hosting i informacje o wydaniach',
@@ -144,11 +142,9 @@
       releaseNotes: 'Release notes',
       whatsNew: "What's new in {v}",
       notesMore: 'Full release notes',
-      repo: 'GitHub repository',
-      allReleases: 'All releases',
       notFound: 'App not found.',
       notFoundHint: "This app doesn't exist or has moved.",
-      disclaimer: 'These apps are not affiliated with YouTube or Google. Trademarks belong to their respective owners.',
+      disclaimer: 'SAT is an independent project. It is not affiliated with or endorsed by Google, Microsoft, Valve, Epic Games or GOG. Android and YouTube are trademarks of Google LLC. Other trademarks belong to their respective owners.',
       privacy: 'Privacy',
       privacyIntro: 'SAT is an app catalog maintained by Aropatx. The site has no user accounts, ads, or analytics tools.',
       privacyHosting: 'Hosting and release information',
@@ -310,6 +306,7 @@
         if (d.date) el.setAttribute('datetime', d.date);
       });
       $$(`[data-new="${id}"]`).forEach((el) => { el.hidden = !isFresh(app); });
+      $$(`[data-source="${id}"]`).forEach((el) => { el.href = sourceUrl(app); });
       $$(`[data-notes="${id}"]`).forEach((el) => { if (d.url) el.href = d.url; });
       $$(`[data-whatsnew="${id}"]`).forEach((el) => {
         const html = d.notes ? mdLite(d.notes) : '';
@@ -648,8 +645,15 @@
   }
 
   /* ---------------- Detail ---------------- */
+  // Archiwum z kodem źródłowym dołączonych programów (wymóg GPL): adres z opisu wydania, a bez niego strona wydania.
+  function sourceUrl(app) {
+    const m = String((rel[app.id] && rel[app.id].notes) || '').match(/https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/releases\/download\/[^\s)]*source[^\s)]*/i);
+    return m && m[1].toLowerCase() === app.repo.toLowerCase() ? m[0] : `${repoUrl(app)}/releases/latest`;
+  }
   const externalLink = (href, label) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
-  const distributionLinks = (app) => (app.distribution?.links || []).map(({ href, label }) => externalLink(href, tx(label))).join('');
+  const distributionLinks = (app) => (app.distribution?.links || []).map(({ href, label, source }) => (source
+    ? `<a href="${esc(sourceUrl(app))}" data-source="${esc(app.id)}" target="_blank" rel="noopener noreferrer">${esc(tx(label))}</a>`
+    : externalLink(href, tx(label)))).join('');
 
   function renderDistribution(app) {
     if (!app.distribution) return '';
@@ -698,6 +702,7 @@
             <div><dt>${esc(t('system'))}</dt><dd class="facts__os">${ic('monitor', 'ic--sm')}Windows 10 / 11</dd></div>
           </dl>
         </div>
+        ${app.distribution && app.distribution.notice ? `<p class="dl-notice">${vhtml(app, app.distribution.notice)} ${distributionLinks(app)}</p>` : ''}
         ${osNote}
 
         <div class="detail__grid">
@@ -713,8 +718,6 @@
             ${app.repo ? `<section class="panel"><h2 class="card-title">${esc(t('links'))}</h2>
               <div class="side-links">
                 <a href="${esc(repoUrl(app))}/releases/latest" data-notes="${esc(app.id)}" target="_blank" rel="noopener noreferrer">${ic('notes', 'ic--sm')}${esc(t('releaseNotes'))}</a>
-                <a href="${esc(repoUrl(app))}/releases" target="_blank" rel="noopener noreferrer">${ic('package', 'ic--sm')}${esc(t('allReleases'))}</a>
-                <a href="${esc(repoUrl(app))}" target="_blank" rel="noopener noreferrer">${ic('github', 'ic--sm')}${esc(t('repo'))}</a>
               </div></section>` : ''}
           </aside>
         </div>

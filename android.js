@@ -179,7 +179,7 @@
     view.innerHTML = `
       <article class="droid" style="--a1:#3ddc84;--a2:#0c6b52">
         <div class="droid__txt">
-          <h1>${T.title}</h1>
+          <h1>${T.title}<sup>™</sup></h1>
           <p class="droid__soon">${T.soon}</p>
           <p>${T.lead}</p>
           <ul class="droid__plan">

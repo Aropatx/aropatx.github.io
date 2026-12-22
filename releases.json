@@ -1,20 +1,20 @@
 {
   "apps": {
     "xylos": {
-      "v": "2.2.0",
-      "date": "2026-12-21T21:08:33Z",
-      "size": 3982948,
-      "file": "Xylos_2.2.0_x64-setup.exe",
-      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.2.0",
-      "notes": "Nowy wygląd i pięć nowych funkcji.\n\n- Start: duża grafika ostatniej gry, obok reszta ostatnio granych. Okno przejmuje kolory z grafiki gry.\n- Ustawienia wyglądu: pięć teł, zwijany pasek boczny, własna kolejność sekcji na Starcie.\n- Łowca osiągnięć: najłatwiejsze brakujące osiągnięcia z wielu gier w jednym miejscu.\n- Planer: tydzień grania z przypomnieniami.\n- Do zrobienia: lista zadań na stronie każdej gry.\n- Aktualności: patche i ogłoszenia twoich gier ze Steam.\n- Własna okładka i tło gry: z pliku albo ze sklepu Steam.\n\n**Instalacja:** pobierz `Xylos_2.2.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      "v": "2.4.0",
+      "date": "2026-12-22T11:28:56Z",
+      "size": 4020560,
+      "file": "Xylos_2.4.0_x64-setup.exe",
+      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.4.0",
+      "notes": "Gry na Półce są teraz prawdziwymi książkami.\n\n- Kliknij grzbiet, a książka wysunie się z regału, obróci okładką do ciebie i otworzy.\n- Kartki wyginają się przy przewracaniu. Przeciągnij brzeg strony myszą albo użyj strzałek lub kółka.\n- W środku: twoja historia z grą, osiągnięcia, opis, zrzuty ekranu i dziennik sesji, jeśli Xylos ma te dane.\n- Status i ocenę zmienisz na stronie, a notatki piszesz na końcu książki.\n- Im więcej godzin w grze, tym grubsza książka.\n- Ctrl+klik na grzbiecie od razu otwiera stronę gry.\n\nStyl Półka włączysz w Bibliotece przyciskiem „Style” obok sortowania.\n\n**Instalacja:** pobierz `Xylos_2.4.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
     },
     "downloader-studio": {
-      "v": "6.5.0",
-      "date": "2026-12-21T17:06:06Z",
-      "size": 54923111,
+      "v": "6.6.0",
+      "date": "2026-12-22T11:04:01Z",
+      "size": 54936413,
       "file": "DownloaderStudio-Setup.exe",
-      "url": "https://github.com/Aropatx/DownloaderStudio-Installer/releases/tag/v6.5.0",
-      "notes": "## Polski\n\n- W bibliotece wybierz **Audio** lub **Wideo** i od razu zobacz, ile plików pasuje.\n- Wpisz kilka słów w dowolnej kolejności. Na przykład `lodz mp3` znajdzie utwór „Łódź” w formacie MP3. Wyszukiwarka sprawdza tytuły i nazwy plików.\n- Sortuj według daty pobrania lub tytułu w obu kierunkach. **Ctrl+F** przenosi do wyszukiwarki, a **Esc** w polu wyszukiwania usuwa tekst i zachowuje filtr rodzaju pliku.\n- Kliknij **Zaktualizuj** w aplikacji. Biblioteka, kolejka i ustawienia zostaną zachowane.\n\n## English\n\n- Choose **Audio** or **Video** in the library and see the number of matching files.\n- Combine words in any order across titles, file names and formats. For example, `lodz mp3` finds “Łódź” in MP3 format.\n- Sort by download date or title in either direction. **Ctrl+F** focuses search. **Esc** in the search box clears the text and keeps the file type filter.\n- Select **Update** in the app. Your library, queue and settings carry over.\r\n"
+      "url": "https://github.com/Aropatx/DownloaderStudio-Installer/releases/tag/v6.6.0",
+      "notes": "## Polski\n\n- **8 nowych motywów**: Leśny, Nordycki, Śliwkowy, Mokka, Neonowy, Piaskowy, Błękitny i Różowy. Wybierasz je z miniaturek w **Ustawienia → Wygląd**.\n- **Kolor akcentu**: 9 kolorów do wyboru, kolor systemu Windows albo kolor z motywu. Działa z każdym motywem.\n- **Snake** ma trzy tryby (Klasyczny, Bez ścian, Przeszkody), trzy tempa i sześć wyglądów węża. Co piąty owoc pojawia się złoty owoc za 5 punktów, który szybko znika. Każdy tryb i tempo ma własny rekord, a dotychczasowy rekord zostaje w trybie klasycznym.\n- **Bez reklam w filmie**: nowa opcja wycina z wideo reklamy sponsorów i autopromocję oznaczone przez społeczność [SponsorBlock](https://sponsor.ajay.app). Domyślnie jest wyłączona.\n- **Biblioteka**: menu „⋯” kopiuje link, otwiera film na YouTube, pobiera go ponownie, usuwa wpis albo przenosi plik do Kosza. Pliki, których nie ma już na dysku, są oznaczone.\n- **Ponów nieudane** w kolejce uruchamia jeszcze raz wszystkie pobrania zakończone błędem.\n- Kliknij **Zaktualizuj** w aplikacji. Biblioteka, kolejka i ustawienia zostaną zachowane.\n\n## English\n\n- **8 new themes**: Forest, Nordic, Plum, Mocha, Neon, Sand, Sky and Pink. Pick them from previews in **Settings → Appearance**.\n- **Accent color**: 9 colors, your Windows color, or the theme's own. It works with every theme.\n- **Snake** has three modes (Classic, No walls, Obstacles), three speeds and six snake looks. After every fifth fruit a golden one appears, worth 5 points, and soon disappears. Each mode and speed keeps its own record. Your current record stays in classic mode.\n- **No ads in the video**: a new option cuts out sponsor ads and self-promotion marked by the [SponsorBlock](https://sponsor.ajay.app) community. It is off by default.\n- **Library**: the “⋯” menu copies the link, opens the video on YouTube, downloads it again, removes the entry or moves the file to the Recycle Bin. Files no longer on disk are marked.\n- **Retry failed** in the queue restarts every download that ended with an error.\n- Select **Update** in the app. Your library, queue and settings carry over.\n"
     },
     "replay": {
       "v": "2.9.0",
@@ -23,6 +23,14 @@
       "file": "Replay-Setup.exe",
       "url": "https://github.com/Aropatx/Replay/releases/tag/v2.9.0",
       "notes": "[Pobierz Replay 2.9.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v2.9.0/Replay-Setup.exe)\r\n\r\n[Pobierz kompletne źródła FFmpeg i ffprobe 9.1-Replay.1](https://github.com/Aropatx/Replay/releases/download/v2.9.0/ffmpeg-9.1-Replay.1-win64-corresponding-source.tar.gz)\r\n\r\n## Replay 2.9.0 — łatwiejsze przeglądanie biblioteki\n\n- Wybierz „Nagrania” lub „Zrzuty ekranu” obok przycisku resetowania filtrów. Możesz połączyć ten wybór z grą, datą i ulubionymi.\n- Wciśnij Ctrl+F i wpisz kilka słów w dowolnej kolejności. Na przykład „mecz Valorant 21.12” odnajdzie klip z „mecz” w nazwie, przypisany do gry Valorant i utworzony 21 grudnia.\n- Dodano sortowanie nazw od Z do A. Replay zapamiętuje wybraną kolejność.\n- Zmiana strony korzysta z gotowej listy wyników i przewija widok do początku. Resetowanie filtrów odświeża listę tylko raz.\n- Filtr gry zachowuje wybór po zmianie wielkości liter w jej nazwie.\n\nInstalator dla Windows x64 nie ma podpisu cyfrowego. Sumy SHA-256 są dostępne w plikach wydania.\r\n\r\n"
+    },
+    "autoclicker": {
+      "v": "2.1.0",
+      "date": "2026-12-22T11:43:04Z",
+      "size": 258048,
+      "file": "AutoClicker-Setup.exe",
+      "url": "https://github.com/Aropatx/autoclicker/releases/tag/v2.1.0",
+      "notes": "- Uruchamianie razem z Windows, od razu przy zegarze (włącz w ustawieniach ⚙).\n- Nowe wersje są wyszukiwane także w trakcie działania, co 6 godzin.\n- Instalator pozwala wybrać folder. Przy zmianie folderu ustawienia i makra przechodzą do nowego."
     }
   }
 }

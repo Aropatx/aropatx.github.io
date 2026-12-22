@@ -374,3 +374,7 @@ button:hover > .xy__cov svg { transform: scale(1.07); }
   .upd__txt { grid-column: 2; grid-row: 2; grid-template-columns: minmax(0, 1fr); }
   .upd > .ic { grid-column: 3; grid-row: 1 / span 2; }
 }
+
+/* ---------- Nota licencyjna przy pobieraniu ---------- */
+.dl-notice { margin: 12px 4px 0; color: var(--muted); font-size: var(--fs-small); }
+.dl-notice a { margin-left: 8px; color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px; }

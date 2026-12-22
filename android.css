@@ -87,3 +87,5 @@
   .droid-band__ph { width: 92px; height: 110px; padding: 20px 11px 0; gap: 8px; margin-right: 0; }
 }
 @media (max-width: 385px) { .coffee--nav .coffee__short { display: none !important; } }
+
+.droid h1 sup { position: relative; top: .5em; margin-left: .15em; color: var(--muted); font-size: .32em; font-weight: 500; line-height: 1; letter-spacing: 0; vertical-align: top; }

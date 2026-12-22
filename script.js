@@ -20,7 +20,7 @@
   const UI = {
     pl: {
       title: 'SAT — aplikacje dla Windows',
-      desc: 'Pobierz Downloader Studio, Replay i Xylos na Windows ze strony SAT.',
+      desc: 'Pobierz Xylos, Downloader Studio, Replay i AutoClicker na Windows ze strony SAT.',
       skip: 'Przejdź do treści',
       library: 'Biblioteka',
       allApps: 'Wszystkie aplikacje',
@@ -48,6 +48,8 @@
       newBadge: 'Nowa wersja',
       newApp: 'Nowość',
       earlyAccess: 'Wczesny dostęp',
+      earlyBeta: 'Wczesna beta',
+      limitedAccess: 'Ograniczony dostęp',
       download: 'Pobierz',
       downloadApp: 'Pobierz {app}',
       installer: 'Instalator',
@@ -96,7 +98,7 @@
     },
     en: {
       title: 'SAT — apps for Windows',
-      desc: 'Download Downloader Studio, Replay and Xylos for Windows from SAT.',
+      desc: 'Download Xylos, Downloader Studio, Replay and AutoClicker for Windows from SAT.',
       skip: 'Skip to content',
       library: 'Library',
       allApps: 'All apps',
@@ -124,6 +126,8 @@
       newBadge: 'New version',
       newApp: 'New',
       earlyAccess: 'Early access',
+      earlyBeta: 'Early beta',
+      limitedAccess: 'Limited access',
       download: 'Download',
       downloadApp: 'Download {app}',
       installer: 'Installer',
@@ -446,7 +450,7 @@
   const rings = (n = 3) => `<div class="rings" aria-hidden="true">${'<i></i>'.repeat(n)}</div>`;
   const dlIcon = () => `<span class="btn__ic">${ic('download', 'ic-dl')}${ic('check', 'ic-ok')}</span>`;
   const newBadge = (app) => app.isNew ? `<span class="badge badge--new">${esc(t('newApp'))}</span>` : `<span class="badge badge--new" data-new="${esc(app.id)}"${isFresh(app) ? '' : ' hidden'}>${esc(t('newBadge'))}</span>`;
-  const earlyBadge = (app) => app.earlyAccess ? `<span class="badge badge--early">${esc(t('earlyAccess'))}</span>` : '';
+  const earlyBadge = (app) => ['earlyAccess', 'earlyBeta', 'limitedAccess'].filter((k) => app[k]).map((k) => `<span class="badge badge--early">${esc(t(k))}</span>`).join('');
   const artwork = (app, transitionName = 'none') => `
     <div class="app-art" aria-hidden="true">
       ${rings(2)}

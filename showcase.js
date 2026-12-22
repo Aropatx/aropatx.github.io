@@ -1,7 +1,7 @@
 /* =========================================================
    Sekcja z próbkami aplikacji (demos.js) i „lekkie z założenia”.
    Wstawiane po każdym przerysowaniu widoku: na stronie głównej
-   jako przełącznik trzech okien, na stronie aplikacji jako jej okno.
+   jako przełącznik okien, na stronie aplikacji jako jej okno.
    ========================================================= */
 (() => {
   'use strict';
@@ -29,7 +29,7 @@
     },
     en: {
       title: 'Try them in your browser',
-      sub: 'Simplified samples of the apps. Click around, nothing gets downloaded or saved. The Xylos sample is in Polish, just like the app.',
+      sub: 'Simplified samples of the apps. Click around, nothing gets downloaded or saved. The Xylos and AutoClicker samples are in Polish, just like the apps.',
       detail: 'Try it in your browser',
       sub1: 'A simplified sample. Click around, nothing gets downloaded or saved.',
       lightTitle: 'Lightweight by design',
@@ -104,7 +104,7 @@
     const s = document.createElement('section');
     s.className = 'show show--one';
     s.innerHTML = `
-      <div class="show__head"><h2 class="sec-title">${esc(T('detail'))}</h2><p>${esc(T('sub1'))}${app.id === 'xylos' && L() === 'en' ? ' It is in Polish, just like the app.' : ''}</p></div>
+      <div class="show__head"><h2 class="sec-title">${esc(T('detail'))}</h2><p>${esc(T('sub1'))}${['xylos', 'autoclicker'].includes(app.id) && L() === 'en' ? ' It is in Polish, just like the app.' : ''}</p></div>
       <div class="show__stage"><div class="show__slide is-on">${win(app)}</div></div>
       <div class="light light--one">
         <div class="light__txt"><span class="light__ic">${ic('sparkle')}</span><div><h3>${esc(T('lightTitle'))}</h3><p>${esc(app.name)} ${esc(T('lightOne'))}</p></div></div>

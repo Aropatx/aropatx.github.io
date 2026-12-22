@@ -538,49 +538,6 @@ svg .fill { fill: currentColor; stroke: none; }
 .rings i { grid-area: 1/1; width: 80%; aspect-ratio: 1; border: 1px solid #dcd7ff30; border-radius: 50%; }
 .rings i:nth-child(2) { width: 97%; opacity: .55; }
 
-.spot__nav {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 12px clamp(18px, 3.2vw, 36px);
-  border-top: 1px solid var(--line);
-  background: #17161c;
-}
-.spot__thumb {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  min-width: 0;
-  padding: 5px 11px 5px 7px;
-  overflow: hidden;
-  border: 1px solid var(--line-soft);
-  border-radius: 9px;
-  background: #121116;
-  color: var(--muted);
-  font-size: .78rem;
-  font-weight: 620;
-  line-height: 1.25;
-  text-align: left;
-}
-.spot__thumb img { width: 26px; height: 26px; flex: none; border-radius: 6px; }
-.spot__thumb span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.spot__thumb:hover { color: var(--text); border-color: var(--gold-line); }
-.spot__thumb.is-active { background: #2a231a; border-color: var(--gold-line); color: var(--gold-light); }
-.spot__bar { position: absolute; inset: auto 0 0; height: 2px; pointer-events: none; }
-.spot--auto .spot__thumb.is-active .spot__bar i {
-  display: block;
-  height: 100%;
-  background: var(--gold);
-  transform-origin: left;
-  animation: spotProg 9s linear forwards;
-}
-.spot:hover .spot__bar i, .spot:focus-within .spot__bar i { animation-play-state: paused !important; }
-@keyframes spotProg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.spot__arrows { display: flex; gap: 6px; margin-inline-start: auto; }
-.spot__arrows [data-spot-step="-1"] .ic { transform: rotate(180deg); }
-
 .catalog { margin-top: 34px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; }
 .tile {
@@ -960,10 +917,6 @@ svg .fill { fill: currentColor; stroke: none; }
   .spot__actions .btn { flex: 1; min-height: 44px; padding-inline: 8px; }
   .spot__slide .app-art { grid-column: 2; grid-row: 1/3; }
   .app-art__frame { width: 78%; padding: 4%; }
-  .spot__nav { padding: 8px 10px; }
-  .spot__thumb { flex: 1; padding: 5px 7px; gap: 6px; min-height: 44px; }
-  .spot__thumb img { width: 22px; height: 22px; }
-  .spot__arrows { display: none; }
   .catalog { margin-top: 22px; }
   .tiles { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .tile__body { padding-bottom: 12px; }

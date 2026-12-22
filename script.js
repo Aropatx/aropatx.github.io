@@ -31,6 +31,7 @@
       appsNav: 'Aplikacje',
       search: 'Szukaj',
       homeSub: 'Lekkie aplikacje na Windows 10 i 11.',
+      homeActs: 'Kliknij słowo, a zrobi to, co jego aplikacja.',
       homeTry: 'Wypróbuj je w przeglądarce',
       updates: 'Ostatnie aktualizacje',
       android: 'Na Androida',
@@ -77,6 +78,8 @@
       privacyGithubLink: 'Polityka prywatności GitHuba',
       privacySettings: 'Język strony',
       privacySettingsText: 'Strona domyślnie używa języka przeglądarki. Wybranie PL lub EN zapisuje ten wybór w adresie strony.',
+      privacyReplay: 'Powtórka ruchów kursora',
+      privacyReplayText: 'Słowo „Nagrywaj” na stronie głównej odtwarza ostatnie 10 sekund ruchów kursora lub palca na tej stronie. Te dane są tylko w pamięci otwartej karty. Nie są zapisywane ani nigdzie wysyłane.',
       privacySupport: 'Wsparcie przez Buy Me a Coffee',
       privacySupportText: 'Przycisk „Kup mi kawę” otwiera zewnętrzny serwis Buy Me a Coffee. Przy wpłacie serwis może udostępnić twórcy nazwę, adres e-mail, wiadomość oraz kwotę i datę wpłaty.',
       privacySupportLink: 'Polityka prywatności Buy Me a Coffee',
@@ -108,6 +111,7 @@
       appsNav: 'Apps',
       search: 'Search',
       homeSub: 'Lightweight apps for Windows 10 and 11.',
+      homeActs: 'Click a word and it does what its app does.',
       homeTry: 'Try them in your browser',
       updates: 'Latest updates',
       android: 'For Android',
@@ -154,6 +158,8 @@
       privacyGithubLink: 'GitHub Privacy Statement',
       privacySettings: 'Site language',
       privacySettingsText: 'The site starts in your browser’s preferred language. Choosing PL or EN keeps the selection in the page address.',
+      privacyReplay: 'Cursor replay',
+      privacyReplayText: 'The word “Record” on the home page plays back the last 10 seconds of your cursor or finger movement on this site. This data stays in the memory of the open tab. It is not saved or sent anywhere.',
       privacySupport: 'Support through Buy Me a Coffee',
       privacySupportText: 'The “Buy me a coffee” link opens the external Buy Me a Coffee website. For a contribution, the service may share your name, email address, message, and the amount and date of the contribution with the creator.',
       privacySupportLink: 'Buy Me a Coffee Privacy Policy',
@@ -298,6 +304,11 @@
       const id = sel(app.id);
       $$(`[data-ver="${id}"]`).forEach((el) => { el.textContent = version(app); });
       $$(`[data-vnum="${id}"]`).forEach((el) => { el.textContent = vnum(app); });
+      // Rozmiar instalatora w cyfrach: jedna to 0,1 MB.
+      $$(`[data-bits="${id}"]`).forEach((el) => {
+        const n = d.size ? Math.max(1, Math.round(d.size / 104857.6)) : 0;
+        if (el.textContent.length !== n) el.textContent = Array.from({ length: n }, (_, i) => (Math.sin(i * 12.9898 + n) * 43758.5453 % 1 > 0 ? 1 : 0)).join('');
+      });
       $$(`[data-size="${id}"]`).forEach((el) => {
         el.classList.toggle('sk', pending && !d.size);
         el.textContent = d.size ? fmtSize(d.size) : (pending ? '' : '—');
@@ -476,7 +487,6 @@
   function spotlight() {
     if (!APPS.length) return '';
     spotIdx = Math.min(spotIdx, APPS.length - 1);
-    const auto = !reduceMotion && APPS.length > 1;
     const slides = APPS.map((app, i) => `
       <article class="spot__slide${i === spotIdx ? ' is-active' : ''}" style="${accent(app)}" aria-roledescription="slide" aria-label="${esc(app.name)}"${i === spotIdx ? '' : ' inert aria-hidden="true"'}>
         <div class="spot__content">
@@ -492,20 +502,8 @@
         </div>
         ${artwork(app)}
       </article>`).join('');
-    const thumbs = APPS.length > 1 ? `
-      <div class="spot__nav">
-        ${APPS.map((app, i) => `
-          <button type="button" class="spot__thumb${i === spotIdx ? ' is-active' : ''}" data-spot="${i}" aria-label="${esc(app.name)}" aria-pressed="${i === spotIdx}">
-            <img src="${esc(iconUrl(app))}" alt="" width="32" height="32"><span>${esc(app.name)}</span>
-            <span class="spot__bar" aria-hidden="true"><i></i></span>
-          </button>`).join('')}
-        <div class="spot__arrows">
-          <button type="button" class="icon-btn" data-spot-step="-1" aria-label="${esc(t('prev'))}">${ic('chevron')}</button>
-          <button type="button" class="icon-btn" data-spot-step="1" aria-label="${esc(t('next'))}">${ic('chevron')}</button>
-        </div>
-      </div>` : '';
-    return `<section class="spot${auto ? ' spot--auto' : ''}" aria-roledescription="carousel" aria-label="${esc(t('featuredAria'))}">
-      <div class="spot__track">${slides}</div>${thumbs}
+    return `<section class="spot" aria-roledescription="carousel" aria-label="${esc(t('featuredAria'))}">
+      <div class="spot__track">${slides}</div>
     </section>`;
   }
 
@@ -520,10 +518,6 @@
       if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
     });
     $$('.verb').forEach((b) => b.classList.toggle('is-on', Number(b.dataset.spot) === spotIdx));
-    $$('.spot__thumb', spot).forEach((b, k) => {
-      b.classList.toggle('is-active', k === spotIdx);
-      b.setAttribute('aria-pressed', String(k === spotIdx));
-    });
   }
 
   view.addEventListener('click', (e) => {
@@ -533,12 +527,7 @@
       return;
     }
     const th = e.target.closest('[data-spot]');
-    if (th) { spotGo(Number(th.dataset.spot)); return; }
-    const st = e.target.closest('[data-spot-step]');
-    if (st) spotGo(spotIdx + Number(st.dataset.spotStep));
-  });
-  view.addEventListener('animationend', (e) => {
-    if (e.animationName === 'spotProg') spotGo(spotIdx + 1);
+    if (th) spotGo(Number(th.dataset.spot));
   });
   // Swipe between featured slides on touch screens
   let swipe = null;
@@ -632,11 +621,13 @@
       : `<div class="empty" role="status">${ic('search')}<b>${esc(t('noResultsFor').replace('{q}', search.value.trim()))}</b><span>${esc(t('noResultsHint'))}</span></div>`;
     view.innerHTML = `
       <section class="home">
-        <header class="page-head home__head">
-          ${headline()}
-          <p>${esc(t('homeSub'))}${query ? '' : ` <a href="#try" data-try>${esc(t('homeTry'))}</a>`}</p>
-        </header>
-        ${!query ? spotlight() : ''}
+        <div class="hero">
+          <header class="page-head home__head">
+            ${headline()}
+            <p>${esc(t('homeSub'))}${query ? '' : `${reduceMotion ? '' : ` ${esc(t('homeActs'))}`} <a href="#try" data-try>${esc(t('homeTry'))}</a>`}</p>
+          </header>
+          ${!query ? spotlight() : ''}
+        </div>
         <section class="catalog" aria-labelledby="catalog-title">
           <h2 class="sec-title" id="catalog-title">${esc(query ? t('results') : t('allApps'))}</h2>
           ${grid}
@@ -780,6 +771,10 @@
           <h2 class="card-title">${esc(t('privacySettings'))}</h2>
           <p>${esc(t('privacySettingsText'))}</p>
         </section>
+        ${reduceMotion ? '' : `<section class="distribution">
+          <h2 class="card-title">${esc(t('privacyReplay'))}</h2>
+          <p>${esc(t('privacyReplayText'))}</p>
+        </section>`}
         <section class="distribution">
           <h2 class="card-title">${esc(t('privacySupport'))}</h2>
           <p>${esc(t('privacySupportText'))}</p>
@@ -853,7 +848,7 @@
     history.pushState(null, '', pathOf(id) + location.search);
     navigate();
   }
-  window.SAT = { go, iconUrl, pathOf };
+  window.SAT = { go, iconUrl, pathOf, fillMeta, spotStep: (n) => spotGo(spotIdx + n) };
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('popstate', (e) => { adoptHash(); navigate((e.state && e.state.y) || 0); });
   window.addEventListener('hashchange', () => { if (adoptHash()) navigate(); });

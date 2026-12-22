@@ -249,8 +249,6 @@ button:hover > .xy__cov svg { transform: scale(1.07); }
 }
 
 /* ---------- Lekkie z założenia ---------- */
-/* Na stronie głównej ramka stoi na końcu strony. */
-.home > .light { margin-top: clamp(40px, 6vw, 72px); }
 .light {
   position: relative;
   display: grid;
@@ -372,14 +370,6 @@ button:hover > .xy__cov svg { transform: scale(1.07); }
 @media (max-width: 840px) { .pal-btn kbd { display: none; } .pal-btn { padding: 0 12px; } }
 @media (max-width: 580px) { .pal-btn { display: none; } }
 
-/* ---------- Nagłówek z czasowników ---------- */
-.home__head h1.verbs { display: flex; flex-wrap: wrap; gap: 0 .24em; width: auto; padding: 0; font-size: clamp(2.6rem, 5.7vw, 5.6rem); }
-.home__head h1.verbs::after { content: none; }
-.verb { padding: 0 0 .06em; border: 0; background: none; color: var(--text); font: inherit; letter-spacing: inherit; opacity: .5; transition: opacity .35s; }
-.verb:hover { opacity: .8; }
-.verb.is-on { opacity: 1; }
-.verb::after { content: ""; display: block; height: .05em; margin-top: .06em; border-radius: 9px; background: color-mix(in srgb, var(--a1) 75%, #fff); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--ease); }
-.verb.is-on::after { transform: none; }
 .home__head p { flex-wrap: wrap; font-size: 1.02rem; }
 .home__head p a { color: var(--gold-light); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .home__head p a:hover { color: var(--text); }
@@ -409,9 +399,5 @@ button:hover > .xy__cov svg { transform: scale(1.07); }
 .dl-notice { margin: 12px 4px 0; color: var(--muted); font-size: var(--fs-small); }
 .dl-notice a { margin-left: 8px; color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---------- Cztery aplikacje: 2×2 zamiast 3+1, a na telefonie same ikony w przełączniku banera ---------- */
+/* ---------- Cztery aplikacje: 2×2 zamiast 3+1 ---------- */
 @media (min-width: 841px) { .tiles:has(> .tile:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 580px) {
-  .spot__thumb { justify-content: center; }
-  .spot__thumb > span:not(.spot__bar) { display: none; }
-}

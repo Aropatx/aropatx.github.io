@@ -24,6 +24,7 @@
       lightTitle: 'Lekkie z założenia',
       lightText: 'Każda aplikacja SAT jest budowana jako lekka: szybko się uruchamia, oszczędza zasoby komputera i nie dokłada zbędnych dodatków.',
       lightOne: 'jest budowany jako lekka aplikacja: szybko się uruchamia, oszczędza zasoby komputera i nie dokłada zbędnych dodatków.',
+      bits: 'Jedna cyfra to 0,1 MB instalatora.',
       installer: 'instalator',
       preview: 'Próbka aplikacji',
     },
@@ -35,6 +36,7 @@
       lightTitle: 'Lightweight by design',
       lightText: 'Every SAT app is built to be lightweight: it starts quickly, goes easy on your PC and skips unnecessary extras.',
       lightOne: 'is built as a lightweight app: it starts quickly, goes easy on your PC and skips unnecessary extras.',
+      bits: 'One digit is 0.1 MB of the installer.',
       installer: 'installer',
       preview: 'App sample',
     },
@@ -71,6 +73,11 @@
   };
   const sizeChip = (app) => `<span class="light__chip"><img src="${esc(iconUrl(app))}" alt="" width="22" height="22"><b>${esc(app.name)}</b><span><span data-size="${esc(app.id)}">${esc(sizeOf(app.id))}</span> ${esc(T('installer'))}</span></span>`;
 
+  // Kolumna z cyfr 0 i 1 (wypełnia ją fillMeta w script.js), wysoka jak rozmiar instalatora.
+  const weight = (app) => `<li style="--a1:${esc(app.colors[0])}"><a href="${esc(window.SAT.pathOf(app.id))}">
+      <span class="weigh__bits" data-bits="${esc(app.id)}" aria-hidden="true"></span>
+      <img src="${esc(iconUrl(app))}" alt="" width="28" height="28"><b>${esc(app.name)}</b><span data-size="${esc(app.id)}">${esc(sizeOf(app.id))}</span></a></li>`;
+
   /* ---------- Strona główna ---------- */
   let shown = 0;
   function homeSection() {
@@ -92,9 +99,10 @@
       <div class="show__stage">
         ${apps.map((a, i) => `<div class="show__slide${i === shown ? ' is-on' : ''}" role="tabpanel"${i === shown ? '' : ' hidden'}>${win(a)}</div>`).join('')}
       </div>
-      <div class="light">
-        <div class="light__txt"><span class="light__ic">${ic('sparkle')}</span><div><h3>${esc(T('lightTitle'))}</h3><p>${esc(T('lightText'))}</p></div></div>
-        <div class="light__chips">${window.APPS.map(sizeChip).join('')}</div>
+      <div class="weigh">
+        <h2 class="sec-title">${esc(T('lightTitle'))}</h2>
+        <p>${esc(T('lightText'))} ${esc(T('bits'))}</p>
+        <ul>${window.APPS.map(weight).join('')}</ul>
       </div>`;
     return s;
   }
@@ -132,8 +140,8 @@
       if (s) {
         catalog.before(s);
         wire(s);
-        const light = s.querySelector('.light');
-        home.append(light);
+        home.append(s.querySelector('.weigh'));
+        window.SAT.fillMeta();
       }
       return;
     }

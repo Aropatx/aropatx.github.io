@@ -96,7 +96,12 @@
 .weigh b { font-weight: 650; line-height: 1.25; }
 .weigh [data-size] { color: var(--muted); font-size: .88rem; }
 .weigh li a:hover b { color: var(--gold-light); }
+.weigh--one { margin-block: 34px; }
+.weigh__row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 14px 28px; margin-top: 18px; }
+.weigh .weigh__row b { min-height: 0; color: var(--text); font-size: clamp(2rem, 4.6vw, 3.4rem); font-weight: 720; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+.weigh__row .weigh__bits { grid-column: auto; margin: 0; }
 @media (max-width: 580px) {
+  .weigh .weigh__row { grid-template-columns: minmax(0, 1fr); }
   .weigh ul { gap: 10px; }
   .weigh li a { grid-template-columns: minmax(0, 1fr); align-content: end; gap: 4px; }
   .weigh li { display: grid; grid-template-rows: 1fr; }

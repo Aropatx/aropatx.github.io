@@ -25,7 +25,6 @@
       lightText: 'Każda aplikacja SAT jest budowana jako lekka: szybko się uruchamia, oszczędza zasoby komputera i nie dokłada zbędnych dodatków.',
       lightOne: 'jest budowany jako lekka aplikacja: szybko się uruchamia, oszczędza zasoby komputera i nie dokłada zbędnych dodatków.',
       bits: 'Jedna cyfra to 0,1 MB instalatora.',
-      installer: 'instalator',
       preview: 'Próbka aplikacji',
     },
     en: {
@@ -37,7 +36,6 @@
       lightText: 'Every SAT app is built to be lightweight: it starts quickly, goes easy on your PC and skips unnecessary extras.',
       lightOne: 'is built as a lightweight app: it starts quickly, goes easy on your PC and skips unnecessary extras.',
       bits: 'One digit is 0.1 MB of the installer.',
-      installer: 'installer',
       preview: 'App sample',
     },
   };
@@ -71,7 +69,6 @@
     const el = document.querySelector(`[data-size="${CSS.escape(id)}"]:not(:empty)`);
     return el ? el.textContent : '';
   };
-  const sizeChip = (app) => `<span class="light__chip"><img src="${esc(iconUrl(app))}" alt="" width="22" height="22"><b>${esc(app.name)}</b><span><span data-size="${esc(app.id)}">${esc(sizeOf(app.id))}</span> ${esc(T('installer'))}</span></span>`;
 
   // Kolumna z cyfr 0 i 1 (wypełnia ją fillMeta w script.js), wysoka jak rozmiar instalatora.
   const weight = (app) => `<li style="--a1:${esc(app.colors[0])}"><a href="${esc(window.SAT.pathOf(app.id))}">
@@ -114,9 +111,10 @@
     s.innerHTML = `
       <div class="show__head"><h2 class="sec-title">${esc(T('detail'))}</h2><p>${esc(T('sub1'))}${['xylos', 'autoclicker'].includes(app.id) && L() === 'en' ? ' It is in Polish, just like the app.' : ''}</p></div>
       <div class="show__stage"><div class="show__slide is-on">${win(app)}</div></div>
-      <div class="light light--one">
-        <div class="light__txt"><span class="light__ic">${ic('sparkle')}</span><div><h3>${esc(T('lightTitle'))}</h3><p>${esc(app.name)} ${esc(T('lightOne'))}</p></div></div>
-        <div class="light__chips">${sizeChip(app)}</div>
+      <div class="weigh weigh--one" style="--a1:${esc(app.colors[0])}">
+        <h2 class="sec-title">${esc(T('lightTitle'))}</h2>
+        <p>${esc(app.name)} ${esc(T('lightOne'))} ${esc(T('bits'))}</p>
+        <div class="weigh__row"><b data-size="${esc(app.id)}">${esc(sizeOf(app.id))}</b><span class="weigh__bits" data-bits="${esc(app.id)}" aria-hidden="true"></span></div>
       </div>`;
     return s;
   }
@@ -154,7 +152,8 @@
       const s = detailSection(app);
       anchor.before(s);
       wire(s);
-      detail.querySelector('.more, .distribution')?.before(s.querySelector('.light'));
+      detail.querySelector('.more, .distribution')?.before(s.querySelector('.weigh'));
+      window.SAT.fillMeta();
       return;
     }
   }

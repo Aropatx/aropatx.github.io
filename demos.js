@@ -361,10 +361,12 @@
     }
     const COVERS = GAMES.map(cover);
     const card = (o) => `<span class="xy__cov">${COVERS[o.i]}<b>${esc(o.name)}</b></span>`;
+    // Styl Półka: grzbiet tym grubszy, im więcej godzin w grze.
+    const book = (o) => `<button type="button" class="xy__book" data-book="${o.i}" aria-label="${esc(o.name)}, ${o.hours} godz." style="--h:${o.h};--w:${Math.round(30 + o.hours * 0.13)}px;--t:${148 + (o.i * 37) % 34}px"><b>${esc(o.name)}</b><span class="xy__cov">${COVERS[o.i]}</span></button>`;
     const num = (v) => Math.round(v).toLocaleString('pl-PL');
     const byHours = () => [...GAMES].sort((a, b) => b.hours - a.hours);
 
-    let tab = 'start', store = 'Wszystkie', game = GAMES[6], since = 0, pick = null, spinning = null;
+    let tab = 'start', shelf = true, opening = 0, store = 'Wszystkie', game = GAMES[6], since = 0, pick = null, spinning = null;
     host.innerHTML = '<div class="dm xy" lang="pl"><div class="xy__nav"></div><div class="dm__main"></div></div>';
     const navEl = host.querySelector('.xy__nav'), main = host.querySelector('.dm__main');
     const clock = () => { const s = Math.floor((Date.now() - since) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -386,8 +388,9 @@
         main.innerHTML = `${hero(game)}<h4>Ostatnio grane</h4><div class="xy__row">${GAMES.filter((o) => o !== game).slice(0, 6).map((o) => `<button type="button" data-game="${o.i}" aria-label="${esc(o.name)}">${card(o)}</button>`).join('')}</div>`;
       } else if (tab === 'lib') {
         const list = GAMES.filter((o) => store === 'Wszystkie' || o.store === store);
-        main.innerHTML = `<div class="ds__chips">${['Wszystkie', 'Steam', 'Epic', 'GOG', 'Xbox'].map((s) => `<button type="button" data-store="${s}" aria-pressed="${s === store}">${s}</button>`).join('')}</div>
-          <div class="xy__grid">${list.map((o) => `<button type="button" data-game="${o.i}" aria-label="${esc(o.name)}">${card(o)}</button>`).join('')}</div>`;
+        main.innerHTML = `<div class="ds__chips">${['Wszystkie', 'Steam', 'Epic', 'GOG', 'Xbox'].map((s) => `<button type="button" data-store="${s}" aria-pressed="${s === store}">${s}</button>`).join('')}<button type="button" class="xy__style" data-style>Styl: ${shelf ? 'Półka' : 'Okładki'}</button></div>
+          ${shelf ? `<div class="xy__shelf">${list.map(book).join('')}</div><p class="xy__tip">Im więcej godzin w grze, tym grubsza książka.</p>`
+            : `<div class="xy__grid">${list.map((o) => `<button type="button" data-game="${o.i}" aria-label="${esc(o.name)}">${card(o)}</button>`).join('')}</div>`}`;
       } else if (tab === 'roll') {
         main.innerHTML = `<div class="xy__roll"><h4 aria-live="polite">${pick ? `Dziś gramy w: ${esc(pick.name)}` : 'Co dziś gramy?'}</h4>
           <div class="xy__reel"><div>${GAMES.map(card).join('')}</div></div>
@@ -426,7 +429,14 @@
       const b = e.target.closest('button');
       if (!b) return;
       const d = b.dataset;
+      clearTimeout(opening);
       if (d.tab) { tab = d.tab; draw(); }
+      else if ('style' in d) { shelf = !shelf; draw(); main.querySelector('[data-style]').focus({ preventScroll: true }); }
+      else if (d.book) {
+        main.querySelectorAll('.is-out').forEach((x) => x.classList.remove('is-out'));
+        b.classList.add('is-out');
+        opening = setTimeout(() => { if (game !== GAMES[d.book]) since = 0; game = GAMES[d.book]; tab = 'start'; draw(); main.querySelector('[data-play]').focus({ preventScroll: true }); }, reduce ? 0 : 900);
+      }
       else if (d.store) { store = d.store; draw(); main.querySelector(`[data-store="${store}"]`).focus({ preventScroll: true }); }
       else if (d.game) { if (game !== GAMES[d.game]) since = 0; game = GAMES[d.game]; tab = 'start'; draw(); main.querySelector('[data-play]').focus({ preventScroll: true }); }
       else if ('roll' in d) roll();
@@ -434,7 +444,7 @@
     });
     const timer = setInterval(() => { const c = main.querySelector('[data-clock]'); if (c) c.textContent = clock(); }, 500);
     draw();
-    return () => { clearInterval(timer); if (spinning) { spinning.onfinish = null; spinning.cancel(); } };
+    return () => { clearInterval(timer); clearTimeout(opening); if (spinning) { spinning.onfinish = null; spinning.cancel(); } };
   }
 
   /* =========================================================

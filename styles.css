@@ -739,7 +739,7 @@ svg .fill { fill: currentColor; stroke: none; }
 .info > div + div { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line); }
 .info dt { color: var(--dim); font-size: .77rem; }
 .info dd { margin-top: 2px; font-size: var(--fs-small); font-weight: 540; }
-.minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; }
+.minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 10px; }
 .mini { display: flex; align-items: center; gap: 11px; padding: 12px; transition: border-color .2s, background .2s; }
 .mini:hover { border-color: var(--gold-line); background: var(--raised); }
 .mini img { flex: none; width: 44px; height: 44px; border-radius: var(--r-ctl); }

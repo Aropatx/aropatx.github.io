@@ -43,7 +43,7 @@ window.APPS = [
     colors: ['#8b5cf6', '#5b3fd0'],
     repo: 'Aropatx/xylos',
     asset: 'Xylos_{v}_x64-setup.exe',
-    fallbackVersion: '2.1.1',
+    fallbackVersion: '2.4.0',
     tagline: {
       pl: 'Wszystkie twoje gry ze Steam, Epic, GOG i Xbox w jednym miejscu.',
       en: 'All your Steam, Epic, GOG and Xbox games in one place.',
@@ -59,6 +59,8 @@ window.APPS = [
       { icon: 'user', title: { pl: 'Znajomi', en: 'Friends' }, text: { pl: 'Kto jest online, w co gra, wspólne gry i powiadomienia.', en: 'Who is online, what they play, shared games and notifications.' } },
       { icon: 'monitor', title: { pl: 'Tryb TV', en: 'TV mode' }, text: { pl: 'Pełny ekran, duże okładki i sterowanie padem (Ctrl+B lub Start).', en: 'Fullscreen, large covers and gamepad control (Ctrl+B or Start).' } },
       { icon: 'notes', title: { pl: 'Kolekcje i oceny', en: 'Collections and ratings' }, text: { pl: 'Kolekcje, oceny, notatki i statusy gier.', en: 'Collections, ratings, notes and game statuses.' } },
+      { icon: 'folder', title: { pl: 'Gry jak książki', en: 'Games as books' }, text: { pl: 'W stylu Półka każda gra to książka. Im więcej godzin, tym grubsza.', en: 'In the Shelf style every game is a book. The more hours you play, the thicker it gets.' } },
+      { icon: 'refresh', title: { pl: 'Aktualizuje się sam', en: 'Updates itself' }, text: { pl: 'Po instalacji nowe wersje pobierają się same.', en: 'Once installed, new versions download on their own.' } },
     ],
     info: [
       { label: { pl: 'System', en: 'System' }, value: { pl: 'Windows, 64-bit', en: 'Windows, 64-bit' } },
@@ -75,7 +77,7 @@ window.APPS = [
     colors: ['#6e6bf5', '#4a3fd0'],
     repo: 'Aropatx/DownloaderStudio-Installer',
     asset: 'DownloaderStudio-Setup.exe',
-    fallbackVersion: '6.5.0',
+    fallbackVersion: '6.6.1',
     tagline: {
       pl: 'Pobieranie wideo i muzyki z obsługą kolejki i playlist.',
       en: 'Video and music downloads with queue and playlist support.',
@@ -122,27 +124,22 @@ window.APPS = [
     colors: ['#4aa3ff', '#8b5cf6'],
     repo: 'Aropatx/Replay',
     asset: 'Replay-Setup.exe',
-    fallbackVersion: '2.9.0',
+    fallbackVersion: '3.1.1',
     tagline: {
       pl: 'Nagrywanie ekranu z buforem powtórek i zapisem klipów.',
       en: 'Screen recording with a replay buffer and clip saving.',
     },
     description: {
-      pl: 'Aplikacja do nagrywania ekranu, która w tle zapisuje ostatnie chwile rozgrywki do bufora. Klawisz F8 zapisuje klip, a F10 robi zrzut ekranu. Nagrywa dźwięk systemowy i mikrofon, a zapisane klipy można przeglądać i przycinać w bibliotece.',
-      en: 'A screen recording application that keeps the last moments of gameplay in a background buffer. F8 saves a clip and F10 takes a screenshot. Records system audio and microphone, and saved clips can be browsed and trimmed in the library.',
+      pl: 'Aplikacja do nagrywania ekranu, która w tle zapisuje ostatnie chwile rozgrywki do bufora. Klawisz F8 zapisuje klip, a F10 robi zrzut ekranu. Nagrywa dźwięk systemowy i mikrofon, a zapisane klipy można przeglądać, przycinać, łączyć i eksportować w bibliotece. Może też nagrywać bez limitu długości.',
+      en: 'A screen recording application that keeps the last moments of gameplay in a background buffer. F8 saves a clip and F10 takes a screenshot. Records system audio and microphone, and saved clips can be browsed, trimmed, joined and exported in the library. It can also record with no length limit.',
     },
     distribution: {
-      notice: { pl: 'Instalator zawiera FFmpeg i ffprobe (GPLv3 lub nowsza).', en: 'The installer includes FFmpeg and ffprobe (GPLv3 or later).' },
-      title: { pl: 'FFmpeg i ffprobe w Replay {v}', en: 'FFmpeg and ffprobe in Replay {v}' },
+      title: { pl: 'Zanim zaczniesz', en: 'Before you start' },
       paragraphs: [
         {
-          pl: 'Replay {v} zawiera FFmpeg i ffprobe na licencji GPLv3 lub nowszej. Kompletny kod źródłowy dołączonej kompilacji możesz pobrać poniżej.',
-          en: 'Replay {v} bundles FFmpeg and ffprobe under GPLv3 or later. The complete source code of the bundled build is available below.',
+          pl: 'Instalator nie ma podpisu cyfrowego, więc Windows może pokazać ostrzeżenie SmartScreen.',
+          en: 'The installer is not digitally signed, so Windows may show a SmartScreen warning.',
         },
-      ],
-      links: [
-        { source: true, label: { pl: 'Kod źródłowy FFmpeg i ffprobe', en: 'FFmpeg and ffprobe source code' } },
-        { href: 'https://www.gnu.org/licenses/gpl-3.0.html', label: { pl: 'Licencja GPLv3', en: 'GPLv3 license' } },
       ],
     },
     features: [
@@ -150,6 +147,8 @@ window.APPS = [
       { icon: 'keyboard', title: { pl: 'Skróty klawiszowe', en: 'Keyboard shortcuts' }, text: { pl: 'F8 zapisuje klip, F10 robi zrzut ekranu. Skróty można zmienić.', en: 'F8 saves a clip, F10 takes a screenshot. Shortcuts can be changed.' } },
       { icon: 'mic', title: { pl: 'Dźwięk i mikrofon', en: 'Audio and microphone' }, text: { pl: 'Dźwięk systemowy i mikrofon z wyborem urządzeń.', en: 'System audio and microphone with device selection.' } },
       { icon: 'scissors', title: { pl: 'Biblioteka nagrań', en: 'Recording library' }, text: { pl: 'Przycinanie klipów oraz filtry według gry, daty i ulubionych.', en: 'Trim clips and filter them by game, date and favorites.' } },
+      { icon: 'film', title: { pl: 'Nagrywanie bez limitu', en: 'Recording with no limit' }, text: { pl: 'Ctrl+F9 nagrywa dowolnie długo. Po awarii lub zaniku prądu nagranie można odzyskać.', en: 'Ctrl+F9 records for as long as you want. After a crash or power cut the recording can be recovered.' } },
+      { icon: 'phone', title: { pl: 'Eksport i łączenie', en: 'Export and joining' }, text: { pl: 'Pion 9:16, kwadrat, wybrany rozmiar pliku, zmiana tempa i kilka klipów w jednym filmie.', en: 'Vertical 9:16, square, a chosen file size, speed changes and several clips in one video.' } },
     ],
     info: [
       { label: { pl: 'System', en: 'System' }, value: { pl: 'Windows 10 (1809+) lub 11, 64-bit', en: 'Windows 10 (1809+) or 11, 64-bit' } },
@@ -167,7 +166,7 @@ window.APPS = [
     colors: ['#2f6fed', '#1b3fa8'],
     repo: 'Aropatx/autoclicker',
     asset: 'AutoClicker-Setup.exe',
-    fallbackVersion: '2.1.0',
+    fallbackVersion: '2.2.0',
     tagline: {
       pl: 'Automatyczne klikanie i nagrywanie makr pod jednym klawiszem.',
       en: 'Automatic clicking and macro recording at the press of a key.',
@@ -196,7 +195,7 @@ window.APPS = [
     },
     features: [
       { icon: 'power', title: { pl: 'Start pod F6', en: 'Start with F6' }, text: { pl: 'F6 włącza i wyłącza klikanie, F8 to pauza, a F9 awaryjny stop. Skróty można zmienić.', en: 'F6 starts and stops clicking, F8 pauses and F9 is the emergency stop. Shortcuts can be changed.' } },
-      { icon: 'gear', title: { pl: 'Klikanie po twojemu', en: 'Clicking your way' }, text: { pl: 'Lewy, prawy lub środkowy przycisk, przy kursorze albo w stałym miejscu.', en: 'Left, right or middle button, at the cursor or in a fixed spot.' } },
+      { icon: 'gear', title: { pl: 'Klikanie po twojemu', en: 'Clicking your way' }, text: { pl: 'Lewy, prawy lub środkowy przycisk, pojedynczy albo podwójny klik, przy kursorze lub w stałym miejscu.', en: 'Left, right or middle button, single or double click, at the cursor or in a fixed spot.' } },
       { icon: 'replay', title: { pl: 'Nagrywanie makr', en: 'Macro recording' }, text: { pl: 'Kliknięcia, przeciąganie, kółko, klawisze i kombinacje typu Ctrl+C.', en: 'Clicks, drags, scrolling, keys and combinations such as Ctrl+C.' } },
       { icon: 'user', title: { pl: 'Profile', en: 'Profiles' }, text: { pl: 'Osobne ustawienia i makro do każdej gry lub zadania.', en: 'Separate settings and a macro for each game or task.' } },
       { icon: 'bell', title: { pl: 'Praca w tle', en: 'Runs in the background' }, text: { pl: 'Chowa się do ikony przy zegarze, a skróty działają dalej.', en: 'Hides in the system tray while the shortcuts keep working.' } },

@@ -1,12 +1,12 @@
 {
   "apps": {
     "xylos": {
-      "v": "2.4.0",
-      "date": "2026-12-22T11:28:56Z",
-      "size": 4020560,
-      "file": "Xylos_2.4.0_x64-setup.exe",
-      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.4.0",
-      "notes": "Gry na Półce są teraz prawdziwymi książkami.\n\n- Kliknij grzbiet, a książka wysunie się z regału, obróci okładką do ciebie i otworzy.\n- Kartki wyginają się przy przewracaniu. Przeciągnij brzeg strony myszą albo użyj strzałek lub kółka.\n- W środku: twoja historia z grą, osiągnięcia, opis, zrzuty ekranu i dziennik sesji, jeśli Xylos ma te dane.\n- Status i ocenę zmienisz na stronie, a notatki piszesz na końcu książki.\n- Im więcej godzin w grze, tym grubsza książka.\n- Ctrl+klik na grzbiecie od razu otwiera stronę gry.\n\nStyl Półka włączysz w Bibliotece przyciskiem „Style” obok sortowania.\n\n**Instalacja:** pobierz `Xylos_2.4.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      "v": "2.6.0",
+      "date": "2026-12-23T11:06:08Z",
+      "size": 4203075,
+      "file": "Xylos_2.6.0_x64-setup.exe",
+      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.6.0",
+      "notes": "Xylos znowu widzi gry z Epica i dużo więcej launcherów, a profile i znajomi są zrobione od nowa.\n\nNowe\n- Gry z EA, Ubisoft Connect, Battle.net, Rockstar, Riot, Amazon Games i Roblox trafiają do biblioteki same.\n- „Przeszukaj folder”: wskaż folder z grami spoza launcherów, a Xylos znajdzie je i doda te, które zaznaczysz.\n- Nowo zainstalowana gra pojawia się w bibliotece sama, bez ręcznego odświeżania.\n- Profil z tłem z wybranej gry, nastrojem, grą wszech czasów, poziomem, odznakami, mapą aktywności i ulubionymi gatunkami.\n- Porównanie ze znajomym: poziom, godziny, osiągnięcia i odznaki obok siebie.\n- Ranking tygodnia, reakcje na aktywność i nowe osiągnięcia w aktywności znajomych.\n- „W co zagrać razem”: wybierz znajomych, zobacz wspólne gry, wylosuj jedną i wyślij zaproszenie na czacie.\n\nLepsze\n- Gry Xbox są wykrywane bez GOG Galaxy.\n- Znajomych możesz przypinać i szybko wyszukać, a aktywność filtrować.\n- Gry z nowych launcherów dostają okładki dobrane po nazwie.\n\nNaprawione\n- Brakujące gry z Epica: nowy launcher Epic Games trzyma dane w innym miejscu i Xylos już je czyta.\n- Statystyki znajomego nie znikają, gdy zmieni się tylko jego status.\n\n**Instalacja:** pobierz `Xylos_2.6.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
     },
     "downloader-studio": {
       "v": "6.6.1",
@@ -17,20 +17,20 @@
       "notes": "## Polski\r\n\r\n- **Mniejszy instalator**: 36 MB zamiast 55 MB. Po instalacji aplikacja zajmuje około 100 MB zamiast 186 MB. Aktualizacja sama usuwa niepotrzebne już pliki.\r\n- **Lżejsza praca w tle**: aplikacja schowana obok zegara oddaje nieużywaną pamięć systemowi.\r\n- **Mniej zbędnej pracy**: odświeżanie biblioteki po powrocie do okna i zapisywanie dziennika, zwłaszcza w angielskiej wersji językowej.\r\n- Menu ikony obok zegara ma teraz systemowy wygląd Windows.\r\n- Wszystkie funkcje zostają. Kliknij **Zaktualizuj** w aplikacji. Biblioteka, kolejka i ustawienia zostaną zachowane.\r\n\r\n## English\r\n\r\n- **Smaller installer**: 36 MB instead of 55 MB. The installed app takes about 100 MB instead of 186 MB. The update removes files that are no longer needed.\r\n- **Lighter in the background**: while hidden next to the clock, the app returns unused memory to Windows.\r\n- **Less unnecessary work** when the library refreshes after you return to the window and when the activity log is written, especially in English.\r\n- The menu of the icon next to the clock now has the standard Windows look.\r\n- All features stay. Select **Update** in the app. Your library, queue and settings carry over.\r\n"
     },
     "replay": {
-      "v": "3.0.0",
-      "date": "2026-12-22T13:44:34Z",
-      "size": 37131494,
+      "v": "3.1.1",
+      "date": "2026-12-23T15:19:33Z",
+      "size": 37154688,
       "file": "Replay-Setup.exe",
-      "url": "https://github.com/Aropatx/Replay/releases/tag/v3.0.0",
-      "notes": "﻿[Pobierz Replay 3.0.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.0.0/Replay-Setup.exe)\r\n\r\n## Replay 3.0 — mniejszy, prostszy, z nowymi funkcjami\n\n**Lżejsza aplikacja**\n- Instalator ma 37 MB zamiast 66 MB, a zainstalowany program ok. 109 MB zamiast 308 MB.\n- FFmpeg został usunięty. Przycinanie, eksport, GIF-y i nagrywanie wykonuje własny silnik Replay na karcie graficznej.\n- Aktualizacja usuwa niepotrzebne już pliki poprzedniej wersji. Klipy i ustawienia zostają.\n\n**Nowe funkcje**\n- Nagrywanie bez limitu długości (Ctrl+F9), z odzyskiwaniem po awarii lub zaniku prądu.\n- Szybki klip: ostatnie 15 s jednym skrótem (Ctrl+F8), długość do wyboru.\n- Eksport klipu: pion 9:16, kwadrat, wybrany rozmiar pliku, zwolnienie, przyspieszenie, bez dźwięku.\n- Łączenie kilku klipów w jeden film.\n- Zapis pojedynczej klatki jako PNG i przechodzenie o klatkę (`,` i `.`).\n- Zaznaczanie wielu klipów w bibliotece: usuwanie, ulubione, kopiowanie, przeciąganie do innych programów.\n- Krótkie komunikaty nad grą po zapisie, starcie i zatrzymaniu nagrania.\n\n**Prościej**\n- Jedna lista jakości nagrywania zamiast kilku osobnych opcji. Szczegóły są pod przyciskiem zaawansowanych ustawień.\n- Ustawienia w sześciu krótkich działach.\n\n**Poprawki**\n- Nagrywanie nie gubi klatek i startuje od razu także wtedy, gdy obraz na ekranie się nie zmienia.\n- Przycinanie trwa chwilę i nie pogarsza jakości.\n- Dźwięk w klipie trwa do samego końca, także po pauzie.\n- Podgląd klipu w odtwarzaczu zgadza się z dźwiękiem i zaznaczeniem, również w klipach ze starszych wersji.\n- Po schowaniu do zasobnika Replay oddaje grze pamięć RAM.\n\nInstalator nie jest podpisany cyfrowo, więc Windows może pokazać ostrzeżenie SmartScreen.\n\r\n"
+      "url": "https://github.com/Aropatx/Replay/releases/tag/v3.1.1",
+      "notes": "﻿[Pobierz Replay 3.1.1 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.1.1/Replay-Setup.exe)\r\n\r\n## Replay 3.1.1 — grafiki klipów w bibliotece\n\n- Klipy nagrane w HEVC znów mają grafiki w bibliotece, także gdy w Windows nie ma dekodera HEVC.\n- Gdy Windows nie potrafi odtworzyć HEVC, Replay nagrywa nowe klipy w H.264, żeby dało się je obejrzeć, przyciąć i wyeksportować.\n\nInstalator nie jest podpisany cyfrowo, więc Windows może pokazać ostrzeżenie SmartScreen.\n\r\n"
     },
     "autoclicker": {
-      "v": "2.1.0",
-      "date": "2026-12-22T11:43:04Z",
-      "size": 258048,
+      "v": "2.2.0",
+      "date": "2026-12-23T16:30:28Z",
+      "size": 261120,
       "file": "AutoClicker-Setup.exe",
-      "url": "https://github.com/Aropatx/autoclicker/releases/tag/v2.1.0",
-      "notes": "- Uruchamianie razem z Windows, od razu przy zegarze (włącz w ustawieniach ⚙).\n- Nowe wersje są wyszukiwane także w trakcie działania, co 6 godzin.\n- Instalator pozwala wybrać folder. Przy zmianie folderu ustawienia i makra przechodzą do nowego."
+      "url": "https://github.com/Aropatx/autoclicker/releases/tag/v2.2.0",
+      "notes": "- Numer wersji widać od razu na górze ustawień (⚙), razem z przyciskami „Sprawdź” i „Co nowego”.\n- Podwójny klik do wyboru na głównym ekranie, osobno w każdym profilu.\n- Makra: przycisk „Powiel” (Ctrl+D) kopiuje zaznaczone kroki."
     }
   }
 }

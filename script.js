@@ -379,7 +379,7 @@
         const more = el.querySelector('.whatsnew__more');
         if (d.url) more.href = d.url;
       });
-      if (app.repo) $(`[data-download="${id}"]`).forEach((el) => decorateDownload(el, app));
+      if (app.repo) $$(`[data-download="${id}"]`).forEach((el) => decorateDownload(el, app));
     }
   }
 
@@ -905,7 +905,7 @@
     const app = byId(id);
     if (!app) return;
     // Polecenie Ctrl+K działa z każdej zakładki, także przed wczytaniem danych.
-    const visible = $(
+    const visible = $$(
       `[data-download="${sel(id)}"]`
     ).find((a) => a.getClientRects().length && !a.closest('[inert], [hidden]'));
     if (visible) { visible.click(); return; }
@@ -999,9 +999,9 @@
   }
 
   /* ---------------- Snack / copy ---------------- */
-  function snack(msg) {
+  function snack(msg, icon = 'check') {
     const s = $('#snack');
-    s.innerHTML = ic('check', 'ic--sm') + esc(msg);
+    s.innerHTML = ic(icon, 'ic--sm') + esc(msg);
     s.classList.add('is-on');
     clearTimeout(snack._t);
     snack._t = setTimeout(() => s.classList.remove('is-on'), 2200);
@@ -1009,7 +1009,7 @@
   document.addEventListener('click', async (e) => {
     const c = e.target.closest('[data-copy]');
     if (!c) return;
-    try { await navigator.clipboard.writeText(location.href); snack(t('copied')); } catch (err) { snack(t('copyFailed')); }
+    try { await navigator.clipboard.writeText(location.href); snack(t('copied')); } catch (err) { snack(t('copyFailed'), 'info'); }
   });
 
   /* ---------------- Download modal ---------------- */

@@ -24,6 +24,7 @@ const docNodes={};
 const mockNode=(className='')=>({
   href:'', title:'', dataset:{}, attrs:{}, hidden:false, textContent:'',
   classList:{contains:(k)=>className===k, add(){},remove(){}},
+  getClientRects(){return [1];}, closest(){return null;}, clicked:0, click(){this.clicked++;},
   parts:{}, querySelector(sel){return this.parts[sel];}, setAttribute(k,v){this.attrs[k]=v;}
 });
 let calls=0;
@@ -42,7 +43,13 @@ const fmtSize=x=>x;
 const version=app=>'v'+(rel[app.id]?.v || app.fallbackVersion);
 const accent=()=>'', vtName=()=>'', highlight=x=>x, pathOf=id=>'/'+id+'/', iconUrl=app=>'/'+app.icon, artwork=()=>'', newBadge=()=>'',earlyBadge=()=>'',dlIcon=()=>'';
 const distributionLinks=()=>'',renderDistribution=()=>'',userOs=null, view={innerHTML:'',querySelector:()=>null};
-const fillMeta=()=>{calls++;};
+const sel=x=>x;
+const vnum=app=>rel[app.id]?.v||app.fallbackVersion;
+const $$=(selector)=> {
+  const match=selector.match(/^\[data-download="([^"]+)"\]$/);
+  return match && docNodes[match[1]] ? [docNodes[match[1]]] : [];
+};
+const $=(selector)=>$$(selector)[0]||null;
 const byId=id=>APPS.find(a=>a.id===id);
 let timed=[],modalOpen=[],fetchMode='success',apiHold=null;
 const openModal=(app,target)=>modalOpen.push({app,target});
@@ -63,7 +70,7 @@ const fetch=async (url)=>{
 let spotIdx=0;
 const live=Object.fromEntries(APPS.map(a=>[a.id,{tag_name:'v'+snapshot[a.id].v, html_url:snapshot[a.id].url,published_at:snapshot[a.id].date,body:snapshot[a.id].notes,assets:[{name:'wrong.exe',size:1},{name:snapshot[a.id].file,size:snapshot[a.id].size}]}]));
 `;
-const sections = [["  const rel = {};","  const fmtSize"],["  const cleanVersion","  /* ---------------- OS"],["  function spotlight()","  function spotGo"],["  function tile(app)","  // Nagłówek z"],["  function renderDetail","  /* Pasek pobierania"],["  let stickyObs","  function renderPrivacy"],["  document.addEventListener('click', (e) => {\n    const a = e.target.closest('[data-download]');","  /* ---------------- Init"]].map(([a,b]) => between(a,b)).join('\n');
+const sections = [["  const rel = {};","  const fmtSize"],["  const cleanVersion","  /* ---------------- OS"],["  function spotlight()","  function spotGo"],["  function tile(app)","  // Nagłówek z"],["  function renderDetail","  /* Pasek pobierania"],["  let stickyObs","  function renderPrivacy"],["  document.addEventListener('click', (e) => {\n    const a = e.target.closest('[data-download]');","  /* ---------------- Init"],["  function fillMeta()","  // Wersja z tagu"],["  function downloadApp(id)","  window.SAT ="]].map(([a,b]) => between(a,b)).join('\n');
 const assertions = String.raw`
 const x=APPS.find(a=>a.id==='xylos');
 function clearState(){for(const k of Object.keys(rel))delete rel[k];snapshotPromise=null;timed=[];modalOpen=[];}
@@ -85,13 +92,14 @@ for(const app of APPS){
 }
 assert(spotlight().includes('Zobacz wydanie')&&spotlight().includes('/releases/latest'),'spotlight fallback');
 const el=mockNode('tile__dl');for(const selector of ['[data-dl-label]','.ic-dl use','[data-dl-installer]','[data-dl-release]'])el.parts[selector]=mockNode();
-decorateDownload(el,x);assert(el.dataset.directDownload==='false'&&el.parts['[data-dl-installer]'].hidden&&el.attrs['aria-label'].includes('Zobacz'),'decorate initial');
+docNodes[x.id]=el;fillMeta();assert(el.dataset.directDownload==='false'&&el.parts['[data-dl-installer]'].hidden&&el.attrs['aria-label'].includes('Zobacz'),'decorate initial');
 const ev=(extra={})=>({target:{closest:()=>el},button:0,...extra});
 el.dataset.download=x.id;clickListener(ev());assert(timed.length===0,'fallback cannot show fake modal');
 lang='en';decorateDownload(el,x);assert(el.attrs['aria-label'].includes('View'),'English fallback');
-rel[x.id]=snapshot[x.id];decorateDownload(el,x);
+rel[x.id]=snapshot[x.id];fillMeta();
 assert(el.dataset.directDownload==='true'&&!el.parts['[data-dl-installer]'].hidden&&el.attrs['aria-label'].includes('Download'),'decorate direct');
 clickListener(ev({ctrlKey:true}));assert(timed.length===0,'modified clicks no modal');
+downloadApp(x.id);assert(el.clicked===1,'Ctrl+K uses actual selector and click');
 const target=downloadTarget(x);clickListener(ev());assert(timed.length===2,'click schedules direct feedback');
 rel[x.id]={...snapshot[x.id],file:'wrong.exe'};timed.forEach(fn=>fn());
 assert(modalOpen[0].target.href===target.href&&modalOpen[0].target.file===target.file,'modal captures clicked asset');

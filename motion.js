@@ -219,7 +219,7 @@
       c.x = e.clientX; c.y = e.clientY;
       if (!shown) { shown = true; c.rx = c.x; c.ry = c.y; root.classList.add('cur-on'); }
       const t = e.target;
-      const dl = t.closest && t.closest('[data-download]');
+      const dl = t.closest && t.closest('[data-download][data-direct-download="true"]');
       const open = !dl && t.closest && t.closest('.tile, .mini');
       const link = !dl && !open && t.closest && t.closest('a, button, [role="button"], label, summary, .lang');
       const text = t.closest && t.closest('input, textarea');
@@ -274,8 +274,8 @@
   if (!reduce && Element.prototype.animate) {
     let layer = null;
     document.addEventListener('click', (e) => {
-      const btn = e.target.closest && e.target.closest('[data-download]');
-      if (!btn) return;
+      const btn = e.target.closest && e.target.closest('[data-download][data-direct-download="true"]');
+      if (!btn || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !btn.getClientRects().length) return;
       if (!layer) {
         layer = document.createElement('div');
         layer.className = 'bits';

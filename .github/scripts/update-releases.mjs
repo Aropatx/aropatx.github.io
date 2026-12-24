@@ -31,12 +31,14 @@ for (const app of apps) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const j = await res.json();
     const assets = Array.isArray(j.assets) ? j.assets : [];
-    const asset = assets.find((a) => a.name === app.asset)
-      || assets.find((a) => a.name.toLowerCase() === String(app.asset || '').toLowerCase())
-      || assets.find((a) => /\.(exe|msi)$/i.test(a.name));
+    const v = cleanVersion(j.tag_name);
+    const template = String(app.asset || '');
+    const expected = template.includes('{v}') && !v ? '' : template.split('{v}').join(v || '');
+    const asset = expected && (assets.find((a) => a && a.name === expected)
+      || assets.find((a) => typeof a?.name === 'string' && a.name.toLowerCase() === expected.toLowerCase())) || null;
     if (!asset) console.warn(`${app.id}: brak pliku instalatora w wydaniu`);
     result[app.id] = {
-      v: cleanVersion(j.tag_name),
+      v,
       date: j.published_at || j.created_at || null,
       size: asset ? asset.size : null,
       file: asset ? asset.name : null,

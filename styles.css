@@ -965,7 +965,9 @@ svg .fill { fill: currentColor; stroke: none; }
 .sticky-dl__v { color: var(--dim); font: .76rem var(--mono); }
 @keyframes stickyin { from { opacity: 0; transform: translateY(-8px); } }
 @media (max-width: 860px) {
-  .sticky-dl { inset: auto 12px 12px 12px; justify-content: space-between; }
+  .sticky-dl { inset: auto 12px calc(12px + env(safe-area-inset-bottom, 0px)) 12px; justify-content: space-between; gap: 8px; }
+  .sticky-dl > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sticky-dl .btn { flex: 0 0 auto; }
   .sticky-dl__v { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sticky-dl { animation: none; } }

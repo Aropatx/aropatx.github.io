@@ -13,12 +13,12 @@
   const ic = (n) => `<svg class="ic ic--sm" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const TXT = {
     pl: {
-      open: 'Szybkie wyszukiwanie', ph: 'Wpisz nazwę aplikacji lub polecenie…', go: 'Otwórz', dl: 'Pobierz', home: 'Biblioteka',
+      open: 'Szybkie wyszukiwanie', ph: 'Wpisz nazwę aplikacji lub polecenie…', go: 'Otwórz', dl: 'Pobierz', releases: 'Zobacz wydanie', home: 'Biblioteka',
       priv: 'Prywatność', andr: 'Gry i aplikacje na Androida', lang: 'Switch to English', coffee: 'Kup mi kawę', none: 'Brak wyników.',
       gApps: 'Aplikacje', gDl: 'Pobieranie', gMore: 'Inne', hint: 'Enter, aby wybrać · Esc, aby zamknąć',
     },
     en: {
-      open: 'Quick search', ph: 'Type an app name or command…', go: 'Open', dl: 'Download', home: 'Library',
+      open: 'Quick search', ph: 'Type an app name or command…', go: 'Open', dl: 'Download', releases: 'View release', home: 'Library',
       priv: 'Privacy', andr: 'Games and apps for Android', lang: 'Przełącz na polski', coffee: 'Buy me a coffee', none: 'No results.',
       gApps: 'Apps', gDl: 'Download', gMore: 'More', hint: 'Enter to select · Esc to close',
     },
@@ -44,11 +44,13 @@
   function actions() {
     const a = [];
     APPS.forEach((app) => a.push({ g: T('gApps'), icon: window.SAT.iconUrl(app), label: app.name, sub: (app.tagline && (app.tagline[L()] || app.tagline.pl)) || '', run: () => { window.SAT.go(app.id); } }));
-    APPS.forEach((app) => a.push({ g: T('gDl'), ic: 'download', label: `${T('dl')} ${app.name}`, sub: '.exe', key: app.name, run: () => {
-      const btn = document.querySelector(`[data-download="${CSS.escape(app.id)}"]`);
-      if (btn) btn.click();
-      else { window.SAT.go(app.id); setTimeout(() => document.querySelector(`.actionbar [data-download="${CSS.escape(app.id)}"]`)?.click(), 700); }
-    } }));
+    APPS.forEach((app) => {
+      const target = window.SAT.downloadTarget(app.id);
+      const direct = Boolean(target?.file);
+      a.push({ g: T('gDl'), ic: direct ? 'download' : 'external',
+        label: `${T(direct ? 'dl' : 'releases')} ${app.name}`, sub: direct ? '.exe' : 'GitHub Releases',
+        key: app.name, run: () => window.SAT.downloadApp(app.id) });
+    });
     a.push({ g: T('gMore'), ic: 'grid', label: T('home'), run: () => { window.SAT.go(''); } });
     a.push({ g: T('gMore'), ic: 'phone', label: T('andr'), run: () => { window.SAT.go('android'); } });
     a.push({ g: T('gMore'), ic: 'globe', label: T('lang'), run: () => document.querySelector(`.lang__btn[data-lang="${L() === 'pl' ? 'en' : 'pl'}"]`)?.click() });

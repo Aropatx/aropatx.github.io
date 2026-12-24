@@ -52,6 +52,8 @@
       earlyBeta: 'Wczesna beta',
       download: 'Pobierz',
       downloadApp: 'Pobierz {app}',
+      releases: 'Zobacz wydanie',
+      releasesApp: 'Zobacz wydanie {app} na GitHubie',
       installer: 'Instalator',
       details: 'Szczegóły',
       back: 'Biblioteka',
@@ -95,6 +97,7 @@
       mdRetryTxt: 'Pobieranie nie rozpoczęło się?',
       mdRetry: 'Pobierz ponownie',
       copied: 'Link skopiowany',
+      copyFailed: 'Nie udało się skopiować. Skopiuj adres z paska przeglądarki.',
       copy: 'Kopiuj link',
       os: 'Korzystasz z systemu {os}. Skopiuj link, aby otworzyć go na komputerze z Windows.',
     },
@@ -132,6 +135,8 @@
       earlyBeta: 'Early beta',
       download: 'Download',
       downloadApp: 'Download {app}',
+      releases: 'View release',
+      releasesApp: 'View {app} release on GitHub',
       installer: 'Installer',
       details: 'Details',
       back: 'Library',
@@ -175,6 +180,7 @@
       mdRetryTxt: "Download didn't start?",
       mdRetry: 'Download again',
       copied: 'Link copied',
+      copyFailed: 'Could not copy. Copy the address from your browser’s address bar.',
       copy: 'Copy link',
       os: "You're on {os}. Copy this link to open it on a Windows PC.",
     },
@@ -225,10 +231,52 @@
   /* ---------------- Release data (GitHub API) ---------------- */
   const rel = {};
   const relState = {};
-  // Nazwa instalatora: prawdziwa z najnowszego wydania, a do czasu jej pobrania — z apps.js.
-  const assetName = (app) => (rel[app.id] && rel[app.id].file) || String(app.asset || '').split('{v}').join(vnum(app));
-  const downloadUrl = (app) => `https://github.com/${app.repo}/releases/latest/download/${encodeURIComponent(assetName(app))}`;
+  // Rozwiązujemy parę tag + plik. Nigdy nie zgadujemy nazwy pliku w /latest/download.
   const repoUrl = (app) => `https://github.com/${app.repo}`;
+  function releaseTag(app, data) {
+    const prefix = `${repoUrl(app)}/releases/tag/`;
+    const url = data && typeof data.url === 'string' ? data.url : '';
+    if (!url.toLowerCase().startsWith(prefix.toLowerCase())) return null;
+    const raw = url.slice(prefix.length);
+    if (!raw || /[?#]/.test(raw)) return null;
+    try {
+      const tag = decodeURIComponent(raw);
+      return tag && !/[\\\x00-\x20\x7f]/.test(tag) && !tag.split('/').some((p) => !p || p === '.' || p === '..') ? tag : null;
+    } catch (e) { return null; }
+  }
+  const expectedAsset = (app, v) => {
+    const template = String(app.asset || '');
+    return template.includes('{v}') && !v ? '' : template.split('{v}').join(v || '');
+  };
+  function downloadTarget(app, data = rel[app.id]) {
+    const tag = releaseTag(app, data);
+    const base = repoUrl(app) + '/releases';
+    const page = tag ? `${base}/tag/${encodeURIComponent(tag)}` : `${base}/latest`;
+    const expected = tag && cleanVersion(tag) === data?.v ? expectedAsset(app, data.v) : '';
+    const file = data && typeof data.file === 'string' ? data.file : '';
+    return tag && expected && expected.toLowerCase() === file.toLowerCase()
+      ? { href: `${base}/download/${encodeURIComponent(tag)}/${encodeURIComponent(file)}`, file }
+      : { href: page, file: null };
+  }
+  const downloadUrl = (app) => downloadTarget(app).href;
+  const downloadLabel = (app) => t(downloadTarget(app).file ? 'download' : 'releases');
+  const downloadAria = (app) => t(downloadTarget(app).file ? 'downloadApp' : 'releasesApp').replace('{app}', app.name);
+  function decorateDownload(el, app) {
+    const target = downloadTarget(app);
+    const direct = Boolean(target.file);
+    el.href = target.href;
+    el.dataset.directDownload = String(direct);
+    el.title = downloadAria(app);
+    if (el.classList.contains('tile__dl')) el.setAttribute('aria-label', downloadAria(app));
+    const label = el.querySelector('[data-dl-label]');
+    if (label) label.textContent = downloadLabel(app);
+    const icon = el.querySelector('.ic-dl use');
+    if (icon) icon.setAttribute('href', direct ? '#i-download' : '#i-external');
+    const installer = el.querySelector('[data-dl-installer]');
+    const release = el.querySelector('[data-dl-release]');
+    if (installer) installer.hidden = !direct;
+    if (release) release.hidden = direct;
+  }
   const fmtSize = (b) => new Intl.NumberFormat(lang === 'pl' ? 'pl-PL' : 'en-US', { maximumFractionDigits: 1 }).format(b / 1048576) + ' MB';
   const fmtDate = (iso) => {
     try { return new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso)); } catch (e) { return '—'; }
@@ -331,7 +379,7 @@
         const more = el.querySelector('.whatsnew__more');
         if (d.url) more.href = d.url;
       });
-      if (app.repo) $$(`[data-download="${id}"]`).forEach((el) => { el.href = downloadUrl(app); });
+      if (app.repo) $(`[data-download="${id}"]`).forEach((el) => decorateDownload(el, app));
     }
   }
 
@@ -342,11 +390,10 @@
     return m ? m[0] : (str.replace(/^v/i, '') || null);
   };
 
-  // Kopia danych zapisywana co godzinę przez GitHub Action (.github/workflows/update-releases.yml).
-  // Używana, gdy API GitHuba odmówi (limit 60 zapytań/h na adres IP).
+  // Kopia z tej samej domeny jest szybka; GitHub API potwierdza najnowsze wydanie równolegle.
   const SNAPSHOT_URLS = [
-    'https://raw.githubusercontent.com/Aropatx/aropatx.github.io/main/releases.json',
     '/releases.json',
+    'https://raw.githubusercontent.com/Aropatx/aropatx.github.io/main/releases.json',
   ];
   let snapshotPromise = null;
   const loadSnapshot = () => snapshotPromise || (snapshotPromise = (async () => {
@@ -361,14 +408,20 @@
     return {};
   })());
 
-  // Instalator z wydania: dokładna nazwa z apps.js, a gdy jej nie ma — pierwszy plik .exe/.msi.
+  // Tylko oczekiwany instalator, z rozwiniętą wersją. Przy zmianie nazwy prowadź do strony wydania.
   const pickAsset = (assets, name) => {
     const list = Array.isArray(assets) ? assets : [];
-    return list.find((a) => a.name === name)
-      || list.find((a) => name && a.name.toLowerCase() === String(name).toLowerCase())
-      || list.find((a) => /\.(exe|msi)$/i.test(a.name))
-      || null;
+    return name && (list.find((a) => a && a.name === name)
+      || list.find((a) => typeof a?.name === 'string' && a.name.toLowerCase() === name.toLowerCase())) || null;
   };
+  async function seedSnapshot() {
+    const snapshot = await loadSnapshot();
+    for (const app of APPS) {
+      const data = snapshot[app.id];
+      if (!rel[app.id] && data && releaseTag(app, data)) rel[app.id] = data;
+    }
+    fillMeta();
+  }
 
   async function loadRelease(app) {
     if (!app.repo) { relState[app.id] = 'fail'; return; }
@@ -382,9 +435,10 @@
       });
       if (!res.ok) throw new Error(String(res.status));
       const j = await res.json();
-      const asset = pickAsset(j.assets, app.asset);
+      const v = cleanVersion(j.tag_name);
+      const asset = pickAsset(j.assets, expectedAsset(app, v));
       data = {
-        v: cleanVersion(j.tag_name),
+        v,
         date: j.published_at || j.created_at || null,
         size: asset ? asset.size : null,
         file: asset ? asset.name : null,
@@ -394,19 +448,18 @@
       // Brakujące pola uzupełnij z kopii, jeśli dotyczy tej samej wersji.
       if (!data.size || !data.date) {
         const s = (await loadSnapshot())[app.id];
-        if (s && s.v === data.v) {
-          data.size = data.size || s.size || null;
+        if (s && releaseTag(app, s) && releaseTag(app, s) === releaseTag(app, data)) {
+          if (data.file && data.file === s.file) data.size = data.size || s.size || null;
           data.date = data.date || s.date || null;
-          data.file = data.file || s.file || null;
           data.notes = data.notes || s.notes || null;
         }
       }
     } catch (e) {
       const snapshot = await loadSnapshot();
-      data = snapshot[app.id];
+      data = releaseTag(app, snapshot[app.id]) ? snapshot[app.id] : null;
     }
 
-    if (!data) {
+    if (!data || !releaseTag(app, data)) {
       relState[app.id] = 'fail';
       fillMeta();
       return;
@@ -496,7 +549,7 @@
           <h2>${esc(app.name)}</h2>
           <p>${vhtml(app, app.tagline)}</p>
           <div class="spot__actions">
-            <a class="btn btn--accent btn--lg" href="${esc(downloadUrl(app))}" data-download="${esc(app.id)}">${dlIcon()}${esc(t('download'))}</a>
+            <a class="btn btn--accent btn--lg" href="${esc(downloadUrl(app))}" data-download="${esc(app.id)}">${dlIcon()}<span data-dl-label>${esc(downloadLabel(app))}</span></a>
             <a class="btn btn--ghost btn--lg" href="${esc(pathOf(app.id))}">${esc(t('details'))}${ic('arrow', 'ic--sm ic-arrow')}</a>
           </div>
         </div>
@@ -559,7 +612,7 @@
           <span class="tile__cta">${esc(t('details'))}${ic('arrow', 'ic--sm')}</span>
           <div class="tile__actions">
             <span class="tile__size" data-size="${esc(app.id)}"></span>
-            <a class="tile__dl" href="${esc(downloadUrl(app))}" data-download="${esc(app.id)}" aria-label="${esc(t('downloadApp').replace('{app}', app.name))}" title="${esc(t('download'))}">${dlIcon()}</a>
+            <a class="tile__dl" href="${esc(downloadUrl(app))}" data-download="${esc(app.id)}" aria-label="${esc(downloadAria(app))}" title="${esc(downloadAria(app))}">${dlIcon()}</a>
           </div>
         </div>
       </article>`;
@@ -687,7 +740,7 @@
         <div class="actionbar">
           <a class="btn btn--accent btn--xl" href="${esc(downloadUrl(app))}" data-download="${esc(app.id)}">
             ${dlIcon()}
-            <span class="btn__label"><b>${esc(t('download'))}</b><small>${esc(t('installer'))} .exe · <span data-size="${esc(app.id)}"></span></small></span>
+            <span class="btn__label"><b data-dl-label>${esc(downloadLabel(app))}</b><small data-dl-installer${downloadTarget(app).file ? '' : ' hidden'}>${esc(t('installer'))} .exe · <span data-size="${esc(app.id)}"></span></small><small data-dl-release${downloadTarget(app).file ? ' hidden' : ''}>GitHub Releases</small></span>
           </a>
           <dl class="facts">
             <div><dt>${esc(t('version'))}</dt><dd data-ver="${esc(app.id)}">${esc(version(app))}</dd></div>
@@ -751,7 +804,7 @@
     bar.id = 'stickyDl'; bar.className = 'sticky-dl'; bar.style.cssText = accent(app); bar.hidden = true;
     bar.innerHTML = `<img src="${esc(iconUrl(app))}" alt="" width="28" height="28"><b>${esc(app.name)}</b>
       <span class="sticky-dl__v" data-ver="${esc(app.id)}">${esc(version(app))}</span>
-      <a class="btn btn--accent btn--sm" href="${esc(downloadUrl(app))}" data-download="${esc(app.id)}">${dlIcon()}${esc(t('download'))}</a>`;
+      <a class="btn btn--accent btn--sm" href="${esc(downloadUrl(app))}" data-download="${esc(app.id)}">${dlIcon()}<span data-dl-label>${esc(downloadLabel(app))}</span></a>`;
     document.body.append(bar);
     stickyObs = new IntersectionObserver(([e]) => { bar.hidden = e.isIntersecting || e.boundingClientRect.top > 0; }, { rootMargin: '-70px 0px 0px 0px' });
     stickyObs.observe(anchor);
@@ -848,7 +901,26 @@
     history.pushState(null, '', pathOf(id) + location.search);
     navigate();
   }
-  window.SAT = { go, iconUrl, pathOf, fillMeta, spotStep: (n) => spotGo(spotIdx + n) };
+  function downloadApp(id) {
+    const app = byId(id);
+    if (!app) return;
+    // Polecenie Ctrl+K działa z każdej zakładki, także przed wczytaniem danych.
+    const visible = $(
+      `[data-download="${sel(id)}"]`
+    ).find((a) => a.getClientRects().length && !a.closest('[inert], [hidden]'));
+    if (visible) { visible.click(); return; }
+    const a = document.createElement('a');
+    a.dataset.download = id;
+    a.hidden = true;
+    decorateDownload(a, app);
+    document.body.append(a);
+    a.click();
+    a.remove();
+  }
+  window.SAT = { go, iconUrl, pathOf, fillMeta, downloadApp, downloadTarget: (id) => {
+    const app = byId(id);
+    return app ? downloadTarget(app) : null;
+  }, spotStep: (n) => spotGo(spotIdx + n) };
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('popstate', (e) => { adoptHash(); navigate((e.state && e.state.y) || 0); });
   window.addEventListener('hashchange', () => { if (adoptHash()) navigate(); });
@@ -937,7 +1009,7 @@
   document.addEventListener('click', async (e) => {
     const c = e.target.closest('[data-copy]');
     if (!c) return;
-    try { await navigator.clipboard.writeText(location.href); snack(t('copied')); } catch (err) { /* ignore */ }
+    try { await navigator.clipboard.writeText(location.href); snack(t('copied')); } catch (err) { snack(t('copyFailed')); }
   });
 
   /* ---------------- Download modal ---------------- */
@@ -959,14 +1031,14 @@
     }
     setTimeout(() => { box.innerHTML = ''; }, 1500);
   }
-  function openModal(app) {
-    if (!modal || typeof modal.showModal !== 'function') return;
+  function openModal(app, target) {
+    if (!target.file || !modal || typeof modal.showModal !== 'function') return;
     modal.style.setProperty('--a1', app.colors[0]);
     modal.style.setProperty('--a2', app.colors[1]);
     $('#mdIcon').src = iconUrl(app);
     $('#mdTitle').textContent = t('mdTitle').replace('{app}', app.name);
     $('#mdSub').textContent = t('mdSub');
-    $('#mdSteps').innerHTML = ['md1', 'md2', 'md3'].map((k) => `<li>${t(k).replace('{file}', esc(assetName(app)))}</li>`).join('');
+    $('#mdSteps').innerHTML = ['md1', 'md2', 'md3'].map((k) => `<li>${t(k).replace('{file}', esc(target.file))}</li>`).join('');
     const resource = $('#mdResource');
     if (resource) {
       const links = distributionLinks(app);
@@ -976,19 +1048,21 @@
     $('#mdRetryTxt').textContent = t('mdRetryTxt');
     const retry = $('#mdRetry');
     retry.textContent = t('mdRetry');
-    retry.href = downloadUrl(app);
+    retry.href = target.href;
     if (!modal.open) { modal.showModal(); sparks(); }
   }
   if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-download]');
-    if (!a) return;
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const app = byId(a.dataset.download);
     if (!app) return;
+    const target = downloadTarget(app);
+    if (!target.file || a.href !== target.href) return;
     a.classList.add('is-done');
     clearTimeout(a._t);
     a._t = setTimeout(() => a.classList.remove('is-done'), 2800);
-    setTimeout(() => openModal(app), 380);
+    setTimeout(() => openModal(app, target), 380);
   });
 
   /* ---------------- Init ---------------- */
@@ -998,5 +1072,6 @@
   adoptHash();
   applyStaticText();
   render();
+  seedSnapshot();
   APPS.forEach(loadRelease);
 })();

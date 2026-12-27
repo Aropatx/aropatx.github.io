@@ -17,12 +17,12 @@
       "notes": "## Polski\r\n\r\n- **Mniejszy instalator**: 36 MB zamiast 55 MB. Po instalacji aplikacja zajmuje około 100 MB zamiast 186 MB. Aktualizacja sama usuwa niepotrzebne już pliki.\r\n- **Lżejsza praca w tle**: aplikacja schowana obok zegara oddaje nieużywaną pamięć systemowi.\r\n- **Mniej zbędnej pracy**: odświeżanie biblioteki po powrocie do okna i zapisywanie dziennika, zwłaszcza w angielskiej wersji językowej.\r\n- Menu ikony obok zegara ma teraz systemowy wygląd Windows.\r\n- Wszystkie funkcje zostają. Kliknij **Zaktualizuj** w aplikacji. Biblioteka, kolejka i ustawienia zostaną zachowane.\r\n\r\n## English\r\n\r\n- **Smaller installer**: 36 MB instead of 55 MB. The installed app takes about 100 MB instead of 186 MB. The update removes files that are no longer needed.\r\n- **Lighter in the background**: while hidden next to the clock, the app returns unused memory to Windows.\r\n- **Less unnecessary work** when the library refreshes after you return to the window and when the activity log is written, especially in English.\r\n- The menu of the icon next to the clock now has the standard Windows look.\r\n- All features stay. Select **Update** in the app. Your library, queue and settings carry over.\r\n"
     },
     "replay": {
-      "v": "3.1.1",
-      "date": "2026-12-23T15:19:33Z",
-      "size": 37154688,
+      "v": "3.1.2",
+      "date": "2026-12-26T22:44:18Z",
+      "size": 37163100,
       "file": "Replay-Setup.exe",
-      "url": "https://github.com/Aropatx/Replay/releases/tag/v3.1.1",
-      "notes": "﻿[Pobierz Replay 3.1.1 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.1.1/Replay-Setup.exe)\r\n\r\n## Replay 3.1.1 — grafiki klipów w bibliotece\n\n- Klipy nagrane w HEVC znów mają grafiki w bibliotece, także gdy w Windows nie ma dekodera HEVC.\n- Gdy Windows nie potrafi odtworzyć HEVC, Replay nagrywa nowe klipy w H.264, żeby dało się je obejrzeć, przyciąć i wyeksportować.\n\nInstalator nie jest podpisany cyfrowo, więc Windows może pokazać ostrzeżenie SmartScreen.\n\r\n"
+      "url": "https://github.com/Aropatx/Replay/releases/tag/v3.1.2",
+      "notes": "﻿[Pobierz Replay 3.1.2 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.1.2/Replay-Setup.exe)\r\n\r\nNaprawiono samoczynne zamykanie menu po kliknięciu prawym przyciskiem ikony Replay w zasobniku systemowym.\n\nInstalator nie jest podpisany cyfrowo. Windows może wyświetlić ostrzeżenie SmartScreen.\r\n\r\n"
     },
     "autoclicker": {
       "v": "2.2.0",

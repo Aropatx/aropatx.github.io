@@ -1,0 +1,63 @@
+/* =========================================================
+   Sceny na kafelkach aplikacji (SCENES w script.js).
+   Stoją nieruchomo, ruszają się dopiero po najechaniu lub wejściu klawiszem.
+   ========================================================= */
+.tile__cover:has(> .scene) { min-height: 158px; padding: 13px 15px; }
+.tile__cover:has(> .scene) > .tile__icon { align-self: flex-end; }
+.tile__cover:has(> .scene) > .tile__tags { position: relative; }
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(120deg, #131218 30%, color-mix(in srgb, var(--a2) 46%, #131218));
+}
+.scene ~ * { z-index: 1; }
+
+.tile__cover:has(> .scene) + .tile__body { padding-top: 13px; }
+
+/* Xylos: książki na półce */
+.scene--xylos { display: flex; align-items: flex-end; justify-content: flex-end; gap: 3px; padding: 0 18px 14px 84px; }
+.scene--xylos::after { content: ""; position: absolute; inset: auto 0 0 78px; height: 14px; background: linear-gradient(#6b4a2c 60%, #3a2716 60%); }
+.scene--xylos i {
+  flex: 0 1 var(--w);
+  height: var(--h);
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #0006, transparent 22% 76%, #0005), linear-gradient(#ffffff2e 0 0) 0 11px / 100% 2px no-repeat, hsl(var(--c) 48% 40%);
+  transition: translate .35s var(--ease);
+}
+.tile:is(:hover, :focus-within) .scene--xylos i:nth-child(3n) { translate: 0 -13px; }
+.tile:is(:hover, :focus-within) .scene--xylos i:nth-child(3n + 1) { translate: 0 -5px; transition-delay: .06s; }
+
+/* Downloader Studio: kolejka */
+.scene--downloader-studio { display: grid; align-content: end; gap: 9px; padding: 0 20px 18px 92px; }
+.scene--downloader-studio i { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 11px; }
+.scene--downloader-studio b { height: 24px; border-radius: 4px; background: linear-gradient(135deg, hsl(var(--c) 55% 58%), hsl(calc(var(--c) + 40) 45% 26%)); }
+.scene--downloader-studio span { height: 7px; border-radius: 7px; background: #ffffff1f; overflow: hidden; }
+.scene--downloader-studio span::before { content: ""; display: block; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--a1) 55%, #fff); transform: translateX(calc((var(--p) - 1) * 100%)); transition: transform 1.3s var(--ease); }
+.tile:is(:hover, :focus-within) .scene--downloader-studio span::before { transform: none; }
+.scene--downloader-studio i:nth-child(3) span::before { transition-duration: 2s; }
+
+/* Replay: nagranie, z którego zostaje końcówka */
+.scene--replay { display: flex; align-items: center; gap: 3px; padding: 46px 20px 14px 86px; }
+.scene--replay i { flex: 1; height: var(--h); border-radius: 3px; background: #ffffff26; }
+.scene--replay .is-kept { background: linear-gradient(var(--a1), var(--a2)); }
+.scene--replay b { position: absolute; inset: 44px auto 12px calc(86px + (100% - 106px) * .588); width: 2px; background: #fff; box-shadow: 0 0 10px #fff9; }
+.tile:is(:hover, :focus-within) .scene--replay b { animation: scenePlay 2.6s linear infinite; }
+@keyframes scenePlay { to { left: calc(100% - 20px); } }
+
+/* AutoClicker: kursor i fale kliknięć */
+.scene--autoclicker { --x: 63%; --y: 58%; }
+.scene--autoclicker i { position: absolute; left: var(--x); top: var(--y); width: 200px; aspect-ratio: 1; border: 2px solid color-mix(in srgb, var(--a1) 70%, #fff); border-radius: 50%; translate: -50% -50%; opacity: .22; }
+.scene--autoclicker i:nth-child(2) { scale: .62; opacity: .45; }
+.scene--autoclicker i:nth-child(3) { scale: .28; opacity: .9; }
+.scene--autoclicker svg { position: absolute; left: var(--x); top: var(--y); width: 30px; fill: #fff; stroke: #0e0d10; stroke-width: 1.2; stroke-linejoin: round; transform-origin: 0 0; }
+.tile:is(:hover, :focus-within) .scene--autoclicker i { animation: sceneWave .9s linear infinite; }
+.tile:is(:hover, :focus-within) .scene--autoclicker i:nth-child(2) { animation-delay: -.3s; }
+.tile:is(:hover, :focus-within) .scene--autoclicker i:nth-child(3) { animation-delay: -.6s; }
+.tile:is(:hover, :focus-within) .scene--autoclicker svg { animation: scenePress .3s ease-in-out infinite alternate; }
+@keyframes sceneWave { from { scale: .1; opacity: 1; } to { scale: 1.1; opacity: 0; } }
+@keyframes scenePress { to { transform: scale(.84); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile .scene :is(i, b, span, svg), .tile .scene span::before { animation: none !important; transition: none !important; }
+}

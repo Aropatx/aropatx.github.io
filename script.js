@@ -601,6 +601,7 @@
       <article class="tile" style="${accent(app)}">
         <a class="tile__link" href="${esc(pathOf(app.id))}" aria-label="${esc(app.name)} — ${esc(t('details'))}"></a>
         <div class="tile__cover">
+          ${SCENES[app.id] ? `<div class="scene scene--${esc(app.id)}" aria-hidden="true">${SCENES[app.id]()}</div>` : ''}
           <img class="tile__icon" src="${esc(iconUrl(app))}" alt="" width="54" height="54" style="view-transition-name:${vtName(app)}">
           <div class="tile__tags"><span class="badge" data-ver="${esc(app.id)}">${esc(version(app))}</span>${newBadge(app)}${earlyBadge(app)}</div>
         </div>
@@ -617,6 +618,15 @@
         </div>
       </article>`;
   }
+
+  // Scena na kafelku: każda aplikacja pokazuje, czym się zajmuje. Ruch i wygląd są w scenes.css.
+  const parts = (list, fn) => list.map(fn).join('');
+  const SCENES = {
+    xylos: () => parts([[34, 96, 280], [22, 88, 28], [40, 104, 210], [18, 92, 140], [28, 82, 320], [46, 100, 195], [20, 94, 48], [30, 86, 235], [24, 102, 12]], ([w, h, c]) => `<i style="--w:${w}px;--h:${h}px;--c:${c}"></i>`),
+    'downloader-studio': () => parts([[100, 250], [64, 200], [28, 320]], ([p, c]) => `<i style="--p:${p / 100};--c:${c}"><b></b><span></span></i>`),
+    replay: () => `${parts(Array.from({ length: 44 }, (_, i) => i), (i) => `<i style="--h:${Math.round(18 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)) * 78)}%"${i > 25 ? ' class="is-kept"' : ''}></i>`)}<b></b>`,
+    autoclicker: () => `<i></i><i></i><i></i><svg viewBox="0 0 16 23"><path d="M0 0v19l5-4.6 3.4 7.6 3.3-1.5L8.4 13H15z"/></svg>`,
+  };
 
   // Nagłówek z czasowników aplikacji („Graj. Pobieraj. Nagrywaj.”). Kliknięcie pokazuje aplikację w banerze.
   function headline() {

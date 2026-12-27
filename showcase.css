@@ -125,6 +125,35 @@
 .ds__list .is-done i { background: #8be0a8; }
 .ds__none { padding: 18px 0; color: #ffffff99; }
 
+.ds__found { display: grid; gap: 6px; }
+.ds__found:empty { display: none; }
+.dm .ds__found button { display: flex; align-items: center; gap: 12px; height: auto; min-height: 0; padding: 6px 13px 6px 6px; text-align: left; }
+.ds__found b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ds__found small { color: #ffffff99; font-variant-numeric: tabular-nums; }
+.ds__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dm .ds__head button { min-height: 32px; padding: 0 11px; font-size: 12.5px; }
+.dm .ds__ib { display: grid; place-items: center; flex: none; width: 38px; min-height: 38px; padding: 0; border-color: transparent; background: none; }
+.dm .ds__ib:hover { background: #ffffff14; }
+.ds__star { color: #ffffff70; }
+.ds__star[aria-pressed="true"] { color: #ffd76e; }
+.ds__star[aria-pressed="true"] .ic { fill: currentColor; }
+.ds__files .is-on { background: color-mix(in srgb, var(--a1) 28%, transparent); }
+.ds__player { position: sticky; bottom: 0; display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; gap: 14px; margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: #35343c; box-shadow: 0 -10px 24px #0006; }
+.ds__player[hidden] { display: none; }
+.dm .ds__player button { display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
+.ds__player .ds__bar { display: block; }
+.ds__player b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ds__lrc { height: 24px; overflow: hidden; }
+.dm .ds__lrc p { height: 24px; margin: 0; overflow: hidden; color: #fff; font-size: 16px; font-weight: 650; line-height: 24px; text-overflow: ellipsis; white-space: nowrap; opacity: .25; transition: translate .45s var(--ease), opacity .3s; }
+.dm .ds__lrc p.is-now { opacity: 1; }
+@container win (max-width: 700px) {
+  .ds__player { grid-template-columns: 44px minmax(0, 1fr); }
+  .ds__lrc { grid-column: 1 / -1; }
+  .ds__row { flex-wrap: wrap; }
+  .ds__row input { flex: 1 0 100%; }
+  .ds__row button { flex: 1; }
+}
+
 /* ---------- Próbka: Xylos ---------- */
 .xy .is-main { background: #f6c453; color: #1d1300; padding-inline: 24px; }
 .xy .is-main:hover { background: #ffd778; }

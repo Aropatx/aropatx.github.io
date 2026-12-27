@@ -77,7 +77,7 @@ window.APPS = [
     colors: ['#6e6bf5', '#4a3fd0'],
     repo: 'Aropatx/DownloaderStudio-Installer',
     asset: 'DownloaderStudio-Setup.exe',
-    fallbackVersion: '6.6.1',
+    fallbackVersion: '6.7.0',
     tagline: {
       pl: 'Pobieranie wideo i muzyki z obsługą kolejki i playlist.',
       en: 'Video and music downloads with queue and playlist support.',
@@ -105,10 +105,12 @@ window.APPS = [
     features: [
       { icon: 'film', title: { pl: 'Wideo do 4K', en: 'Video up to 4K' }, text: { pl: 'Formaty MP4, MKV i WebM z wyborem rozdzielczości.', en: 'MP4, MKV and WebM formats with resolution selection.' } },
       { icon: 'music', title: { pl: 'Formaty audio', en: 'Audio formats' }, text: { pl: 'MP3, M4A, Opus oraz bezstratne FLAC i WAV.', en: 'MP3, M4A, Opus and lossless FLAC and WAV.' } },
-      { icon: 'list', title: { pl: 'Kolejka pobierania', en: 'Download queue' }, text: { pl: 'Wiele linków naraz i równoległe pobieranie plików.', en: 'Multiple links at once and parallel downloads.' } },
+      { icon: 'list', title: { pl: 'Kolejka pobierania', en: 'Download queue' }, text: { pl: 'Wiele linków naraz, wstrzymywanie i zmiana kolejności. Po zakończeniu komputer może się uśpić lub wyłączyć.', en: 'Multiple links at once, pausing and reordering. The PC can sleep or shut down when everything is done.' } },
       { icon: 'playlist', title: { pl: 'Playlisty', en: 'Playlists' }, text: { pl: 'Wybór pojedynczych filmów z playlisty.', en: 'Select individual videos from a playlist.' } },
-      { icon: 'search', title: { pl: 'Szukanie po tytule', en: 'Search by title' }, text: { pl: 'Wklej link albo wpisz tytuł filmu.', en: 'Paste a link or type a video title.' } },
-      { icon: 'folder', title: { pl: 'Biblioteka plików', en: 'File library' }, text: { pl: 'Filtr audio i wideo, sortowanie i szukanie po tytule lub nazwie pliku.', en: 'Audio and video filters, sorting, and search by title or file name.' } },
+      { icon: 'search', title: { pl: 'Szukanie po tytule', en: 'Search by title' }, text: { pl: 'Wpisz tytuł i wybierz właściwy film z listy wyników.', en: 'Type a title and pick the right video from the results.' } },
+      { icon: 'folder', title: { pl: 'Biblioteka plików', en: 'File library' }, text: { pl: 'Filtry, ulubione, sortowanie i szukanie po tytule lub nazwie pliku.', en: 'Filters, favorites, sorting, and search by title or file name.' } },
+      { icon: 'replay', title: { pl: 'Odtwarzacz z tekstem', en: 'Player with lyrics' }, text: { pl: 'Muzyka gra w aplikacji, a tekst z pliku .lrc przesuwa się razem z piosenką.', en: 'Music plays inside the app, and lyrics from an .lrc file scroll along with the song.' } },
+      { icon: 'star', title: { pl: 'Statystyki i odznaki', en: 'Stats and badges' }, text: { pl: 'Wykres ostatnich 14 dni i 10 odznak. Dane zostają na komputerze.', en: 'A chart of the last 14 days and 10 badges. The data stays on your PC.' } },
     ],
     info: [
       { label: { pl: 'System', en: 'System' }, value: { pl: 'Windows 10 (1809+) lub 11, 64-bit', en: 'Windows 10 (1809+) or 11, 64-bit' } },
@@ -124,7 +126,7 @@ window.APPS = [
     colors: ['#4aa3ff', '#8b5cf6'],
     repo: 'Aropatx/Replay',
     asset: 'Replay-Setup.exe',
-    fallbackVersion: '3.1.1',
+    fallbackVersion: '3.2.0',
     tagline: {
       pl: 'Nagrywanie ekranu z buforem powtórek i zapisem klipów.',
       en: 'Screen recording with a replay buffer and clip saving.',
@@ -147,7 +149,7 @@ window.APPS = [
       { icon: 'keyboard', title: { pl: 'Skróty klawiszowe', en: 'Keyboard shortcuts' }, text: { pl: 'F8 zapisuje klip, F10 robi zrzut ekranu. Skróty można zmienić.', en: 'F8 saves a clip, F10 takes a screenshot. Shortcuts can be changed.' } },
       { icon: 'mic', title: { pl: 'Dźwięk i mikrofon', en: 'Audio and microphone' }, text: { pl: 'Dźwięk systemowy i mikrofon z wyborem urządzeń.', en: 'System audio and microphone with device selection.' } },
       { icon: 'scissors', title: { pl: 'Biblioteka nagrań', en: 'Recording library' }, text: { pl: 'Przycinanie klipów oraz filtry według gry, daty i ulubionych.', en: 'Trim clips and filter them by game, date and favorites.' } },
-      { icon: 'film', title: { pl: 'Nagrywanie bez limitu', en: 'Recording with no limit' }, text: { pl: 'Ctrl+F9 nagrywa dowolnie długo. Po awarii lub zaniku prądu nagranie można odzyskać.', en: 'Ctrl+F9 records for as long as you want. After a crash or power cut the recording can be recovered.' } },
+      { icon: 'film', title: { pl: 'Nagrywanie bez limitu', en: 'Recording with no limit' }, text: { pl: 'Ctrl+F9 nagrywa dowolnie długo. Skrót zapisu klipu zaznacza w nagraniu ważny moment.', en: 'Ctrl+F9 records for as long as you want. The save clip shortcut marks an important moment in the recording.' } },
       { icon: 'phone', title: { pl: 'Eksport i łączenie', en: 'Export and joining' }, text: { pl: 'Pion 9:16, kwadrat, wybrany rozmiar pliku, zmiana tempa i kilka klipów w jednym filmie.', en: 'Vertical 9:16, square, a chosen file size, speed changes and several clips in one video.' } },
     ],
     info: [

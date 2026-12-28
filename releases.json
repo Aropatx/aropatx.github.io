@@ -1,12 +1,12 @@
 {
   "apps": {
     "xylos": {
-      "v": "2.6.0",
-      "date": "2026-12-23T11:06:08Z",
-      "size": 4203075,
-      "file": "Xylos_2.6.0_x64-setup.exe",
-      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.6.0",
-      "notes": "Xylos znowu widzi gry z Epica i dużo więcej launcherów, a profile i znajomi są zrobione od nowa.\n\nNowe\n- Gry z EA, Ubisoft Connect, Battle.net, Rockstar, Riot, Amazon Games i Roblox trafiają do biblioteki same.\n- „Przeszukaj folder”: wskaż folder z grami spoza launcherów, a Xylos znajdzie je i doda te, które zaznaczysz.\n- Nowo zainstalowana gra pojawia się w bibliotece sama, bez ręcznego odświeżania.\n- Profil z tłem z wybranej gry, nastrojem, grą wszech czasów, poziomem, odznakami, mapą aktywności i ulubionymi gatunkami.\n- Porównanie ze znajomym: poziom, godziny, osiągnięcia i odznaki obok siebie.\n- Ranking tygodnia, reakcje na aktywność i nowe osiągnięcia w aktywności znajomych.\n- „W co zagrać razem”: wybierz znajomych, zobacz wspólne gry, wylosuj jedną i wyślij zaproszenie na czacie.\n\nLepsze\n- Gry Xbox są wykrywane bez GOG Galaxy.\n- Znajomych możesz przypinać i szybko wyszukać, a aktywność filtrować.\n- Gry z nowych launcherów dostają okładki dobrane po nazwie.\n\nNaprawione\n- Brakujące gry z Epica: nowy launcher Epic Games trzyma dane w innym miejscu i Xylos już je czyta.\n- Statystyki znajomego nie znikają, gdy zmieni się tylko jego status.\n\n**Instalacja:** pobierz `Xylos_2.6.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      "v": "2.7.0",
+      "date": "2026-12-28T17:39:50Z",
+      "size": 4247091,
+      "file": "Xylos_2.7.0_x64-setup.exe",
+      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.7.0",
+      "notes": "Mad Pack prosto z Xylosa, dla znajomych z przyznanym dostępem.\n\nNowe\n- „Zainstaluj Mad Pack” w Bibliotece: Steam pobiera oryginał, a Xylos dokłada dodatek i tworzy osobną grę. Oryginał w Steamie zostaje bez zmian.\n- Dodatek aktualizuje się sam. Przed startem Xylos sprawdza wersję i nie uruchamia starszej, gdy jest nowa. Zapis gry zostaje.\n\nLepsze\n- Zaproszenia z Mad Packa wyglądają w czacie jak zwykłe wiadomości, a techniczne wpisy gry są ukryte.\n- Xylos nie nadpisuje statusu, który wysyła sam Mad Pack, np. informacji o hostowaniu świata.\n\n**Instalacja:** pobierz `Xylos_2.7.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
     },
     "downloader-studio": {
       "v": "6.7.0",

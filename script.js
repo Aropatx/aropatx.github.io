@@ -64,8 +64,6 @@
       system: 'System',
       about: 'Opis',
       features: 'Funkcje',
-      info: 'Informacje',
-      links: 'Linki',
       others: 'Inne aplikacje',
       releaseNotes: 'Informacje o wydaniu',
       whatsNew: 'Co nowego w wersji {v}',
@@ -147,8 +145,6 @@
       system: 'System',
       about: 'About',
       features: 'Features',
-      info: 'Information',
-      links: 'Links',
       others: 'More apps',
       releaseNotes: 'Release notes',
       whatsNew: "What's new in {v}",
@@ -529,6 +525,9 @@
         <img src="${esc(iconUrl(app))}" alt="" width="34" height="34">
         <span><b>${highlight(app.name)}</b><small data-ver="${esc(app.id)}">${esc(version(app))}</small></span>
       </a>`).join('') || `<p class="side-empty">${esc(t('noResults'))}</p>`;
+    // Na telefonie lista przewija się w bok: otwarta aplikacja ma być widoczna.
+    const active = $('.side-item.is-active', sideList);
+    sideList.scrollLeft = active ? sideList.scrollLeft + active.getBoundingClientRect().left - sideList.getBoundingClientRect().left - 40 : 0;
     const home = $('#sideHome');
     home.classList.toggle('is-active', !activeId);
     if (!activeId) home.setAttribute('aria-current', 'page'); else home.removeAttribute('aria-current');
@@ -628,6 +627,15 @@
     autoclicker: () => `<i></i><i></i><i></i><svg viewBox="0 0 16 23"><path d="M0 0v19l5-4.6 3.4 7.6 3.3-1.5L8.4 13H15z"/></svg>`,
   };
 
+  // Scena na całą szerokość banera aplikacji. Położenie kursora (--at) steruje nią w stage.js.
+  const STAGES = {
+    xylos: () => parts(Array.from({ length: 58 }, (_, i) => i), (i) => `<i style="--w:${13 + (i * 23) % 31};--h:${66 + (i * 37) % 33}%;--c:${(i * 67 + 265) % 360}"></i>`),
+    'downloader-studio': () => parts(Array.from({ length: 11 }, (_, i) => i), (i) => `<i style="--c:${(i * 47 + 236) % 360}"><b></b><span></span></i>`),
+    replay: () => `${parts(Array.from({ length: 96 }, (_, i) => i), (i) => `<i style="--h:${Math.round(14 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.31)) * 84)}%"></i>`)}<b></b>`,
+    autoclicker: () => `${parts(Array.from({ length: 19 }, (_, i) => i), () => '<i></i>')}<svg viewBox="0 0 16 23"><path d="M0 0v19l5-4.6 3.4 7.6 3.3-1.5L8.4 13H15z"/></svg>`,
+  };
+  const stage = (app) => (STAGES[app.id] ? `<div class="stage stage--${esc(app.id)}" aria-hidden="true">${STAGES[app.id]()}</div>` : '');
+
   // Nagłówek z czasowników aplikacji („Graj. Pobieraj. Nagrywaj.”). Kliknięcie pokazuje aplikację w banerze.
   function headline() {
     const list = APPS.filter((a) => a.verb);
@@ -714,17 +722,19 @@
   function renderDistribution(app) {
     if (!app.distribution) return '';
     return `
-      <section class="distribution">
-        <h2 class="card-title">${vhtml(app, app.distribution.title)}</h2>
-        ${app.distribution.paragraphs.map((paragraph) => `<p>${vhtml(app, paragraph)}</p>`).join('')}
-        <div class="reference-links">${distributionLinks(app)}</div>
+      <section class="sheet distribution">
+        <h2 class="sheet__title">${vhtml(app, app.distribution.title)}</h2>
+        <div>
+          ${app.distribution.paragraphs.map((paragraph) => `<p>${vhtml(app, paragraph)}</p>`).join('')}
+          <div class="reference-links">${distributionLinks(app)}</div>
+        </div>
       </section>`;
   }
 
   function renderDetail(app) {
     const feats = (app.features || []).map((f) => `
       <div class="feat">
-        <span class="feat__ic">${ic(f.icon || 'check')}</span>
+        ${ic(f.icon || 'check')}
         <div><h3>${vhtml(app, f.title)}</h3><p>${vhtml(app, f.text)}</p></div>
       </div>`).join('');
     const info = (app.info || []).map((r) => `<div><dt>${esc(tx(r.label))}</dt><dd>${vhtml(app, r.value)}</dd></div>`).join('');
@@ -743,40 +753,30 @@
             <div class="banner__tags"><span class="badge" data-ver="${esc(app.id)}">${esc(version(app))}</span>${newBadge(app)}${earlyBadge(app)}</div>
             <h1>${esc(app.name)}</h1>
             <p>${vhtml(app, app.tagline)}</p>
+            <div class="actionbar">
+              <a class="btn btn--accent btn--xl" href="${esc(downloadUrl(app))}" data-download="${esc(app.id)}">
+                ${dlIcon()}
+                <span class="btn__label"><b data-dl-label>${esc(downloadLabel(app))}</b><small data-dl-installer${downloadTarget(app).file ? '' : ' hidden'}>${esc(t('installer'))} .exe · <span data-size="${esc(app.id)}"></span></small><small data-dl-release${downloadTarget(app).file ? ' hidden' : ''}>GitHub Releases</small></span>
+              </a>
+            </div>
           </div>
           ${artwork(app, vtName(app))}
+          ${stage(app)}
         </header>
 
-        <div class="actionbar">
-          <a class="btn btn--accent btn--xl" href="${esc(downloadUrl(app))}" data-download="${esc(app.id)}">
-            ${dlIcon()}
-            <span class="btn__label"><b data-dl-label>${esc(downloadLabel(app))}</b><small data-dl-installer${downloadTarget(app).file ? '' : ' hidden'}>${esc(t('installer'))} .exe · <span data-size="${esc(app.id)}"></span></small><small data-dl-release${downloadTarget(app).file ? ' hidden' : ''}>GitHub Releases</small></span>
-          </a>
-          <dl class="facts">
-            <div><dt>${esc(t('version'))}</dt><dd data-ver="${esc(app.id)}">${esc(version(app))}</dd></div>
-            <div><dt>${esc(t('released'))}</dt><dd><time data-date="${esc(app.id)}"></time></dd></div>
-            <div><dt>${esc(t('system'))}</dt><dd class="facts__os">${ic('monitor', 'ic--sm')}Windows 10 / 11</dd></div>
-          </dl>
-        </div>
+        <dl class="facts">
+          <div><dt>${esc(t('version'))}</dt><dd><span data-ver="${esc(app.id)}">${esc(version(app))}</span>${app.repo ? `<a href="${esc(repoUrl(app))}/releases/latest" data-notes="${esc(app.id)}" target="_blank" rel="noopener noreferrer">${esc(t('releaseNotes'))}</a>` : ''}</dd></div>
+          <div><dt>${esc(t('released'))}</dt><dd><time data-date="${esc(app.id)}"></time></dd></div>
+          ${info}
+        </dl>
         ${app.distribution && app.distribution.notice ? `<p class="dl-notice">${vhtml(app, app.distribution.notice)} ${distributionLinks(app)}</p>` : ''}
         ${osNote}
 
-        <div class="detail__grid">
-          <div class="detail__main">
-            <section class="panel">
-              <h2 class="card-title">${esc(t('about'))}</h2>
-              <p class="detail__desc">${vhtml(app, app.description)}</p>
-            </section>
-            ${feats ? `<section><h2 class="sec-title">${esc(t('features'))}</h2><div class="feats">${feats}</div></section>` : ''}
-          </div>
-          <aside class="detail__side">
-            ${info ? `<section class="panel"><h2 class="card-title">${esc(t('info'))}</h2><dl class="info">${info}</dl></section>` : ''}
-            ${app.repo ? `<section class="panel"><h2 class="card-title">${esc(t('links'))}</h2>
-              <div class="side-links">
-                <a href="${esc(repoUrl(app))}/releases/latest" data-notes="${esc(app.id)}" target="_blank" rel="noopener noreferrer">${ic('notes', 'ic--sm')}${esc(t('releaseNotes'))}</a>
-              </div></section>` : ''}
-          </aside>
-        </div>
+        <section class="sheet sheet--about">
+          <h2 class="sheet__title">${esc(t('about'))}</h2>
+          <p class="detail__desc">${vhtml(app, app.description)}</p>
+        </section>
+        ${feats ? `<section class="sheet"><h2 class="sheet__title">${esc(t('features'))}</h2><div class="feats">${feats}</div></section>` : ''}
 
         <section class="whatsnew" data-whatsnew="${esc(app.id)}" hidden>
           <div class="whatsnew__head">${ic('sparkle')}<h2 class="card-title whatsnew__title"></h2></div>
@@ -979,7 +979,7 @@
 
   /* ---------------- Spotlight on cards ---------------- */
   document.addEventListener('pointermove', (e) => {
-    const el = e.target.closest && e.target.closest('.tile, .feat');
+    const el = e.target.closest && e.target.closest('.tile');
     if (!el) return;
     const r = el.getBoundingClientRect();
     el.style.setProperty('--mx', `${e.clientX - r.left}px`);

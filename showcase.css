@@ -321,7 +321,6 @@ button:hover > .xy__cov svg { transform: scale(1.07); }
 }
 .whatsnew__head { display: flex; align-items: center; gap: 10px; }
 .whatsnew__head > .ic { color: var(--gold-light); }
-.motion-ok .whatsnew__head > .ic { animation: orbit 8s linear infinite; }
 .whatsnew__head h2 { margin: 0; }
 .whatsnew__body { max-width: 75ch; margin-top: 12px; color: #ddd6de; font-size: var(--fs-body); }
 .whatsnew__body h4 { margin: 16px 0 6px; color: var(--text); font-size: .98rem; font-weight: 680; }
@@ -331,7 +330,7 @@ button:hover > .xy__cov svg { transform: scale(1.07); }
 .whatsnew__body li::marker { color: var(--gold); }
 .whatsnew__body code { padding: 1px 5px; border-radius: 4px; background: #ffffff12; font: .85em var(--mono); }
 .whatsnew__body a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px; }
-.whatsnew__more { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; color: var(--gold-light); font-size: .86rem; font-weight: 600; }
+.whatsnew__more { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; margin-top: 10px; color: var(--gold-light); font-size: .86rem; font-weight: 600; }
 .whatsnew__more:hover { color: var(--text); }
 
 /* =========================================================
@@ -419,3 +418,4 @@ button:hover > .xy__cov svg { transform: scale(1.07); }
 
 /* ---------- Cztery aplikacje: 2×2 zamiast 3+1 ---------- */
 @media (min-width: 841px) { .tiles:has(> .tile:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 840px) { .pal-btn { display: none; } } /* lupa jest wtedy obok listy aplikacji */

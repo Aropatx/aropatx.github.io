@@ -1,5 +1,5 @@
 /* =========================================================
-   Efekty wizualne: tło z cyfr 0/1, poświata kursora,
+   Efekty wizualne: tło z cyfr 0/1,
    paralaksa banera i wyróżnień, magnetyczny przycisk pobierania.
    ========================================================= */
 (() => {
@@ -60,10 +60,13 @@
 
     let last = 0;
     function frame(now) {
+      if (document.documentElement.classList.contains('lite')) { still(); return; } // słabszy komputer: cyfry stoją
       requestAnimationFrame(frame);
       if (document.hidden) return;
       if (now - last < 1000 / 30) return; // 30 fps is plenty
       last = now;
+      mouse.x += (mouse.tx - mouse.x) * 0.33;
+      mouse.y += (mouse.ty - mouse.y) * 0.33;
 
       if (!W || !H) return;
       ctx.clearRect(0, 0, W, H);
@@ -92,28 +95,22 @@
       }
     }
 
+    function still() {
+      ctx.clearRect(0, 0, W, H);
+      if (field && field.width && field.height) ctx.drawImage(field, 0, 0, W, H);
+    }
+
     resize(); buildField();
     let rt;
-    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); buildField(); }, 150); });
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); buildField(); still(); }, 150); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildField);
 
     if (reduceMotion) {
-      requestAnimationFrame(() => { ctx.clearRect(0, 0, W, H); if (field && field.width && field.height) ctx.drawImage(field, 0, 0, W, H); });
+      requestAnimationFrame(still);
     } else {
       requestAnimationFrame(frame);
     }
   }
-
-  /* ---------------- Cursor glow + smoothed mouse ---------------- */
-  const glow = document.getElementById('cursorGlow');
-  function tick() {
-    mouse.x += (mouse.tx - mouse.x) * 0.18;
-    mouse.y += (mouse.ty - mouse.y) * 0.18;
-    if (glow) glow.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0)`;
-    requestAnimationFrame(tick);
-  }
-  if (fineHover && !reduceMotion) { document.body.classList.add('has-glow'); requestAnimationFrame(tick); }
-  else { mouse.x = mouse.tx; mouse.y = mouse.ty; }
 
   if (fineHover && !reduceMotion) {
     /* ---------------- Banner / spotlight parallax ---------------- */

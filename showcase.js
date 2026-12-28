@@ -147,7 +147,7 @@
     if (detail) {
       const app = byId(detail.dataset.app);
       if (!app || !DEMOS[app.id]) return;
-      const anchor = detail.querySelector('.detail__grid');
+      const anchor = detail.querySelector('.sheet');
       if (!anchor) return;
       const s = detailSection(app);
       anchor.before(s);

@@ -35,7 +35,6 @@
       homeTry: 'Wypróbuj je w przeglądarce',
       updates: 'Ostatnie aktualizacje',
       android: 'Na Androida',
-      planned: 'W planach',
       androidMore: 'Zajrzyj i zagraj w minigrę',
       osAndroid: 'Ta aplikacja działa na Windows. Gry i aplikacje na Androida są dopiero w planach.',
       showApp: 'Pokaż {app}',
@@ -116,7 +115,6 @@
       homeTry: 'Try them in your browser',
       updates: 'Latest updates',
       android: 'For Android',
-      planned: 'Planned',
       androidMore: 'Take a look and play a mini game',
       osAndroid: 'This app runs on Windows. Games and apps for Android are still being planned.',
       showApp: 'Show {app}',
@@ -680,10 +678,6 @@
   }
   const updates = () => `<section class="updates" data-updates hidden><h2 class="sec-title">${esc(t('updates'))}</h2><ol class="upds"></ol></section>`;
 
-  function androidBand() {
-    const a = window.SAT_ANDROID.text(lang);
-    return `<a class="droid-band" href="/android/"><div><h2>${esc(a.title)}</h2><p>${esc(a.soon)}</p><span class="droid-band__link">${esc(t('androidMore'))}${ic('arrow', 'ic--sm')}</span></div><span class="droid-band__ph" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>`;
-  }
 
   function renderHome() {
     const list = APPS.filter(matches);
@@ -703,7 +697,7 @@
           <h2 class="sec-title" id="catalog-title">${esc(query ? t('results') : t('allApps'))}</h2>
           ${grid}
         </section>
-        ${!query ? updates() + androidBand() : ''}
+        ${!query ? updates() : ''}
       </section>`;
     document.title = t('title');
   }
@@ -875,10 +869,8 @@
     else if (app) renderDetail(app);
     else renderNotFound();
     $('#navLibrary').classList.toggle('is-active', !id);
-    for (const el of [$('#navAndroid'), $('#sideAndroid')]) {
-      el.classList.toggle('is-active', id === 'android');
-      if (id === 'android') el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
-    }
+    const andr = $('#androidLink');
+    if (id === 'android') andr.setAttribute('aria-current', 'page'); else andr.removeAttribute('aria-current');
     $('#privacyLink')?.setAttribute('aria-current', id === 'privacy' ? 'page' : 'false');
     fillMeta();
   }

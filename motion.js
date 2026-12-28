@@ -115,10 +115,10 @@
 
   const GROUPS = [
     '.catalog > .sec-title', '.tiles > .tile',
-    '.os-note', '.sheet', '.updates > .sec-title', '.droid-band', '.more > .sec-title', '.minis > .mini',
+    '.os-note', '.sheet', '.updates > .sec-title', '.more > .sec-title', '.minis > .mini',
   ];
   // Ozdobne pętle działają tylko w tej części strony, którą widać.
-  const LOOPS = '.spot, .banner, .tile .btn--accent, .whatsnew, .footer, .coffee, .droid-band';
+  const LOOPS = '.spot, .banner, .tile .btn--accent, .whatsnew, .footer, .coffee';
   const idle = 'IntersectionObserver' in window
     ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '60px' })
     : null;

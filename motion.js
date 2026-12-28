@@ -90,7 +90,7 @@
 
   /* ---------- Duża nazwa aplikacji w tle banera ---------- */
   function ghostName() {
-    view.querySelectorAll('.banner, .spot__slide').forEach((el) => {
+    view.querySelectorAll('.spot__slide').forEach((el) => {
       if (el.querySelector('.ghost')) return;
       const h = el.querySelector('h1, h2');
       if (!h) return;
@@ -115,9 +115,19 @@
 
   const GROUPS = [
     '.catalog > .sec-title', '.tiles > .tile',
-    '.actionbar', '.os-note', '.detail__main > .panel', '.detail__main .sec-title', '.feats > .feat',
-    '.detail__side > .panel', '.distribution', '.updates > .sec-title', '.droid-band', '.more > .sec-title', '.minis > .mini',
+    '.os-note', '.sheet', '.updates > .sec-title', '.droid-band', '.more > .sec-title', '.minis > .mini',
   ];
+  // Ozdobne pętle działają tylko w tej części strony, którą widać.
+  const LOOPS = '.spot, .banner, .tile .btn--accent, .whatsnew, .footer, .coffee, .droid-band';
+  const idle = 'IntersectionObserver' in window
+    ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '60px' })
+    : null;
+  const watched = new WeakSet();
+  function pauseIdle() {
+    if (!idle) return;
+    document.querySelectorAll(LOOPS).forEach((el) => { if (!watched.has(el)) { watched.add(el); idle.observe(el); } });
+  }
+
   function setupReveal() {
     if (!io) return;
     for (const selector of GROUPS) {
@@ -139,6 +149,7 @@
     const verbs = view.querySelectorAll('.home__head .verb');
     (verbs.length ? verbs : view.querySelectorAll('.home__head h1')).forEach(splitLetters);
     ghostName();
+    pauseIdle();
     setupReveal();
     const banner = view.querySelector('.banner h1');
     if (banner && !banner.dataset.text) decode(banner);

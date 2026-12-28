@@ -85,7 +85,7 @@
 
 /* ---------- Karuzela: animowana ramka i wejście treści ---------- */
 .spot { position: relative; }
-.spot::after, .actionbar::after {
+.spot::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -98,10 +98,8 @@
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   opacity: .8;
-  animation: spin 9s linear infinite;
+  animation: spin 9s steps(180) infinite;
 }
-.actionbar { position: relative; }
-.actionbar::after { opacity: .55; animation-duration: 12s; }
 @keyframes spin { to { --ang: 360deg; } }
 
 .motion-ok .spot__slide.is-active .spot__meta { animation: upIn .6s .05s var(--ease) both; }
@@ -157,7 +155,7 @@
   transform: skewX(-20deg);
   animation: shine 5.5s 1.4s ease-in-out infinite;
 }
-@keyframes shine { 0%, 62% { left: -60%; } 82%, 100% { left: 130%; } }
+@keyframes shine { 0%, 62% { transform: skewX(-20deg); } 82%, 100% { transform: translateX(475%) skewX(-20deg); } }
 .btn--accent:hover .ic-dl, .tile__dl:hover .ic-dl { animation: nudge .9s ease-in-out infinite; }
 @keyframes nudge { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(3px); } }
 .btn--ghost:hover .ic-arrow, .mini:hover > .ic { animation: poke .8s ease-in-out infinite; }
@@ -207,8 +205,7 @@
 @keyframes sideIn { from { opacity: 0; transform: translateX(-14px); } }
 
 /* ---------- Pojawianie się przy przewijaniu ---------- */
-.motion-ok .tiles > .tile, .motion-ok .feats > .feat, .motion-ok .minis > .mini,
-.motion-ok .detail__main > *, .motion-ok .detail__side > * { animation: none; }
+.motion-ok .tiles > .tile, .motion-ok .minis > .mini { animation: none; }
 .motion-ok .reveal {
   opacity: 0;
   transform: translateY(22px) scale(.985);
@@ -220,11 +217,7 @@
 .motion-ok .sec-title.reveal:not(.is-in)::after { transform: scaleX(0); }
 
 /* Ikony funkcji rysują się po pojawieniu */
-.motion-ok .feat.reveal .feat__ic .ic { stroke-dasharray: 90; stroke-dashoffset: 90; }
-.motion-ok .feat.reveal.is-in .feat__ic .ic { animation: drawIc 1.2s calc(var(--d, 0s) + .2s) cubic-bezier(.6, 0, .2, 1) forwards; }
 @keyframes drawIc { to { stroke-dashoffset: 0; } }
-.feat__ic { transition: transform .4s cubic-bezier(.3, 1.6, .5, 1), background-color .25s, color .25s; }
-.feat:hover .feat__ic { transform: rotate(-8deg) scale(1.1); color: var(--gold-light); }
 
 /* ---------- Okno pobierania ---------- */
 .motion-ok .modal[open] .modal__icon { animation: pop .7s .05s cubic-bezier(.2, 1.5, .4, 1) both; }
@@ -255,8 +248,6 @@
 .search:focus-within { box-shadow: 0 0 0 4px #e8bd6d1c, 0 8px 30px -8px #d4af3755; }
 .empty > .ic { animation: wobble 2.4s ease-in-out infinite; }
 @keyframes wobble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
-.facts > div:hover dd { color: var(--gold-light); }
-.facts dd { transition: color .25s; }
 .footer { position: relative; }
 .footer::before {
   content: "";
@@ -272,7 +263,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bg__aurora::before, .bg__aurora::after, .scroll-prog, .bits { display: none; }
-  .spot::after, .actionbar::after { animation: none; }
+  .spot::after { animation: none; }
 }
 @media (max-width: 840px) {
   .bg__aurora { opacity: .35; }
@@ -356,7 +347,6 @@
 .cur-ring.is-down { width: 26px; height: 26px; margin: -13px; }
 .has-cursor.cur-on, .has-cursor.cur-on * { cursor: none !important; }
 .has-cursor.cur-on input, .has-cursor.cur-on textarea { cursor: text !important; }
-.cursor-glow { display: none !important; }
 
 /* ---------- Kołowe przejście między stronami ---------- */
 ::view-transition-old(root) { animation: .7s cubic-bezier(.7, 0, .3, 1) both vtOld; }
@@ -414,6 +404,10 @@
   translate: calc(var(--px, 0) * -24px) 0;
   transition: translate .6s var(--ease);
 }
-.motion-ok .spot__slide.is-active .ghost, .motion-ok .banner .ghost { animation: ghostIn 1.4s .2s cubic-bezier(.2, .8, .2, 1) both; }
+.motion-ok .spot__slide.is-active .ghost { animation: ghostIn 1.4s .2s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes ghostIn { from { opacity: 0; transform: translateX(8%); letter-spacing: .02em; } }
 @media (max-width: 840px) { .ghost { display: none; } }
+
+/* ---------- Animacje poza ekranem i na ukrytych slajdach stoją ---------- */
+.is-off, .is-off *, .is-off::before, .is-off::after, .is-off *::before, .is-off *::after,
+.spot__slide:not(.is-active) *, .spot__slide:not(.is-active) *::before, .spot__slide:not(.is-active) *::after { animation-play-state: paused !important; }

@@ -92,7 +92,7 @@
     const U = {};
     ['r', 't', 'm', 'a1', 'a2', 'mi'].forEach((k) => { U[k] = gl.getUniformLocation(prog, k); });
 
-    const SCALE = 0.5;
+    let SCALE = 0.5, gap = 33; // ~30 kl./s wystarczy na tło
     let W = 0, H = 0;
     function resize() {
       W = Math.max(1, Math.round(window.innerWidth * SCALE));
@@ -124,9 +124,23 @@
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     if (reduce) { draw(t0); return; }
+    // Gdy komputer nie nadąża (poniżej ~40 kl./s przez 1,5 s po starcie), tło liczy się rzadziej
+    // i w niższej rozdzielczości, a klasa .lite zatrzymuje cyfry w effects.js.
+    let prev = 0, slow = 0, seen = 0;
+    function measure(now) {
+      const d = now - prev; prev = now;
+      if (root.classList.contains('lite') || now - t0 < 2500 || d > 250) return;
+      seen++; if (d > 25) slow++;
+      if (seen < 60) return;
+      if (slow > 40) { root.classList.add('lite'); SCALE = 0.3; gap = 80; resize(); }
+      seen = slow = 0;
+    }
+    document.addEventListener('visibilitychange', () => { seen = slow = 0; });
     (function loop(now) {
       requestAnimationFrame(loop);
-      if (document.hidden || now - last < 33) return; // ~30 kl./s wystarczy na tło
+      if (document.hidden) return;
+      measure(now);
+      if (now - last < gap) return;
       last = now;
       draw(now);
     })(t0);
@@ -262,8 +276,9 @@
 
   function frame(now) {
     if (!running) return;
+    if (!visible || !host) { running = false; return; } // wraca przez start(), gdy ikona znów jest na ekranie
     requestAnimationFrame(frame);
-    if (!visible || document.hidden || !host) return;
+    if (document.hidden) return;
     const t = now / 1000;
     settle = Math.min(1, settle + 0.006);
     const k = 0.018 + settle * 0.05;
@@ -314,7 +329,7 @@
   }
   function start() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
-  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 });
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && host && current) start(); }, { threshold: 0 });
   io.observe(canvas);
 
   let firstHome = true;

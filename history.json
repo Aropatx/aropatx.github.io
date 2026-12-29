@@ -1,0 +1,117 @@
+{
+  "apps": {
+    "xylos": [
+      {
+        "v": "2.10.0",
+        "date": "2026-12-29T00:47:10Z",
+        "notes": "Licznik FPS w grze.\r\n\r\n- W nakładce (Shift+Tab) jest nowy przełącznik „Licznik FPS”. Po włączeniu liczba klatek na sekundę zostaje w rogu ekranu także po powrocie do gry.\r\n- Działa z Mad Packiem 1.0.9. Zaktualizuj go w zakładce „Od twórcy”.\r\n\n**Instalacja:** pobierz `Xylos_2.10.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      },
+      {
+        "v": "2.7.0",
+        "date": "2026-12-28T17:39:50Z",
+        "notes": "Mad Pack prosto z Xylosa, dla znajomych z przyznanym dostępem.\n\nNowe\n- „Zainstaluj Mad Pack” w Bibliotece: Steam pobiera oryginał, a Xylos dokłada dodatek i tworzy osobną grę. Oryginał w Steamie zostaje bez zmian.\n- Dodatek aktualizuje się sam. Przed startem Xylos sprawdza wersję i nie uruchamia starszej, gdy jest nowa. Zapis gry zostaje.\n\nLepsze\n- Zaproszenia z Mad Packa wyglądają w czacie jak zwykłe wiadomości, a techniczne wpisy gry są ukryte.\n- Xylos nie nadpisuje statusu, który wysyła sam Mad Pack, np. informacji o hostowaniu świata.\n\n**Instalacja:** pobierz `Xylos_2.7.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      },
+      {
+        "v": "2.6.0",
+        "date": "2026-12-23T11:06:08Z",
+        "notes": "Xylos znowu widzi gry z Epica i dużo więcej launcherów, a profile i znajomi są zrobione od nowa.\n\nNowe\n- Gry z EA, Ubisoft Connect, Battle.net, Rockstar, Riot, Amazon Games i Roblox trafiają do biblioteki same.\n- „Przeszukaj folder”: wskaż folder z grami spoza launcherów, a Xylos znajdzie je i doda te, które zaznaczysz.\n- Nowo zainstalowana gra pojawia się w bibliotece sama, bez ręcznego odświeżania.\n- Profil z tłem z wybranej gry, nastrojem, grą wszech czasów, poziomem, odznakami, mapą aktywności i ulubionymi gatunkami.\n- Porównanie ze znajomym: poziom, godziny, osiągnięcia i odznaki obok siebie.\n- Ranking tygodnia, reakcje na aktywność i nowe osiągnięcia w aktywności znajomych.\n- „W co zagrać razem”: wybierz znajomych, zobacz wspólne gry, wylosuj jedną i wyślij zaproszenie na czacie.\n\nLepsze\n- Gry Xbox są wykrywane bez GOG Galaxy.\n- Znajomych możesz przypinać i szybko wyszukać, a aktywność filtrować.\n- Gry z nowych launcherów dostają okładki dobrane po nazwie.\n\nNaprawione\n- Brakujące gry z Epica: nowy launcher Epic Games trzyma dane w innym miejscu i Xylos już je czyta.\n- Statystyki znajomego nie znikają, gdy zmieni się tylko jego status.\n\n**Instalacja:** pobierz `Xylos_2.6.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      },
+      {
+        "v": "2.4.0",
+        "date": "2026-12-22T11:28:56Z",
+        "notes": "Gry na Półce są teraz prawdziwymi książkami.\n\n- Kliknij grzbiet, a książka wysunie się z regału, obróci okładką do ciebie i otworzy.\n- Kartki wyginają się przy przewracaniu. Przeciągnij brzeg strony myszą albo użyj strzałek lub kółka.\n- W środku: twoja historia z grą, osiągnięcia, opis, zrzuty ekranu i dziennik sesji, jeśli Xylos ma te dane.\n- Status i ocenę zmienisz na stronie, a notatki piszesz na końcu książki.\n- Im więcej godzin w grze, tym grubsza książka.\n- Ctrl+klik na grzbiecie od razu otwiera stronę gry.\n\nStyl Półka włączysz w Bibliotece przyciskiem „Style” obok sortowania.\n\n**Instalacja:** pobierz `Xylos_2.4.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      },
+      {
+        "v": "2.2.0",
+        "date": "2026-12-21T21:08:33Z",
+        "notes": "Nowy wygląd i pięć nowych funkcji.\n\n- Start: duża grafika ostatniej gry, obok reszta ostatnio granych. Okno przejmuje kolory z grafiki gry.\n- Ustawienia wyglądu: pięć teł, zwijany pasek boczny, własna kolejność sekcji na Starcie.\n- Łowca osiągnięć: najłatwiejsze brakujące osiągnięcia z wielu gier w jednym miejscu.\n- Planer: tydzień grania z przypomnieniami.\n- Do zrobienia: lista zadań na stronie każdej gry.\n- Aktualności: patche i ogłoszenia twoich gier ze Steam.\n- Własna okładka i tło gry: z pliku albo ze sklepu Steam.\n\n**Instalacja:** pobierz `Xylos_2.2.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      },
+      {
+        "v": "2.1.1",
+        "date": "2026-12-21T16:18:18Z",
+        "notes": "## Logowanie tylko przez Steam\n\nW Xylosie wybierz **Zaloguj przez Steam**, potwierdź logowanie w przeglądarce i wróć do aplikacji. Przy pierwszym logowaniu Xylos utworzy profil powiązany z Twoim SteamID.\n\n**Jeśli korzystasz z konta e-mail**, aktualizacja sama Cię nie wyloguje. Po wylogowaniu lub wygaśnięciu sesji nie zalogujesz się już w aplikacji przez e-mail i hasło. Profil Steam jest osobny. Lista znajomych ze starego profilu nie przeniesie się automatycznie.\n\nAktualizacja jest dostępna automatycznie. Przy pierwszej instalacji na Windows x64 pobierz plik `Xylos_2.1.1_x64-setup.exe`.\n"
+      }
+    ],
+    "downloader-studio": [
+      {
+        "v": "6.7.1",
+        "date": "2026-12-28T23:31:40Z",
+        "notes": "## Polski\r\n\r\n- **Małe okno**: przyciski kolejki nie nachodzą na tytuł, a długie komunikaty są widoczne w całości.\r\n- **Zrozumiałe błędy**: aplikacja mówi, czy film jest prywatny, usunięty, zablokowany w Twoim kraju lub czy brakuje miejsca na dysku albo internetu.\r\n- **Kolejka** pokazuje, na co naprawdę czeka każde pobranie.\r\n- **Odtwarzacz**: biblioteka zaznacza odtwarzany utwór i pozwala go wstrzymać. Losowa kolejność gra każdy utwór raz, a „Poprzedni” wraca do poprzedniej piosenki. Działają klawisze multimedialne, gdy okno jest aktywne.\r\n- **Usuwanie utworu** przenosi do Kosza także jego tekst `.lrc`.\r\n- Kliknij **Zaktualizuj** w aplikacji. Biblioteka, kolejka i ustawienia zostaną zachowane.\r\n\r\n## English\r\n\r\n- **Small window**: queue buttons no longer cover the title, and long messages are shown in full.\r\n- **Clear errors**: the app says when a video is private, removed or blocked in your country, or when disk space or the internet connection is missing.\r\n- **Queue**: every waiting download shows what it is really waiting for.\r\n- **Player**: the library marks the current song and lets you pause it there. Shuffle plays every song once, and Previous returns to the song before. Media keys work while the window is active.\r\n- **Deleting a song** also moves its `.lrc` lyrics to the Recycle Bin.\r\n- Select **Update** in the app. Your library, queue and settings carry over.\r\n"
+      },
+      {
+        "v": "6.7.0",
+        "date": "2026-12-27T23:34:05Z",
+        "notes": "## Polski\r\n\r\n- **Wyniki wyszukiwania**: wpisz tytuł i kliknij **Pokaż wyniki**, aby wybrać właściwy film z listy. Przycisk Pobierz działa jak dotąd.\r\n- **Odtwarzacz w aplikacji**: ikona słuchawek w bibliotece odtwarza muzykę bez otwierania innego programu. Jeśli obok utworu jest plik `.lrc`, tekst przesuwa się razem z piosenką.\r\n- **Ulubione**: oznacz plik gwiazdką i pokaż same ulubione.\r\n- **Zapisz dźwięk jako MP3**: nowa pozycja w menu „⋯” przy pobranych filmach.\r\n- **Kolejka**: wstrzymywanie, przesuwanie pobrania na początek, postęp na pasku zadań oraz wybór, co zrobić po zakończeniu: otworzyć folder, uśpić albo wyłączyć komputer. Przed uśpieniem i wyłączeniem masz 60 sekund na anulowanie.\r\n- **Statystyki i odznaki**: wykres ostatnich 14 dni i 10 odznak. Dane zostają na tym komputerze.\r\n- Kliknij **Zaktualizuj** w aplikacji. Biblioteka, kolejka i ustawienia zostaną zachowane.\r\n\r\n## English\r\n\r\n- **Search results**: type a title and select **Show results** to pick the right video from a list. The Download button works as before.\r\n- **Player in the app**: the headphones icon in the library plays music without opening another program. If there is an `.lrc` file next to the song, the lyrics follow the music.\r\n- **Favorites**: star a file and show only your favorites.\r\n- **Save the sound as MP3**: a new item in the \"⋯\" menu of downloaded videos.\r\n- **Queue**: pause it, move a download to the front, see progress on the taskbar and choose what happens at the end: open the folder, sleep or shut down. You have 60 seconds to cancel sleep or shutdown.\r\n- **Statistics and badges**: a chart of the last 14 days and 10 badges. The data stays on this computer.\r\n- Select **Update** in the app. Your library, queue and settings carry over.\r\n"
+      },
+      {
+        "v": "6.6.1",
+        "date": "2026-12-22T22:14:48Z",
+        "notes": "## Polski\r\n\r\n- **Mniejszy instalator**: 36 MB zamiast 55 MB. Po instalacji aplikacja zajmuje około 100 MB zamiast 186 MB. Aktualizacja sama usuwa niepotrzebne już pliki.\r\n- **Lżejsza praca w tle**: aplikacja schowana obok zegara oddaje nieużywaną pamięć systemowi.\r\n- **Mniej zbędnej pracy**: odświeżanie biblioteki po powrocie do okna i zapisywanie dziennika, zwłaszcza w angielskiej wersji językowej.\r\n- Menu ikony obok zegara ma teraz systemowy wygląd Windows.\r\n- Wszystkie funkcje zostają. Kliknij **Zaktualizuj** w aplikacji. Biblioteka, kolejka i ustawienia zostaną zachowane.\r\n\r\n## English\r\n\r\n- **Smaller installer**: 36 MB instead of 55 MB. The installed app takes about 100 MB instead of 186 MB. The update removes files that are no longer needed.\r\n- **Lighter in the background**: while hidden next to the clock, the app returns unused memory to Windows.\r\n- **Less unnecessary work** when the library refreshes after you return to the window and when the activity log is written, especially in English.\r\n- The menu of the icon next to the clock now has the standard Windows look.\r\n- All features stay. Select **Update** in the app. Your library, queue and settings carry over.\r\n"
+      },
+      {
+        "v": "6.6.0",
+        "date": "2026-12-22T11:04:01Z",
+        "notes": "## Polski\n\n- **8 nowych motywów**: Leśny, Nordycki, Śliwkowy, Mokka, Neonowy, Piaskowy, Błękitny i Różowy. Wybierasz je z miniaturek w **Ustawienia → Wygląd**.\n- **Kolor akcentu**: 9 kolorów do wyboru, kolor systemu Windows albo kolor z motywu. Działa z każdym motywem.\n- **Snake** ma trzy tryby (Klasyczny, Bez ścian, Przeszkody), trzy tempa i sześć wyglądów węża. Co piąty owoc pojawia się złoty owoc za 5 punktów, który szybko znika. Każdy tryb i tempo ma własny rekord, a dotychczasowy rekord zostaje w trybie klasycznym.\n- **Bez reklam w filmie**: nowa opcja wycina z wideo reklamy sponsorów i autopromocję oznaczone przez społeczność [SponsorBlock](https://sponsor.ajay.app). Domyślnie jest wyłączona.\n- **Biblioteka**: menu „⋯” kopiuje link, otwiera film na YouTube, pobiera go ponownie, usuwa wpis albo przenosi plik do Kosza. Pliki, których nie ma już na dysku, są oznaczone.\n- **Ponów nieudane** w kolejce uruchamia jeszcze raz wszystkie pobrania zakończone błędem.\n- Kliknij **Zaktualizuj** w aplikacji. Biblioteka, kolejka i ustawienia zostaną zachowane.\n\n## English\n\n- **8 new themes**: Forest, Nordic, Plum, Mocha, Neon, Sand, Sky and Pink. Pick them from previews in **Settings → Appearance**.\n- **Accent color**: 9 colors, your Windows color, or the theme's own. It works with every theme.\n- **Snake** has three modes (Classic, No walls, Obstacles), three speeds and six snake looks. After every fifth fruit a golden one appears, worth 5 points, and soon disappears. Each mode and speed keeps its own record. Your current record stays in classic mode.\n- **No ads in the video**: a new option cuts out sponsor ads and self-promotion marked by the [SponsorBlock](https://sponsor.ajay.app) community. It is off by default.\n- **Library**: the “⋯” menu copies the link, opens the video on YouTube, downloads it again, removes the entry or moves the file to the Recycle Bin. Files no longer on disk are marked.\n- **Retry failed** in the queue restarts every download that ended with an error.\n- Select **Update** in the app. Your library, queue and settings carry over.\n"
+      },
+      {
+        "v": "6.5.0",
+        "date": "2026-12-21T17:06:06Z",
+        "notes": "## Polski\n\n- W bibliotece wybierz **Audio** lub **Wideo** i od razu zobacz, ile plików pasuje.\n- Wpisz kilka słów w dowolnej kolejności. Na przykład `lodz mp3` znajdzie utwór „Łódź” w formacie MP3. Wyszukiwarka sprawdza tytuły i nazwy plików.\n- Sortuj według daty pobrania lub tytułu w obu kierunkach. **Ctrl+F** przenosi do wyszukiwarki, a **Esc** w polu wyszukiwania usuwa tekst i zachowuje filtr rodzaju pliku.\n- Kliknij **Zaktualizuj** w aplikacji. Biblioteka, kolejka i ustawienia zostaną zachowane.\n\n## English\n\n- Choose **Audio** or **Video** in the library and see the number of matching files.\n- Combine words in any order across titles, file names and formats. For example, `lodz mp3` finds “Łódź” in MP3 format.\n- Sort by download date or title in either direction. **Ctrl+F** focuses search. **Esc** in the search box clears the text and keeps the file type filter.\n- Select **Update** in the app. Your library, queue and settings carry over.\r\n"
+      },
+      {
+        "v": "6.4.1",
+        "date": "2026-12-14T16:37:55Z",
+        "notes": "## Polski\n\n- **Więcej tekstów piosenek:** gdy w bazie LRCLIB nie ma tekstu, aplikacja szuka dalej: w NetEase i Megalobiz (często z czasami do przewijania), a na końcu w napisach, które autor dodał do filmu. Nie trzeba zakładać żadnego konta.\n- **Lepsze dopasowanie:** jeśli LRCLIB ma tylko zwykły tekst, a inne źródło ma wersję z czasami, zapisywana jest ta z czasami. W dzienniku widać, skąd pochodzi tekst.\n- Aby zaktualizować aplikację, kliknij **Zaktualizuj**. Biblioteka pobrań, kolejka i ustawienia zostają.\n\n## English\n\n- **More song lyrics:** when LRCLIB has no lyrics, the app keeps looking: on NetEase and Megalobiz (often with time stamps), and finally in the subtitles the uploader added to the video. No account needed.\n- **Better matches:** if LRCLIB only has plain lyrics and another source has time-synced ones, the synced lyrics are saved. The activity log shows where the lyrics came from.\n- Select **Update** in the app. Your library, queue and settings carry over.\n"
+      }
+    ],
+    "replay": [
+      {
+        "v": "3.4.0",
+        "date": "2026-12-29T00:47:20Z",
+        "notes": "﻿[Pobierz Replay 3.4.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.4.0/Replay-Setup.exe)\r\n\r\n**Nowa strona Statystyki**\n- Liczba klipów, długich nagrań i zrzutów ekranu, miejsce na dysku i dni z rzędu.\n- Wykres ostatnich 14 dni i najczęściej nagrywane gry.\n- 10 odznak do zdobycia, na przykład za 50 klipów albo za zapisywanie przez 7 dni z rzędu.\n\nNa start liczą się pliki, które masz już w bibliotece. Statystyki zostają tylko na Twoim komputerze, a usunięcie klipów ich nie zmniejsza. Stronę otworzysz też skrótem Ctrl+4.\n\r\n"
+      },
+      {
+        "v": "3.2.0",
+        "date": "2026-12-27T13:50:06Z",
+        "notes": "﻿[Pobierz Replay 3.2.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.2.0/Replay-Setup.exe)\r\n\r\n**Lżejsze nagrywanie**\r\n- Silnik nagrywania zużywa podczas gry ok. 25% mniej procesora niż w 3.1.2. Obraz pulpitu nie jest już dwa razy na klatkę kopiowany w pamięci karty graficznej.\r\n- W pomiarze silnik nie zgubił żadnej klatki, także przy mocno obciążonej karcie.\r\n\r\n**Nowe funkcje**\r\n- Znaczniki w długich nagraniach: skrót zapisu klipu zaznacza też moment w nagraniu. W odtwarzaczu przyciski ⚑ przenoszą tuż przed zaznaczoną chwilę. Znaczniki zostają po zmianie nazwy i po przycięciu.\r\n- Zapis klatki, GIF i eksport działają z klipami HEVC także wtedy, gdy Windows nie ma dekodera HEVC.\r\n\r\n**Poprawki**\r\n- Po kliknięciu paska przewijania strzałki znów przewijają o 5 s.\r\n- Informacja o nagrywaniu w H.264 zamiast HEVC jest po polsku.\r\n- Gdy silnik nie odpowie przy starcie, Replay sam uruchamia go jeszcze raz.\r\n\r\n"
+      },
+      {
+        "v": "3.1.2",
+        "date": "2026-12-26T22:44:18Z",
+        "notes": "﻿[Pobierz Replay 3.1.2 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.1.2/Replay-Setup.exe)\r\n\r\nNaprawiono samoczynne zamykanie menu po kliknięciu prawym przyciskiem ikony Replay w zasobniku systemowym.\n\nInstalator nie jest podpisany cyfrowo. Windows może wyświetlić ostrzeżenie SmartScreen.\r\n\r\n"
+      },
+      {
+        "v": "3.1.1",
+        "date": "2026-12-23T15:19:33Z",
+        "notes": "﻿[Pobierz Replay 3.1.1 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.1.1/Replay-Setup.exe)\r\n\r\n## Replay 3.1.1 — grafiki klipów w bibliotece\n\n- Klipy nagrane w HEVC znów mają grafiki w bibliotece, także gdy w Windows nie ma dekodera HEVC.\n- Gdy Windows nie potrafi odtworzyć HEVC, Replay nagrywa nowe klipy w H.264, żeby dało się je obejrzeć, przyciąć i wyeksportować.\n\nInstalator nie jest podpisany cyfrowo, więc Windows może pokazać ostrzeżenie SmartScreen.\n\r\n"
+      },
+      {
+        "v": "3.0.0",
+        "date": "2026-12-22T13:44:34Z",
+        "notes": "﻿[Pobierz Replay 3.0.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.0.0/Replay-Setup.exe)\r\n\r\n## Replay 3.0 — mniejszy, prostszy, z nowymi funkcjami\n\n**Lżejsza aplikacja**\n- Instalator ma 37 MB zamiast 66 MB, a zainstalowany program ok. 109 MB zamiast 308 MB.\n- FFmpeg został usunięty. Przycinanie, eksport, GIF-y i nagrywanie wykonuje własny silnik Replay na karcie graficznej.\n- Aktualizacja usuwa niepotrzebne już pliki poprzedniej wersji. Klipy i ustawienia zostają.\n\n**Nowe funkcje**\n- Nagrywanie bez limitu długości (Ctrl+F9), z odzyskiwaniem po awarii lub zaniku prądu.\n- Szybki klip: ostatnie 15 s jednym skrótem (Ctrl+F8), długość do wyboru.\n- Eksport klipu: pion 9:16, kwadrat, wybrany rozmiar pliku, zwolnienie, przyspieszenie, bez dźwięku.\n- Łączenie kilku klipów w jeden film.\n- Zapis pojedynczej klatki jako PNG i przechodzenie o klatkę (`,` i `.`).\n- Zaznaczanie wielu klipów w bibliotece: usuwanie, ulubione, kopiowanie, przeciąganie do innych programów.\n- Krótkie komunikaty nad grą po zapisie, starcie i zatrzymaniu nagrania.\n\n**Prościej**\n- Jedna lista jakości nagrywania zamiast kilku osobnych opcji. Szczegóły są pod przyciskiem zaawansowanych ustawień.\n- Ustawienia w sześciu krótkich działach.\n\n**Poprawki**\n- Nagrywanie nie gubi klatek i startuje od razu także wtedy, gdy obraz na ekranie się nie zmienia.\n- Przycinanie trwa chwilę i nie pogarsza jakości.\n- Dźwięk w klipie trwa do samego końca, także po pauzie.\n- Podgląd klipu w odtwarzaczu zgadza się z dźwiękiem i zaznaczeniem, również w klipach ze starszych wersji.\n- Po schowaniu do zasobnika Replay oddaje grze pamięć RAM.\n\nInstalator nie jest podpisany cyfrowo, więc Windows może pokazać ostrzeżenie SmartScreen.\n\r\n"
+      },
+      {
+        "v": "2.9.0",
+        "date": "2026-12-21T16:43:15Z",
+        "notes": "[Pobierz Replay 2.9.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v2.9.0/Replay-Setup.exe)\r\n\r\n[Pobierz kompletne źródła FFmpeg i ffprobe 9.1-Replay.1](https://github.com/Aropatx/Replay/releases/download/v2.9.0/ffmpeg-9.1-Replay.1-win64-corresponding-source.tar.gz)\r\n\r\n## Replay 2.9.0 — łatwiejsze przeglądanie biblioteki\n\n- Wybierz „Nagrania” lub „Zrzuty ekranu” obok przycisku resetowania filtrów. Możesz połączyć ten wybór z grą, datą i ulubionymi.\n- Wciśnij Ctrl+F i wpisz kilka słów w dowolnej kolejności. Na przykład „mecz Valorant 21.12” odnajdzie klip z „mecz” w nazwie, przypisany do gry Valorant i utworzony 21 grudnia.\n- Dodano sortowanie nazw od Z do A. Replay zapamiętuje wybraną kolejność.\n- Zmiana strony korzysta z gotowej listy wyników i przewija widok do początku. Resetowanie filtrów odświeża listę tylko raz.\n- Filtr gry zachowuje wybór po zmianie wielkości liter w jej nazwie.\n\nInstalator dla Windows x64 nie ma podpisu cyfrowego. Sumy SHA-256 są dostępne w plikach wydania.\r\n\r\n"
+      }
+    ],
+    "autoclicker": [
+      {
+        "v": "2.2.1",
+        "date": "2026-12-29T00:25:19Z",
+        "notes": "- W ustawieniach (⚙) jest przycisk „Buy me a coffee”, którym możesz wesprzeć autora. Zastąpił przycisk „Co nowego”."
+      },
+      {
+        "v": "2.2.0",
+        "date": "2026-12-23T16:30:28Z",
+        "notes": "- Numer wersji widać od razu na górze ustawień (⚙), razem z przyciskami „Sprawdź” i „Co nowego”.\n- Podwójny klik do wyboru na głównym ekranie, osobno w każdym profilu.\n- Makra: przycisk „Powiel” (Ctrl+D) kopiuje zaznaczone kroki."
+      },
+      {
+        "v": "2.1.0",
+        "date": "2026-12-22T11:43:04Z",
+        "notes": "- Uruchamianie razem z Windows, od razu przy zegarze (włącz w ustawieniach ⚙).\n- Nowe wersje są wyszukiwane także w trakcie działania, co 6 godzin.\n- Instalator pozwala wybrać folder. Przy zmianie folderu ustawienia i makra przechodzą do nowego."
+      }
+    ]
+  }
+}

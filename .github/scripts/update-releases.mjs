@@ -59,3 +59,28 @@ if (failures && failures === apps.filter((a) => a.repo).length) {
 }
 
 writeFileSync(out, JSON.stringify({ apps: result }, null, 2) + '\n');
+
+// history.json: opisy ostatnich wydań dla listy „Wcześniejsze wersje”. Strona wczytuje go dopiero po otwarciu listy.
+const KEEP = 6;
+const historyFile = 'history.json';
+let old = {};
+if (existsSync(historyFile)) {
+  try { old = JSON.parse(readFileSync(historyFile, 'utf8')).apps || {}; } catch { old = {}; }
+}
+const history = {};
+for (const app of apps) {
+  if (!app.repo) continue;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${app.repo}/releases?per_page=30`, { headers });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    history[app.id] = (await res.json())
+      .filter((r) => !r.draft && !r.prerelease && typeof r.body === 'string' && r.body.trim())
+      .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)))
+      .slice(0, KEEP)
+      .map((r) => ({ v: cleanVersion(r.tag_name), date: r.published_at, notes: r.body.slice(0, 6000) }));
+  } catch (e) {
+    console.warn(`${app.id}: historia: ${e.message} — zostawiam poprzednią`);
+    if (old[app.id]) history[app.id] = old[app.id];
+  }
+}
+writeFileSync(historyFile, JSON.stringify({ apps: history }, null, 2) + '\n');

@@ -43,7 +43,7 @@ window.APPS = [
     colors: ['#8b5cf6', '#5b3fd0'],
     repo: 'Aropatx/xylos',
     asset: 'Xylos_{v}_x64-setup.exe',
-    fallbackVersion: '2.6.0',
+    fallbackVersion: '2.10.0',
     tagline: {
       pl: 'Gry z wielu launcherów i folderów w jednej bibliotece.',
       en: 'Games from multiple launchers and folders, in one library.',
@@ -60,6 +60,8 @@ window.APPS = [
       { icon: 'monitor', title: { pl: 'Tryb TV', en: 'TV mode' }, text: { pl: 'Pełny ekran, duże okładki i sterowanie padem (Ctrl+B lub Start).', en: 'Fullscreen, large covers and gamepad control (Ctrl+B or Start).' } },
       { icon: 'notes', title: { pl: 'Kolekcje i oceny', en: 'Collections and ratings' }, text: { pl: 'Kolekcje, oceny, notatki i statusy gier.', en: 'Collections, ratings, notes and game statuses.' } },
       { icon: 'folder', title: { pl: 'Gry jak książki', en: 'Games as books' }, text: { pl: 'W stylu Półka każda gra to książka. Im więcej godzin, tym grubsza.', en: 'In the Shelf style every game is a book. The more hours you play, the thicker it gets.' } },
+      { icon: 'cpu', title: { pl: 'Licznik FPS', en: 'FPS counter' }, text: { pl: 'Włączasz go w nakładce (Shift+Tab), a liczba klatek zostaje w rogu ekranu podczas gry.', en: 'Turn it on in the overlay (Shift+Tab) and the frame rate stays in the corner while you play.' } },
+      { icon: 'bell', title: { pl: 'Planer grania', en: 'Play planner' }, text: { pl: 'Zaplanuj tydzień, a Xylos przypomni o graniu.', en: 'Plan your week and Xylos reminds you when it is time to play.' } },
       { icon: 'refresh', title: { pl: 'Aktualizuje się sam', en: 'Updates itself' }, text: { pl: 'Po instalacji nowe wersje pobierają się same.', en: 'Once installed, new versions download on their own.' } },
     ],
     info: [
@@ -77,7 +79,7 @@ window.APPS = [
     colors: ['#6e6bf5', '#4a3fd0'],
     repo: 'Aropatx/DownloaderStudio-Installer',
     asset: 'DownloaderStudio-Setup.exe',
-    fallbackVersion: '6.7.0',
+    fallbackVersion: '6.7.1',
     tagline: {
       pl: 'Pobieranie wideo i muzyki z obsługą kolejki i playlist.',
       en: 'Video and music downloads with queue and playlist support.',
@@ -109,7 +111,7 @@ window.APPS = [
       { icon: 'playlist', title: { pl: 'Playlisty', en: 'Playlists' }, text: { pl: 'Wybór pojedynczych filmów z playlisty.', en: 'Select individual videos from a playlist.' } },
       { icon: 'search', title: { pl: 'Szukanie po tytule', en: 'Search by title' }, text: { pl: 'Wpisz tytuł i wybierz właściwy film z listy wyników.', en: 'Type a title and pick the right video from the results.' } },
       { icon: 'folder', title: { pl: 'Biblioteka plików', en: 'File library' }, text: { pl: 'Filtry, ulubione, sortowanie i szukanie po tytule lub nazwie pliku.', en: 'Filters, favorites, sorting, and search by title or file name.' } },
-      { icon: 'replay', title: { pl: 'Odtwarzacz z tekstem', en: 'Player with lyrics' }, text: { pl: 'Muzyka gra w aplikacji, a tekst z pliku .lrc przesuwa się razem z piosenką.', en: 'Music plays inside the app, and lyrics from an .lrc file scroll along with the song.' } },
+      { icon: 'replay', title: { pl: 'Odtwarzacz z tekstem', en: 'Player with lyrics' }, text: { pl: 'Muzyka gra w aplikacji, a tekst z pliku .lrc przesuwa się razem z piosenką. Losowa kolejność gra każdy utwór raz.', en: 'Music plays inside the app, and lyrics from an .lrc file scroll along with the song. Shuffle plays every song once.' } },
       { icon: 'star', title: { pl: 'Statystyki i odznaki', en: 'Stats and badges' }, text: { pl: 'Wykres ostatnich 14 dni i 10 odznak. Dane zostają na komputerze.', en: 'A chart of the last 14 days and 10 badges. The data stays on your PC.' } },
     ],
     info: [
@@ -126,7 +128,7 @@ window.APPS = [
     colors: ['#4aa3ff', '#8b5cf6'],
     repo: 'Aropatx/Replay',
     asset: 'Replay-Setup.exe',
-    fallbackVersion: '3.2.0',
+    fallbackVersion: '3.4.0',
     tagline: {
       pl: 'Nagrywanie ekranu z buforem powtórek i zapisem klipów.',
       en: 'Screen recording with a replay buffer and clip saving.',
@@ -150,6 +152,8 @@ window.APPS = [
       { icon: 'mic', title: { pl: 'Dźwięk i mikrofon', en: 'Audio and microphone' }, text: { pl: 'Dźwięk systemowy i mikrofon z wyborem urządzeń.', en: 'System audio and microphone with device selection.' } },
       { icon: 'scissors', title: { pl: 'Biblioteka nagrań', en: 'Recording library' }, text: { pl: 'Przycinanie klipów oraz filtry według gry, daty i ulubionych.', en: 'Trim clips and filter them by game, date and favorites.' } },
       { icon: 'film', title: { pl: 'Nagrywanie bez limitu', en: 'Recording with no limit' }, text: { pl: 'Ctrl+F9 nagrywa dowolnie długo. Skrót zapisu klipu zaznacza w nagraniu ważny moment.', en: 'Ctrl+F9 records for as long as you want. The save clip shortcut marks an important moment in the recording.' } },
+      { icon: 'tag', title: { pl: 'Szybki klip', en: 'Quick clip' }, text: { pl: 'Ctrl+F8 zapisuje ostatnie 15 sekund. Długość możesz zmienić.', en: 'Ctrl+F8 saves the last 15 seconds. You can change the length.' } },
+      { icon: 'star', title: { pl: 'Statystyki i odznaki', en: 'Stats and badges' }, text: { pl: 'Wykres ostatnich 14 dni, najczęściej nagrywane gry i 10 odznak. Dane zostają na komputerze.', en: 'A chart of the last 14 days, your most recorded games and 10 badges. The data stays on your PC.' } },
       { icon: 'phone', title: { pl: 'Eksport i łączenie', en: 'Export and joining' }, text: { pl: 'Pion 9:16, kwadrat, wybrany rozmiar pliku, zmiana tempa i kilka klipów w jednym filmie.', en: 'Vertical 9:16, square, a chosen file size, speed changes and several clips in one video.' } },
     ],
     info: [
@@ -168,7 +172,7 @@ window.APPS = [
     colors: ['#2f6fed', '#1b3fa8'],
     repo: 'Aropatx/autoclicker',
     asset: 'AutoClicker-Setup.exe',
-    fallbackVersion: '2.2.0',
+    fallbackVersion: '2.2.1',
     tagline: {
       pl: 'Automatyczne klikanie i nagrywanie makr pod jednym klawiszem.',
       en: 'Automatic clicking and macro recording at the press of a key.',

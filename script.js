@@ -67,6 +67,9 @@
       releaseNotes: 'Informacje o wydaniu',
       whatsNew: 'Co nowego w wersji {v}',
       notesMore: 'Pełne informacje o wydaniu',
+      older: 'Wcześniejsze wersje',
+      olderLoading: 'Wczytuję…',
+      olderError: 'Nie udało się wczytać wcześniejszych wersji. Zamknij i otwórz tę listę, żeby spróbować ponownie.',
       notFound: 'Nie znaleziono aplikacji.',
       notFoundHint: 'Ta aplikacja nie istnieje albo została przeniesiona.',
       disclaimer: 'SAT to niezależny projekt. Nie jest powiązany z firmami Google, Microsoft, Valve, Epic Games ani GOG i nie jest przez nie wspierany. Android i YouTube są znakami towarowymi Google LLC. Pozostałe znaki należą do ich właścicieli.',
@@ -147,6 +150,9 @@
       releaseNotes: 'Release notes',
       whatsNew: "What's new in {v}",
       notesMore: 'Full release notes',
+      older: 'Earlier versions',
+      olderLoading: 'Loading…',
+      olderError: 'Earlier versions could not be loaded. Close and reopen this list to try again.',
       notFound: 'App not found.',
       notFoundHint: "This app doesn't exist or has moved.",
       disclaimer: 'SAT is an independent project. It is not affiliated with or endorsed by Google, Microsoft, Valve, Epic Games or GOG. Android and YouTube are trademarks of Google LLC. Other trademarks belong to their respective owners.',
@@ -305,6 +311,8 @@
     if (i < 0) return text;
     return text.slice(0, marks[0].at) + text.slice(marks[i].end, i + 1 < marks.length ? marks[i + 1].at : undefined);
   }
+  // Linijki o instalacji z opisu wydania („pobierz plik poniżej”) nie mają sensu obok przycisku pobierania.
+  const INSTALL_LINE = /^(\[(Pobierz|Download) [^\]]*\]\([^)]*-Setup\.exe\)|\*\*(Instalacja|Installation):\*\*.*|[-*] (Kliknij \*\*Zaktualizuj|Select \*\*Update|Aby zaktualizować aplikację).*)$/i;
   function mdLite(src) {
     const lines = pickLang(src).replace(/\r/g, '').replace(/<!--[\s\S]*?-->/g, '').split('\n');
     let out = '', list = null, para = [];
@@ -316,6 +324,7 @@
       const line = raw.trim();
       let m;
       if (!line) { flushP(); flushL(); continue; }
+      if (INSTALL_LINE.test(line)) continue;
       n++;
       if ((m = line.match(/^#{1,6}\s+(.*)$/))) { flushP(); flushL(); out += `<h4>${mdInline(m[1].replace(/#+$/, ''))}</h4>`; continue; }
       if ((m = line.match(/^[-*+]\s+(.*)$/)) || (m = line.match(/^\d+[.)]\s+(.*)$/))) {
@@ -376,6 +385,26 @@
       if (app.repo) $$(`[data-download="${id}"]`).forEach((el) => decorateDownload(el, app));
     }
   }
+
+  // Wcześniejsze wersje: history.json wczytuje się dopiero po otwarciu listy.
+  let historyPromise = null;
+  const loadHistory = () => historyPromise || (historyPromise = fetch('/history.json', { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch((e) => { historyPromise = null; throw e; }));
+  document.addEventListener('toggle', async (e) => {
+    const box = e.target;
+    if (!box.matches || !box.matches('details[data-older]') || !box.open || box.dataset.ready) return;
+    const id = box.dataset.older, list = box.querySelector('.older__list');
+    list.innerHTML = `<p>${esc(t('olderLoading'))}</p>`;
+    try {
+      const all = (await loadHistory()).apps[id] || [];
+      const now = vnum(byId(id));
+      list.innerHTML = all.filter((r) => r.v !== now).map((r) => `<article><header><h3>${esc(r.v)}</h3><time datetime="${esc(r.date)}">${esc(fmtDate(r.date))}</time></header><div class="notes">${mdLite(r.notes)}</div></article>`).join('');
+      box.dataset.ready = '1';
+    } catch (err) {
+      list.innerHTML = `<p>${esc(t('olderError'))}</p>`;
+    }
+  }, true);
 
   // Wersja z tagu: "v2.5.2", "2.5.2", "Replay-v2.5.2" -> "2.5.2".
   const cleanVersion = (tag) => {
@@ -774,9 +803,10 @@
 
         <section class="whatsnew" data-whatsnew="${esc(app.id)}" hidden>
           <div class="whatsnew__head">${ic('sparkle')}<h2 class="card-title whatsnew__title"></h2></div>
-          <div class="whatsnew__body"></div>
+          <div class="whatsnew__body notes"></div>
           <a class="whatsnew__more" href="${esc(repoUrl(app))}/releases/latest" target="_blank" rel="noopener noreferrer">${esc(t('notesMore'))}${ic('external', 'ic--sm')}</a>
         </section>
+        ${app.repo ? `<details class="older" data-older="${esc(app.id)}"><summary>${ic('chevron', 'ic--sm')}${esc(t('older'))}</summary><div class="older__list"></div></details>` : ''}
 
         ${renderDistribution(app)}
 

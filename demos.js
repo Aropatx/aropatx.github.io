@@ -28,10 +28,12 @@
       live: 'Live', lib: 'Clips', hint: 'Catch the ones, dodge the zeros', save: 'Save last 10 s', shot: 'Screenshot', pause: 'Pause buffer', resume: 'Resume buffer',
       buf: 'In the buffer', off: 'Buffer paused', recent: 'Saved', empty: 'Play for a moment, then press F8. Your last seconds land here.', back: 'Back to the game',
       clip: 'Clip', still: 'Screenshot', start: 'Start the game', seek: 'Position in clip', game: 'Mini game. Move with the mouse, a finger or the arrow keys.', wait: 'Give the buffer a second to fill up.', saved: 'Clip saved', play: 'Play', stop: 'Pause',
+      stats: 'Stats', nClips: 'clips', nShots: 'screenshots', nSecs: 'recorded', badge: 'New badge', badges: ['First clip', 'First screenshot', '5 clips', '15 ones in a row'],
     } : {
       live: 'Na żywo', lib: 'Klipy', hint: 'Łap jedynki, omijaj zera', save: 'Zapisz ostatnie 10 s', shot: 'Zrzut ekranu', pause: 'Wstrzymaj bufor', resume: 'Wznów bufor',
       buf: 'W buforze', off: 'Bufor wstrzymany', recent: 'Zapisane', empty: 'Pograj chwilę i naciśnij F8. Tutaj trafią twoje ostatnie sekundy.', back: 'Wróć do gry',
       clip: 'Klip', still: 'Zrzut', start: 'Uruchom grę', seek: 'Pozycja w klipie', game: 'Minigra. Steruj myszą, palcem albo strzałkami.', wait: 'Daj buforowi sekundę, żeby się zapełnił.', saved: 'Klip zapisany', play: 'Odtwórz', stop: 'Zatrzymaj',
+      stats: 'Statystyki', nClips: 'klipy', nShots: 'zrzuty ekranu', nSecs: 'nagrane', badge: 'Nowa odznaka', badges: ['Pierwszy klip', 'Pierwszy zrzut', '5 klipów', '15 jedynek z rzędu'],
     };
     const W = 960, H = 440, FPS = 30, KEEP = 10 * FPS;
     host.innerHTML = `<div class="dm rp">
@@ -52,6 +54,7 @@
         <button type="button" class="is-main" data-a="save">${esc(T.save)} <kbd>F8</kbd></button>
         <button type="button" data-a="shot">${esc(T.shot)} <kbd>F10</kbd></button>
         <button type="button" data-a="pause"></button>
+        <button type="button" data-a="stats" aria-pressed="false">${esc(T.stats)}</button>
       </div>
       <div class="rp__clips" aria-label="${esc(T.recent)}"></div>
     </div>`;
@@ -84,7 +87,7 @@
         o.y += o.v;
         if (o.y > H - 62 && o.y < H - 22 && Math.abs(o.x - px) < 46) {
           pops.push({ x: o.x, y: H - 52, a: 1, k: o.k });
-          if (o.k) { score++; best = Math.max(best, score); } else { score = 0; hit = 14; }
+          if (o.k) { score++; best = Math.max(best, score); if (best === 15 && !had[3]) badges(); } else { score = 0; hit = 14; }
           return false;
         }
         return o.y < H + 40;
@@ -163,12 +166,28 @@
     function toast(m) { toastEl.textContent = m; toastEl.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('is-on'), 1700); }
     function flash() { const f = $('.rp__flash'); f.classList.remove('is-on'); void f.offsetWidth; f.classList.add('is-on'); }
     let n = 0;
+    // Statystyki liczą to, co zapisano w tym oknie. Znikają razem z nim.
+    const total = { clips: 0, shots: 0, frames: 0 };
+    let statsOn = false, earned = 0;
+    const won = () => [total.clips > 0, total.shots > 0, total.clips >= 5, best >= 15];
+    function badges() {
+      const now = won().filter(Boolean).length;
+      if (now > earned) { toast(`${T.badge}: ${T.badges[won().findIndex((x, i) => x && !had[i])]}`); had = won(); earned = now; if (statsOn) renderClips(); }
+    }
+    let had = [];
     function add(c) {
       c.id = ++n; c.at = 0;
+      if (c.still) total.shots++; else { total.clips++; total.frames += c.f.length; }
       clips = [c, ...clips].slice(0, 8);
       renderClips();
     }
     function renderClips() {
+      $('[data-a="stats"]').setAttribute('aria-pressed', String(statsOn));
+      if (statsOn) {
+        const w = won();
+        clipsEl.innerHTML = `<div class="rp__stats"><span><b>${total.clips}</b>${esc(T.nClips)}</span><span><b>${total.shots}</b>${esc(T.nShots)}</span><span><b>${secs(total.frames)}</b>${esc(T.nSecs)}</span><ul>${T.badges.map((b, i) => `<li class="${w[i] ? 'is-won' : ''}">${ic(w[i] ? 'check' : 'star')}${esc(b)}</li>`).join('')}</ul></div>`;
+        return;
+      }
       clipsEl.innerHTML = clips.length ? clips.map((c) => `<button type="button" data-clip="${c.id}" aria-label="${esc(c.still ? T.still : T.clip)} ${c.id}"><canvas width="288" height="132"></canvas><b>${esc(c.still ? T.still : T.clip)} ${c.id}</b>${c.still ? '' : `<em>${secs(c.f.length)}</em>`}</button>`).join('') : `<p>${esc(T.empty)}</p>`;
       clipsEl.querySelectorAll('canvas').forEach((el, i) => draw(el.getContext('2d'), clips[i].f[clips[i].f.length >> 1], 288, 132));
     }
@@ -177,8 +196,9 @@
       if (buf.length < FPS) { toast(T.wait); return; }
       add({ f: buf.slice() });
       flash(); toast(`${T.saved}: ${secs(buf.length)}`);
+      setTimeout(badges, 1500);
     }
-    function shot() { const s = view ? view.f[view.at] : snap(); add({ f: [s], still: true }); flash(); }
+    function shot() { const s = view ? view.f[view.at] : snap(); add({ f: [s], still: true }); flash(); setTimeout(badges, 500); }
     function close() { view = null; paint(); }
 
     host.addEventListener('click', onClick);
@@ -186,7 +206,7 @@
       const c = e.target.closest('[data-clip]');
       if (c) { view = clips.find((x) => x.id === Number(c.dataset.clip)); view.at = 0; playing = !reduce; range.max = view.f.length - 1; paint(); wake(); return; }
       const a = e.target.closest('[data-a]');
-      if (a) ({ save, shot, back: close, pause: () => { bufOn = !bufOn; if (bufOn) buf = []; }, toggle: () => { playing = !playing; } })[a.dataset.a]();
+      if (a) ({ save, shot, back: close, pause: () => { bufOn = !bufOn; if (bufOn) buf = []; }, toggle: () => { playing = !playing; }, stats: () => { statsOn = !statsOn; renderClips(); } })[a.dataset.a]();
       if (e.target.closest('.rp__start')) { running = true; e.target.closest('.rp__start').hidden = true; cv.focus({ preventScroll: true }); }
       ui();
     }
@@ -460,13 +480,23 @@
     const num = (v) => Math.round(v).toLocaleString('pl-PL');
     const byHours = () => [...GAMES].sort((a, b) => b.hours - a.hours);
 
-    let tab = 'start', shelf = true, opening = 0, store = 'Wszystkie', game = GAMES[6], since = 0, pick = null, spinning = null;
+    let tab = 'start', shelf = true, opening = 0, store = 'Wszystkie', game = GAMES[6], since = 0, pick = null, spinning = null, fpsOn = false;
     host.innerHTML = '<div class="dm xy" lang="pl"><div class="xy__nav"></div><div class="dm__main"></div></div>';
     const navEl = host.querySelector('.xy__nav'), main = host.querySelector('.dm__main');
     const clock = () => { const s = Math.floor((Date.now() - since) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
     const hero = (o) => `<section class="xy__hero"><div class="xy__art">${COVERS[o.i]}</div><div class="xy__info">
         <h4>${esc(o.name)}</h4><p>${since && game === o ? `W grze od <b data-clock>${clock()}</b>` : `${num(o.hours)} godz. w grze, ${o.store}`}</p>
-        <button type="button" class="is-main" data-play="${o.i}">${since && game === o ? 'Zakończ' : 'Graj'}</button></div></section>`;
+        <button type="button" class="is-main" data-play="${o.i}">${since && game === o ? 'Zakończ' : 'Graj'}</button>${since && game === o ? ` <button type="button" data-fps aria-pressed="${fpsOn}">Licznik FPS</button>` : ''}</div>${since && game === o && fpsOn ? '<output class="xy__fps">– FPS</output>' : ''}</section>`;
+    // Licznik pokazuje prawdziwą liczbę klatek tej strony w przeglądarce.
+    let fpsRaf = 0, fpsN = 0, fpsT = 0;
+    function fps(now) {
+      const el = main.querySelector('.xy__fps');
+      fpsRaf = el && host.isConnected ? requestAnimationFrame(fps) : 0;
+      if (!el) { fpsT = 0; return; }
+      if (!fpsT || now - fpsT > 2000) { fpsT = now; fpsN = 0; return; }
+      fpsN++;
+      if (now - fpsT >= 500) { el.textContent = `${Math.round(fpsN * 1000 / (now - fpsT))} FPS`; fpsT = now; fpsN = 0; }
+    }
     const heat = (() => {
       const r = rng(11); let s = '';
       for (let i = 0; i < 26 * 7; i++) { const wk = i % 7 > 4 ? 0.3 : 0; const v = r() + wk; s += `<i style="--v:${v < 0.45 ? 0 : v < 0.7 ? 0.35 : v < 0.95 ? 0.65 : 1}"></i>`; }
@@ -534,11 +564,12 @@
       else if (d.store) { store = d.store; draw(); main.querySelector(`[data-store="${store}"]`).focus({ preventScroll: true }); }
       else if (d.game) { if (game !== GAMES[d.game]) since = 0; game = GAMES[d.game]; tab = 'start'; draw(); main.querySelector('[data-play]').focus({ preventScroll: true }); }
       else if ('roll' in d) roll();
+      else if ('fps' in d) { fpsOn = !fpsOn; draw(); main.querySelector('[data-fps]').focus({ preventScroll: true }); if (fpsOn && !fpsRaf) { fpsT = 0; fpsRaf = requestAnimationFrame(fps); } }
       else if (d.play) { const o = GAMES[d.play]; since = since && game === o ? 0 : Date.now(); game = o; tab = 'start'; draw(); main.querySelector('[data-play]').focus({ preventScroll: true }); }
     });
     const timer = setInterval(() => { const c = main.querySelector('[data-clock]'); if (c) c.textContent = clock(); }, 500);
     draw();
-    return () => { clearInterval(timer); clearTimeout(opening); if (spinning) { spinning.onfinish = null; spinning.cancel(); } };
+    return () => { clearInterval(timer); clearTimeout(opening); cancelAnimationFrame(fpsRaf); if (spinning) { spinning.onfinish = null; spinning.cancel(); } };
   }
 
   /* =========================================================

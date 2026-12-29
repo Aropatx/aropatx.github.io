@@ -60,7 +60,7 @@ window.APPS = [
       { icon: 'monitor', title: { pl: 'Tryb TV', en: 'TV mode' }, text: { pl: 'Pełny ekran, duże okładki i sterowanie padem (Ctrl+B lub Start).', en: 'Fullscreen, large covers and gamepad control (Ctrl+B or Start).' } },
       { icon: 'notes', title: { pl: 'Kolekcje i oceny', en: 'Collections and ratings' }, text: { pl: 'Kolekcje, oceny, notatki i statusy gier.', en: 'Collections, ratings, notes and game statuses.' } },
       { icon: 'folder', title: { pl: 'Gry jak książki', en: 'Games as books' }, text: { pl: 'W stylu Półka każda gra to książka. Im więcej godzin, tym grubsza.', en: 'In the Shelf style every game is a book. The more hours you play, the thicker it gets.' } },
-      { icon: 'cpu', title: { pl: 'Licznik FPS', en: 'FPS counter' }, text: { pl: 'Włączasz go w nakładce (Shift+Tab), a liczba klatek zostaje w rogu ekranu podczas gry.', en: 'Turn it on in the overlay (Shift+Tab) and the frame rate stays in the corner while you play.' } },
+      { icon: 'palette', title: { pl: 'Profil po twojemu', en: 'Your own profile' }, text: { pl: 'Własne tło z efektami, ramki zdjęcia, style nazwy i kolejność sekcji.', en: 'Your own background with effects, photo frames, name styles and section order.' } },
       { icon: 'bell', title: { pl: 'Planer grania', en: 'Play planner' }, text: { pl: 'Zaplanuj tydzień, a Xylos przypomni o graniu.', en: 'Plan your week and Xylos reminds you when it is time to play.' } },
       { icon: 'refresh', title: { pl: 'Aktualizuje się sam', en: 'Updates itself' }, text: { pl: 'Po instalacji nowe wersje pobierają się same.', en: 'Once installed, new versions download on their own.' } },
     ],

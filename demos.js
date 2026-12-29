@@ -480,23 +480,13 @@
     const num = (v) => Math.round(v).toLocaleString('pl-PL');
     const byHours = () => [...GAMES].sort((a, b) => b.hours - a.hours);
 
-    let tab = 'start', shelf = true, opening = 0, store = 'Wszystkie', game = GAMES[6], since = 0, pick = null, spinning = null, fpsOn = false;
+    let tab = 'start', shelf = true, opening = 0, store = 'Wszystkie', game = GAMES[6], since = 0, pick = null, spinning = null;
     host.innerHTML = '<div class="dm xy" lang="pl"><div class="xy__nav"></div><div class="dm__main"></div></div>';
     const navEl = host.querySelector('.xy__nav'), main = host.querySelector('.dm__main');
     const clock = () => { const s = Math.floor((Date.now() - since) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
     const hero = (o) => `<section class="xy__hero"><div class="xy__art">${COVERS[o.i]}</div><div class="xy__info">
         <h4>${esc(o.name)}</h4><p>${since && game === o ? `W grze od <b data-clock>${clock()}</b>` : `${num(o.hours)} godz. w grze, ${o.store}`}</p>
-        <button type="button" class="is-main" data-play="${o.i}">${since && game === o ? 'Zakończ' : 'Graj'}</button>${since && game === o ? ` <button type="button" data-fps aria-pressed="${fpsOn}">Licznik FPS</button>` : ''}</div>${since && game === o && fpsOn ? '<output class="xy__fps">– FPS</output>' : ''}</section>`;
-    // Licznik pokazuje prawdziwą liczbę klatek tej strony w przeglądarce.
-    let fpsRaf = 0, fpsN = 0, fpsT = 0;
-    function fps(now) {
-      const el = main.querySelector('.xy__fps');
-      fpsRaf = el && host.isConnected ? requestAnimationFrame(fps) : 0;
-      if (!el) { fpsT = 0; return; }
-      if (!fpsT || now - fpsT > 2000) { fpsT = now; fpsN = 0; return; }
-      fpsN++;
-      if (now - fpsT >= 500) { el.textContent = `${Math.round(fpsN * 1000 / (now - fpsT))} FPS`; fpsT = now; fpsN = 0; }
-    }
+        <button type="button" class="is-main" data-play="${o.i}">${since && game === o ? 'Zakończ' : 'Graj'}</button></div></section>`;
     const heat = (() => {
       const r = rng(11); let s = '';
       for (let i = 0; i < 26 * 7; i++) { const wk = i % 7 > 4 ? 0.3 : 0; const v = r() + wk; s += `<i style="--v:${v < 0.45 ? 0 : v < 0.7 ? 0.35 : v < 0.95 ? 0.65 : 1}"></i>`; }
@@ -564,12 +554,11 @@
       else if (d.store) { store = d.store; draw(); main.querySelector(`[data-store="${store}"]`).focus({ preventScroll: true }); }
       else if (d.game) { if (game !== GAMES[d.game]) since = 0; game = GAMES[d.game]; tab = 'start'; draw(); main.querySelector('[data-play]').focus({ preventScroll: true }); }
       else if ('roll' in d) roll();
-      else if ('fps' in d) { fpsOn = !fpsOn; draw(); main.querySelector('[data-fps]').focus({ preventScroll: true }); if (fpsOn && !fpsRaf) { fpsT = 0; fpsRaf = requestAnimationFrame(fps); } }
       else if (d.play) { const o = GAMES[d.play]; since = since && game === o ? 0 : Date.now(); game = o; tab = 'start'; draw(); main.querySelector('[data-play]').focus({ preventScroll: true }); }
     });
     const timer = setInterval(() => { const c = main.querySelector('[data-clock]'); if (c) c.textContent = clock(); }, 500);
     draw();
-    return () => { clearInterval(timer); clearTimeout(opening); cancelAnimationFrame(fpsRaf); if (spinning) { spinning.onfinish = null; spinning.cancel(); } };
+    return () => { clearInterval(timer); clearTimeout(opening); if (spinning) { spinning.onfinish = null; spinning.cancel(); } };
   }
 
   /* =========================================================

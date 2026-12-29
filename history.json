@@ -7,29 +7,29 @@
         "notes": "Licznik FPS w grze.\r\n\r\n- W nakładce (Shift+Tab) jest nowy przełącznik „Licznik FPS”. Po włączeniu liczba klatek na sekundę zostaje w rogu ekranu także po powrocie do gry.\r\n- Działa z Mad Packiem 1.0.9. Zaktualizuj go w zakładce „Od twórcy”.\r\n\n**Instalacja:** pobierz `Xylos_2.10.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
       },
       {
+        "v": "2.9.1",
+        "date": "2026-12-29T00:35:48Z",
+        "notes": "Naprawiona nakładka w grze.\r\n\r\n- Shift+Tab w Mad Packu otwiera nakładkę nad grą i zamyka ją z powrotem. Wcześniej gra się minimalizowała.\r\n- Zaktualizuj też Mad Packa do wersji 1.0.8 w zakładce „Od twórcy”. Dopiero wtedy gra zostaje widoczna pod nakładką.\r\n\n**Instalacja:** pobierz `Xylos_2.9.1_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      },
+      {
+        "v": "2.9.0",
+        "date": "2026-12-29T00:16:21Z",
+        "notes": "Nakładka w grze i więcej opcji profilu.\n\nNakładka\n- Shift+Tab w Mad Packu otwiera Xylosa nad grą: znajomi, czat, notatki o grze i czas sesji. Ten sam skrót albo Esc wraca do gry.\n- Wyłącznik nakładki jest w zakładce „Od twórcy”.\n\nProfil\n- Własny obraz tła, jego położenie i przyciemnienie oraz efekty: śnieg, iskry, gwiazdy, zorza i stary monitor.\n- Ramki i kształty zdjęcia, style i czcionki nazwy, drugi kolor.\n- Tytuł z odznaki, wybór odznak, nicki z Discorda, Twitcha i YouTube oraz własna sekcja z tekstem.\n- Kolejność i widoczność sekcji profilu.\n\n**Instalacja:** pobierz `Xylos_2.9.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      },
+      {
+        "v": "2.8.1",
+        "date": "2026-12-28T21:16:27Z",
+        "notes": "Nowe\n- Przycisk „Sprawdź aktualizacje” przy Mad Packu w zakładce „Od twórcy”. Gdy jest nowsza wersja, od razu pojawia się „Aktualizuj”.\n\n**Instalacja:** pobierz `Xylos_2.8.1_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      },
+      {
+        "v": "2.8.0",
+        "date": "2026-12-28T21:08:39Z",
+        "notes": "Gry od twórcy Xylosa mają teraz własną zakładkę.\n\nNowe\n- Zakładka „Od twórcy” pod Biblioteką: opis gry, wersja, postęp instalacji i jeden przycisk do instalacji, aktualizacji albo gry. Pierwszy jest tu Mad Pack.\n- Zakładkę widzą osoby z przyznanym dostępem i te, które mają już zainstalowaną grę.\n\nZmiany\n- Mad Pack nie miesza się już ze zwykłą Biblioteką. Nadal jest w wyszukiwarce, ulubionych, kolekcjach i statystykach, a zapis i czas gry zostają.\n\nPoprawki\n- Menu gry otwierane prawym przyciskiem mieści się w całości w niskim oknie.\n\n**Instalacja:** pobierz `Xylos_2.8.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      },
+      {
         "v": "2.7.0",
         "date": "2026-12-28T17:39:50Z",
         "notes": "Mad Pack prosto z Xylosa, dla znajomych z przyznanym dostępem.\n\nNowe\n- „Zainstaluj Mad Pack” w Bibliotece: Steam pobiera oryginał, a Xylos dokłada dodatek i tworzy osobną grę. Oryginał w Steamie zostaje bez zmian.\n- Dodatek aktualizuje się sam. Przed startem Xylos sprawdza wersję i nie uruchamia starszej, gdy jest nowa. Zapis gry zostaje.\n\nLepsze\n- Zaproszenia z Mad Packa wyglądają w czacie jak zwykłe wiadomości, a techniczne wpisy gry są ukryte.\n- Xylos nie nadpisuje statusu, który wysyła sam Mad Pack, np. informacji o hostowaniu świata.\n\n**Instalacja:** pobierz `Xylos_2.7.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
-      },
-      {
-        "v": "2.6.0",
-        "date": "2026-12-23T11:06:08Z",
-        "notes": "Xylos znowu widzi gry z Epica i dużo więcej launcherów, a profile i znajomi są zrobione od nowa.\n\nNowe\n- Gry z EA, Ubisoft Connect, Battle.net, Rockstar, Riot, Amazon Games i Roblox trafiają do biblioteki same.\n- „Przeszukaj folder”: wskaż folder z grami spoza launcherów, a Xylos znajdzie je i doda te, które zaznaczysz.\n- Nowo zainstalowana gra pojawia się w bibliotece sama, bez ręcznego odświeżania.\n- Profil z tłem z wybranej gry, nastrojem, grą wszech czasów, poziomem, odznakami, mapą aktywności i ulubionymi gatunkami.\n- Porównanie ze znajomym: poziom, godziny, osiągnięcia i odznaki obok siebie.\n- Ranking tygodnia, reakcje na aktywność i nowe osiągnięcia w aktywności znajomych.\n- „W co zagrać razem”: wybierz znajomych, zobacz wspólne gry, wylosuj jedną i wyślij zaproszenie na czacie.\n\nLepsze\n- Gry Xbox są wykrywane bez GOG Galaxy.\n- Znajomych możesz przypinać i szybko wyszukać, a aktywność filtrować.\n- Gry z nowych launcherów dostają okładki dobrane po nazwie.\n\nNaprawione\n- Brakujące gry z Epica: nowy launcher Epic Games trzyma dane w innym miejscu i Xylos już je czyta.\n- Statystyki znajomego nie znikają, gdy zmieni się tylko jego status.\n\n**Instalacja:** pobierz `Xylos_2.6.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
-      },
-      {
-        "v": "2.4.0",
-        "date": "2026-12-22T11:28:56Z",
-        "notes": "Gry na Półce są teraz prawdziwymi książkami.\n\n- Kliknij grzbiet, a książka wysunie się z regału, obróci okładką do ciebie i otworzy.\n- Kartki wyginają się przy przewracaniu. Przeciągnij brzeg strony myszą albo użyj strzałek lub kółka.\n- W środku: twoja historia z grą, osiągnięcia, opis, zrzuty ekranu i dziennik sesji, jeśli Xylos ma te dane.\n- Status i ocenę zmienisz na stronie, a notatki piszesz na końcu książki.\n- Im więcej godzin w grze, tym grubsza książka.\n- Ctrl+klik na grzbiecie od razu otwiera stronę gry.\n\nStyl Półka włączysz w Bibliotece przyciskiem „Style” obok sortowania.\n\n**Instalacja:** pobierz `Xylos_2.4.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
-      },
-      {
-        "v": "2.2.0",
-        "date": "2026-12-21T21:08:33Z",
-        "notes": "Nowy wygląd i pięć nowych funkcji.\n\n- Start: duża grafika ostatniej gry, obok reszta ostatnio granych. Okno przejmuje kolory z grafiki gry.\n- Ustawienia wyglądu: pięć teł, zwijany pasek boczny, własna kolejność sekcji na Starcie.\n- Łowca osiągnięć: najłatwiejsze brakujące osiągnięcia z wielu gier w jednym miejscu.\n- Planer: tydzień grania z przypomnieniami.\n- Do zrobienia: lista zadań na stronie każdej gry.\n- Aktualności: patche i ogłoszenia twoich gier ze Steam.\n- Własna okładka i tło gry: z pliku albo ze sklepu Steam.\n\n**Instalacja:** pobierz `Xylos_2.2.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
-      },
-      {
-        "v": "2.1.1",
-        "date": "2026-12-21T16:18:18Z",
-        "notes": "## Logowanie tylko przez Steam\n\nW Xylosie wybierz **Zaloguj przez Steam**, potwierdź logowanie w przeglądarce i wróć do aplikacji. Przy pierwszym logowaniu Xylos utworzy profil powiązany z Twoim SteamID.\n\n**Jeśli korzystasz z konta e-mail**, aktualizacja sama Cię nie wyloguje. Po wylogowaniu lub wygaśnięciu sesji nie zalogujesz się już w aplikacji przez e-mail i hasło. Profil Steam jest osobny. Lista znajomych ze starego profilu nie przeniesie się automatycznie.\n\nAktualizacja jest dostępna automatycznie. Przy pierwszej instalacji na Windows x64 pobierz plik `Xylos_2.1.1_x64-setup.exe`.\n"
       }
     ],
     "downloader-studio": [
@@ -71,6 +71,11 @@
         "notes": "﻿[Pobierz Replay 3.4.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.4.0/Replay-Setup.exe)\r\n\r\n**Nowa strona Statystyki**\n- Liczba klipów, długich nagrań i zrzutów ekranu, miejsce na dysku i dni z rzędu.\n- Wykres ostatnich 14 dni i najczęściej nagrywane gry.\n- 10 odznak do zdobycia, na przykład za 50 klipów albo za zapisywanie przez 7 dni z rzędu.\n\nNa start liczą się pliki, które masz już w bibliotece. Statystyki zostają tylko na Twoim komputerze, a usunięcie klipów ich nie zmniejsza. Stronę otworzysz też skrótem Ctrl+4.\n\r\n"
       },
       {
+        "v": "3.3.0",
+        "date": "2026-12-29T00:33:58Z",
+        "notes": "﻿[Pobierz Replay 3.3.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.3.0/Replay-Setup.exe)\r\n\r\n**Nowy motyw Mica**\n- W Ustawieniach, w części o aplikacji, jest nowy motyw „Mica”: neutralne szarości i tło Windows 11 zabarwione tapetą.\n- Razem z nim zmienia się układ: zaokrąglony panel treści, zwarte menu z Ustawieniami na dole i biały główny przycisk.\n- Pozostałe motywy wyglądają jak dotąd.\n\n**Menu zasobnika**\n- Menu ikony przy zegarze jest ciemne, a przy jasnych motywach jasne. Ma ikony i skróty klawiszowe.\n- Na górze widać stan bufora, a z menu otworzysz też Ustawienia.\n\nEfekt Mica wymaga Windows 11 22H2 lub nowszego. Na starszym systemie motyw działa na jednolitym tle.\n\r\n"
+      },
+      {
         "v": "3.2.0",
         "date": "2026-12-27T13:50:06Z",
         "notes": "﻿[Pobierz Replay 3.2.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.2.0/Replay-Setup.exe)\r\n\r\n**Lżejsze nagrywanie**\r\n- Silnik nagrywania zużywa podczas gry ok. 25% mniej procesora niż w 3.1.2. Obraz pulpitu nie jest już dwa razy na klatkę kopiowany w pamięci karty graficznej.\r\n- W pomiarze silnik nie zgubił żadnej klatki, także przy mocno obciążonej karcie.\r\n\r\n**Nowe funkcje**\r\n- Znaczniki w długich nagraniach: skrót zapisu klipu zaznacza też moment w nagraniu. W odtwarzaczu przyciski ⚑ przenoszą tuż przed zaznaczoną chwilę. Znaczniki zostają po zmianie nazwy i po przycięciu.\r\n- Zapis klatki, GIF i eksport działają z klipami HEVC także wtedy, gdy Windows nie ma dekodera HEVC.\r\n\r\n**Poprawki**\r\n- Po kliknięciu paska przewijania strzałki znów przewijają o 5 s.\r\n- Informacja o nagrywaniu w H.264 zamiast HEVC jest po polsku.\r\n- Gdy silnik nie odpowie przy starcie, Replay sam uruchamia go jeszcze raz.\r\n\r\n"
@@ -86,14 +91,9 @@
         "notes": "﻿[Pobierz Replay 3.1.1 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.1.1/Replay-Setup.exe)\r\n\r\n## Replay 3.1.1 — grafiki klipów w bibliotece\n\n- Klipy nagrane w HEVC znów mają grafiki w bibliotece, także gdy w Windows nie ma dekodera HEVC.\n- Gdy Windows nie potrafi odtworzyć HEVC, Replay nagrywa nowe klipy w H.264, żeby dało się je obejrzeć, przyciąć i wyeksportować.\n\nInstalator nie jest podpisany cyfrowo, więc Windows może pokazać ostrzeżenie SmartScreen.\n\r\n"
       },
       {
-        "v": "3.0.0",
-        "date": "2026-12-22T13:44:34Z",
-        "notes": "﻿[Pobierz Replay 3.0.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.0.0/Replay-Setup.exe)\r\n\r\n## Replay 3.0 — mniejszy, prostszy, z nowymi funkcjami\n\n**Lżejsza aplikacja**\n- Instalator ma 37 MB zamiast 66 MB, a zainstalowany program ok. 109 MB zamiast 308 MB.\n- FFmpeg został usunięty. Przycinanie, eksport, GIF-y i nagrywanie wykonuje własny silnik Replay na karcie graficznej.\n- Aktualizacja usuwa niepotrzebne już pliki poprzedniej wersji. Klipy i ustawienia zostają.\n\n**Nowe funkcje**\n- Nagrywanie bez limitu długości (Ctrl+F9), z odzyskiwaniem po awarii lub zaniku prądu.\n- Szybki klip: ostatnie 15 s jednym skrótem (Ctrl+F8), długość do wyboru.\n- Eksport klipu: pion 9:16, kwadrat, wybrany rozmiar pliku, zwolnienie, przyspieszenie, bez dźwięku.\n- Łączenie kilku klipów w jeden film.\n- Zapis pojedynczej klatki jako PNG i przechodzenie o klatkę (`,` i `.`).\n- Zaznaczanie wielu klipów w bibliotece: usuwanie, ulubione, kopiowanie, przeciąganie do innych programów.\n- Krótkie komunikaty nad grą po zapisie, starcie i zatrzymaniu nagrania.\n\n**Prościej**\n- Jedna lista jakości nagrywania zamiast kilku osobnych opcji. Szczegóły są pod przyciskiem zaawansowanych ustawień.\n- Ustawienia w sześciu krótkich działach.\n\n**Poprawki**\n- Nagrywanie nie gubi klatek i startuje od razu także wtedy, gdy obraz na ekranie się nie zmienia.\n- Przycinanie trwa chwilę i nie pogarsza jakości.\n- Dźwięk w klipie trwa do samego końca, także po pauzie.\n- Podgląd klipu w odtwarzaczu zgadza się z dźwiękiem i zaznaczeniem, również w klipach ze starszych wersji.\n- Po schowaniu do zasobnika Replay oddaje grze pamięć RAM.\n\nInstalator nie jest podpisany cyfrowo, więc Windows może pokazać ostrzeżenie SmartScreen.\n\r\n"
-      },
-      {
-        "v": "2.9.0",
-        "date": "2026-12-21T16:43:15Z",
-        "notes": "[Pobierz Replay 2.9.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v2.9.0/Replay-Setup.exe)\r\n\r\n[Pobierz kompletne źródła FFmpeg i ffprobe 9.1-Replay.1](https://github.com/Aropatx/Replay/releases/download/v2.9.0/ffmpeg-9.1-Replay.1-win64-corresponding-source.tar.gz)\r\n\r\n## Replay 2.9.0 — łatwiejsze przeglądanie biblioteki\n\n- Wybierz „Nagrania” lub „Zrzuty ekranu” obok przycisku resetowania filtrów. Możesz połączyć ten wybór z grą, datą i ulubionymi.\n- Wciśnij Ctrl+F i wpisz kilka słów w dowolnej kolejności. Na przykład „mecz Valorant 21.12” odnajdzie klip z „mecz” w nazwie, przypisany do gry Valorant i utworzony 21 grudnia.\n- Dodano sortowanie nazw od Z do A. Replay zapamiętuje wybraną kolejność.\n- Zmiana strony korzysta z gotowej listy wyników i przewija widok do początku. Resetowanie filtrów odświeża listę tylko raz.\n- Filtr gry zachowuje wybór po zmianie wielkości liter w jej nazwie.\n\nInstalator dla Windows x64 nie ma podpisu cyfrowego. Sumy SHA-256 są dostępne w plikach wydania.\r\n\r\n"
+        "v": "3.1.0",
+        "date": "2026-12-23T13:16:38Z",
+        "notes": "﻿[Pobierz Replay 3.1.0 dla Windows](https://github.com/Aropatx/Replay/releases/download/v3.1.0/Replay-Setup.exe)\r\n\r\n## Replay 3.1 — lżejszy w tle\r\n\r\n**Mniejsze zużycie w tle**\r\n- Gdy obraz na ekranie się nie zmienia, silnik zużywa ok. 3 razy mniej procesora i ok. 60 MB mniej pamięci. Koder karty graficznej pracuje wtedy na ok. 1% zamiast 10%.\r\n- Wstrzymany Replay w zasobniku budzi procesor kilka razy rzadziej.\r\n- Po zamknięciu odtwarzacza Replay oddaje pamięć zajętą przez film.\r\n\r\n**Nowe funkcje**\r\n- „Nagrywaj tylko w grach” w Ustawieniach: bufor sam włącza się po starcie gry i wstrzymuje po jej zamknięciu.\r\n- Po zakończeniu gry Replay podaje, ile klipów zapisano. Kliknięcie powiadomienia otwiera je w bibliotece.\r\n- Szczegóły bufora pokazują, ile procesora i pamięci zużywa teraz Replay.\r\n\r\n**Poprawki**\r\n- Przycięty klip zaczyna się dokładnie w wybranym miejscu, także w nieruchomym fragmencie.\r\n- Zapis klatki działa również przy samym końcu klipu.\r\n- Replay uruchamiany z Windows nie zabiera klawiatury innym programom.\r\n- Znika zbędny plik (ok. 67 MB), który mógł zostać po aktualizacji z wersji 2.9.\r\n\r\nInstalator nie jest podpisany cyfrowo, więc Windows może pokazać ostrzeżenie SmartScreen.\r\n\r\n"
       }
     ],
     "autoclicker": [
@@ -111,6 +111,11 @@
         "v": "2.1.0",
         "date": "2026-12-22T11:43:04Z",
         "notes": "- Uruchamianie razem z Windows, od razu przy zegarze (włącz w ustawieniach ⚙).\n- Nowe wersje są wyszukiwane także w trakcie działania, co 6 godzin.\n- Instalator pozwala wybrać folder. Przy zmianie folderu ustawienia i makra przechodzą do nowego."
+      },
+      {
+        "v": "2.0.0",
+        "date": "2026-12-22T10:55:06Z",
+        "notes": "Pierwsze publiczne wydanie: prosty ekran, makra z nagrywaniem, profile, praca przy zegarze i automatyczne aktualizacje."
       }
     ]
   }

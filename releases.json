@@ -1,12 +1,12 @@
 {
   "apps": {
     "xylos": {
-      "v": "2.10.0",
-      "date": "2026-12-29T00:47:10Z",
-      "size": 4268590,
-      "file": "Xylos_2.10.0_x64-setup.exe",
-      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.10.0",
-      "notes": "Licznik FPS w grze.\r\n\r\n- W nakładce (Shift+Tab) jest nowy przełącznik „Licznik FPS”. Po włączeniu liczba klatek na sekundę zostaje w rogu ekranu także po powrocie do gry.\r\n- Działa z Mad Packiem 1.0.9. Zaktualizuj go w zakładce „Od twórcy”.\r\n\n**Instalacja:** pobierz `Xylos_2.10.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      "v": "2.12.0",
+      "date": "2026-12-29T17:19:38Z",
+      "size": 4413165,
+      "file": "Xylos_2.12.0_x64-setup.exe",
+      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.12.0",
+      "notes": "„Od twórcy” to teraz Biblioteka Xylos, w nowym wyglądzie.\r\n\r\n- Nowa nazwa zakładki i nowa ikona w menu.\r\n- Większe karty gier: duży kadr z gry, wyraźny tytuł i przycisk „Graj” na pierwszym planie. Wersja, aktualizacje i usuwanie są obok, mniej rzucają się w oczy.\r\n- Zainstalowane gry, zapisy i ustawienia zostają bez zmian.\n\n**Instalacja:** pobierz `Xylos_2.12.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
     },
     "downloader-studio": {
       "v": "6.7.1",

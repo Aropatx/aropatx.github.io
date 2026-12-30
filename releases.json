@@ -1,12 +1,12 @@
 {
   "apps": {
     "xylos": {
-      "v": "2.12.0",
-      "date": "2026-12-29T17:19:38Z",
-      "size": 4413165,
-      "file": "Xylos_2.12.0_x64-setup.exe",
-      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.12.0",
-      "notes": "„Od twórcy” to teraz Biblioteka Xylos, w nowym wyglądzie.\r\n\r\n- Nowa nazwa zakładki i nowa ikona w menu.\r\n- Większe karty gier: duży kadr z gry, wyraźny tytuł i przycisk „Graj” na pierwszym planie. Wersja, aktualizacje i usuwanie są obok, mniej rzucają się w oczy.\r\n- Zainstalowane gry, zapisy i ustawienia zostają bez zmian.\n\n**Instalacja:** pobierz `Xylos_2.12.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      "v": "2.12.1",
+      "date": "2026-12-30T01:34:12Z",
+      "size": 4422057,
+      "file": "Xylos_2.12.1_x64-setup.exe",
+      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.12.1",
+      "notes": "Roblox liczy się dopiero wtedy, gdy naprawdę grasz.\n\n- Sam włączony Roblox (strona główna albo działanie w tle) nie pokazuje się już jako gra i nie nabija czasu.\n- Gdy wejdziesz do gry w Robloxie, Ty i znajomi widzicie jej nazwę, np. „Roblox: Build For Animals”.\n- Wallpaper Engine zniknął z biblioteki i z „Teraz grasz”.\n\n**Instalacja:** pobierz `Xylos_2.12.1_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
     },
     "downloader-studio": {
       "v": "6.7.1",

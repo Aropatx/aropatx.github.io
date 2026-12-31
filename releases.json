@@ -1,12 +1,12 @@
 {
   "apps": {
     "xylos": {
-      "v": "2.15.0",
-      "date": "2026-12-31T02:14:47Z",
-      "size": 7334205,
-      "file": "Xylos_2.15.0_x64-setup.exe",
-      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.15.0",
-      "notes": "**Minecraft: odkrywanie paczek i modów, nowy wygląd**\n\n- **Odkrywaj.** Gotowe paczki, mody, tekstury i shadery z Modrinth, ze zdjęciami, kategoriami, wersjami gry i opisami.\n- **Paczka jednym kliknięciem.** Xylos pobiera całą paczkę, pokazuje postęp i od razu dodaje moda do gry ze znajomymi.\n- **Aktualizacja wszystkiego naraz.** To, czego nowa wersja nie pasuje do paczki, zostaje bez zmian.\n- **Wyłączanie modów bez usuwania.** Włączenie moda włącza też to, czego on potrzebuje.\n- **Paczki z pliku i do pliku.** Format .mrpack, ten sam, którego używa Modrinth. Zapisany plik nie zawiera światów ani listy serwerów.\n- **Xylos Connect na NeoForge.** Mod działa teraz też w paczkach NeoForge od 1.21.1 do 1.21.11. Zapraszanie przez nakładkę (Shift+Tab) działa tak samo jak na Fabric.\n- **Nowy wygląd zakładki Minecraft.** Jak ekran wyboru świata w grze, z żywą makietą 3D każdego świata.\n\nGotowe paczki instalują się na razie tylko z Fabric. Paczki na Forge, NeoForge i Quilt nie są jeszcze obsługiwane.\n\n**Instalacja:** pobierz `Xylos_2.15.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      "v": "2.16.0",
+      "date": "2026-12-31T16:51:21Z",
+      "size": 7252393,
+      "file": "Xylos_2.16.0_x64-setup.exe",
+      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.16.0",
+      "notes": "Minecraft: światy znajdziesz teraz w paczkach. Xylos pokazuje lokalne profile Modrinth, CurseForge i Minecraft Launchera. Dodano wyszukiwanie, filtry, liczniki światów i oznaczenie wspólnych zapisów."
     },
     "downloader-studio": {
       "v": "6.7.1",

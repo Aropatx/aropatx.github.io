@@ -2,6 +2,11 @@
   "apps": {
     "xylos": [
       {
+        "v": "2.16.0",
+        "date": "2026-12-31T16:51:21Z",
+        "notes": "Minecraft: światy znajdziesz teraz w paczkach. Xylos pokazuje lokalne profile Modrinth, CurseForge i Minecraft Launchera. Dodano wyszukiwanie, filtry, liczniki światów i oznaczenie wspólnych zapisów."
+      },
+      {
         "v": "2.15.0",
         "date": "2026-12-31T02:14:47Z",
         "notes": "**Minecraft: odkrywanie paczek i modów, nowy wygląd**\n\n- **Odkrywaj.** Gotowe paczki, mody, tekstury i shadery z Modrinth, ze zdjęciami, kategoriami, wersjami gry i opisami.\n- **Paczka jednym kliknięciem.** Xylos pobiera całą paczkę, pokazuje postęp i od razu dodaje moda do gry ze znajomymi.\n- **Aktualizacja wszystkiego naraz.** To, czego nowa wersja nie pasuje do paczki, zostaje bez zmian.\n- **Wyłączanie modów bez usuwania.** Włączenie moda włącza też to, czego on potrzebuje.\n- **Paczki z pliku i do pliku.** Format .mrpack, ten sam, którego używa Modrinth. Zapisany plik nie zawiera światów ani listy serwerów.\n- **Xylos Connect na NeoForge.** Mod działa teraz też w paczkach NeoForge od 1.21.1 do 1.21.11. Zapraszanie przez nakładkę (Shift+Tab) działa tak samo jak na Fabric.\n- **Nowy wygląd zakładki Minecraft.** Jak ekran wyboru świata w grze, z żywą makietą 3D każdego świata.\n\nGotowe paczki instalują się na razie tylko z Fabric. Paczki na Forge, NeoForge i Quilt nie są jeszcze obsługiwane.\n\n**Instalacja:** pobierz `Xylos_2.15.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
@@ -25,11 +30,6 @@
         "v": "2.12.0",
         "date": "2026-12-29T17:19:38Z",
         "notes": "„Od twórcy” to teraz Biblioteka Xylos, w nowym wyglądzie.\r\n\r\n- Nowa nazwa zakładki i nowa ikona w menu.\r\n- Większe karty gier: duży kadr z gry, wyraźny tytuł i przycisk „Graj” na pierwszym planie. Wersja, aktualizacje i usuwanie są obok, mniej rzucają się w oczy.\r\n- Zainstalowane gry, zapisy i ustawienia zostają bez zmian.\n\n**Instalacja:** pobierz `Xylos_2.12.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
-      },
-      {
-        "v": "2.11.0",
-        "date": "2026-12-29T15:00:48Z",
-        "notes": "Jedenastka: piłka nożna w zakładce „Od twórcy”.\r\n\r\n- Nowa gra do pobrania dla każdego. Zainstalujesz ją jednym kliknięciem, a Xylos sam pilnuje aktualizacji.\r\n- Grasz z komputerem, w pucharze albo ze znajomymi z Xylosa. Zaproszenie przychodzi w grze i na czacie.\r\n- Nakładka (Shift+Tab) z czatem działa też w Jedenastce.\n\n**Instalacja:** pobierz `Xylos_2.11.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
       }
     ],
     "downloader-studio": [

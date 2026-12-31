@@ -1,12 +1,12 @@
 {
   "apps": {
     "xylos": {
-      "v": "2.13.0",
-      "date": "2026-12-30T13:35:05Z",
-      "size": 5433122,
-      "file": "Xylos_2.13.0_x64-setup.exe",
-      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.13.0",
-      "notes": "Biblioteka Xylos i zwykła Biblioteka są zaprojektowane od nowa: gry zajmują całe okno, a przejścia między nimi są płynne.\n\n- Biblioteka Xylos to teraz scena na całe okno. Jedenastka i Mad Pack stoją na skośnych płytach, które rozsuwają się po kliknięciu. Pod sceną są zrzuty z gry, a przy tytule godziny i liczba sesji.\n- W Bibliotece na górze czekają gry, w które ostatnio grałeś: przycisk Graj, czas gry, ostatnie 14 dni i znajomi, którzy właśnie w to grają.\n- Kolekcje, zainstalowane i ulubione są w zakładkach nad okładkami. Platformę wybierasz teraz w Filtrach.\n- Okładki pochylają się za kursorem, a tło okna przejmuje kolory gry.\n- Nowy panel „Wygląd biblioteki”: okładki pionowe albo poziome, rozmiar, podpisy, zawartość sceny i ilość ruchu.\n- Strona gry ma większe tło, okładkę, przycisk zmiany grafik i strzałki do sąsiednich gier.\n- Uruchamianie gry pokazuje zapowiedź na cały ekran. Gra startuje od razu, a zapowiedź zamkniesz kliknięciem albo klawiszem.\n- Duże biblioteki działają lżej, bo Xylos rysuje tylko okładki blisko ekranu. Gdy grasz, sam ogranicza efekty.\n\n**Instalacja:** pobierz `Xylos_2.13.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      "v": "2.15.0",
+      "date": "2026-12-31T02:14:47Z",
+      "size": 7334205,
+      "file": "Xylos_2.15.0_x64-setup.exe",
+      "url": "https://github.com/Aropatx/xylos/releases/tag/v2.15.0",
+      "notes": "**Minecraft: odkrywanie paczek i modów, nowy wygląd**\n\n- **Odkrywaj.** Gotowe paczki, mody, tekstury i shadery z Modrinth, ze zdjęciami, kategoriami, wersjami gry i opisami.\n- **Paczka jednym kliknięciem.** Xylos pobiera całą paczkę, pokazuje postęp i od razu dodaje moda do gry ze znajomymi.\n- **Aktualizacja wszystkiego naraz.** To, czego nowa wersja nie pasuje do paczki, zostaje bez zmian.\n- **Wyłączanie modów bez usuwania.** Włączenie moda włącza też to, czego on potrzebuje.\n- **Paczki z pliku i do pliku.** Format .mrpack, ten sam, którego używa Modrinth. Zapisany plik nie zawiera światów ani listy serwerów.\n- **Xylos Connect na NeoForge.** Mod działa teraz też w paczkach NeoForge od 1.21.1 do 1.21.11. Zapraszanie przez nakładkę (Shift+Tab) działa tak samo jak na Fabric.\n- **Nowy wygląd zakładki Minecraft.** Jak ekran wyboru świata w grze, z żywą makietą 3D każdego świata.\n\nGotowe paczki instalują się na razie tylko z Fabric. Paczki na Forge, NeoForge i Quilt nie są jeszcze obsługiwane.\n\n**Instalacja:** pobierz `Xylos_2.15.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
     },
     "downloader-studio": {
       "v": "6.7.1",

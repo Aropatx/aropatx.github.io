@@ -2,6 +2,16 @@
   "apps": {
     "xylos": [
       {
+        "v": "2.15.0",
+        "date": "2026-12-31T02:14:47Z",
+        "notes": "**Minecraft: odkrywanie paczek i modów, nowy wygląd**\n\n- **Odkrywaj.** Gotowe paczki, mody, tekstury i shadery z Modrinth, ze zdjęciami, kategoriami, wersjami gry i opisami.\n- **Paczka jednym kliknięciem.** Xylos pobiera całą paczkę, pokazuje postęp i od razu dodaje moda do gry ze znajomymi.\n- **Aktualizacja wszystkiego naraz.** To, czego nowa wersja nie pasuje do paczki, zostaje bez zmian.\n- **Wyłączanie modów bez usuwania.** Włączenie moda włącza też to, czego on potrzebuje.\n- **Paczki z pliku i do pliku.** Format .mrpack, ten sam, którego używa Modrinth. Zapisany plik nie zawiera światów ani listy serwerów.\n- **Xylos Connect na NeoForge.** Mod działa teraz też w paczkach NeoForge od 1.21.1 do 1.21.11. Zapraszanie przez nakładkę (Shift+Tab) działa tak samo jak na Fabric.\n- **Nowy wygląd zakładki Minecraft.** Jak ekran wyboru świata w grze, z żywą makietą 3D każdego świata.\n\nGotowe paczki instalują się na razie tylko z Fabric. Paczki na Forge, NeoForge i Quilt nie są jeszcze obsługiwane.\n\n**Instalacja:** pobierz `Xylos_2.15.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      },
+      {
+        "v": "2.14.0",
+        "date": "2026-12-31T01:47:32Z",
+        "notes": "Minecraft ma w Xylosie własną zakładkę: Twoje światy, paczki z modami i zapraszanie znajomych prosto z gry.\r\n\r\n- Półka ze światami pokazuje wszystkie światy z komputera. Po otwarciu świata zobaczysz jego makietę 3D, a w „Szczegółach technicznych” rudy i zawartość plików.\r\n- Nowa paczka: wybierasz nazwę i wersję gry, a potem dodajesz mody z Modrinth. Wymagane dodatki pobierają się same. Paczka uruchamia się przez oficjalny Minecraft Launcher.\r\n- Xylos Connect: jednym przyciskiem dodasz moda do wybranej paczki z Xylosa, Modrinth App, CurseForge albo oficjalnego launchera. Działa z Fabric i Minecraftem od 1.20.1 do 1.21.11.\r\n- Nakładka Xylosa w Minecrafcie: Shift+Tab otwiera znajomych, a stamtąd zaprosisz ich do swojego świata albo dołączysz do nich. Gra musi działać w oknie albo w oknie bez ramki, a Xylos musi być włączony.\n\n**Instalacja:** pobierz `Xylos_2.14.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
+      },
+      {
         "v": "2.13.0",
         "date": "2026-12-30T13:35:05Z",
         "notes": "Biblioteka Xylos i zwykła Biblioteka są zaprojektowane od nowa: gry zajmują całe okno, a przejścia między nimi są płynne.\n\n- Biblioteka Xylos to teraz scena na całe okno. Jedenastka i Mad Pack stoją na skośnych płytach, które rozsuwają się po kliknięciu. Pod sceną są zrzuty z gry, a przy tytule godziny i liczba sesji.\n- W Bibliotece na górze czekają gry, w które ostatnio grałeś: przycisk Graj, czas gry, ostatnie 14 dni i znajomi, którzy właśnie w to grają.\n- Kolekcje, zainstalowane i ulubione są w zakładkach nad okładkami. Platformę wybierasz teraz w Filtrach.\n- Okładki pochylają się za kursorem, a tło okna przejmuje kolory gry.\n- Nowy panel „Wygląd biblioteki”: okładki pionowe albo poziome, rozmiar, podpisy, zawartość sceny i ilość ruchu.\n- Strona gry ma większe tło, okładkę, przycisk zmiany grafik i strzałki do sąsiednich gier.\n- Uruchamianie gry pokazuje zapowiedź na cały ekran. Gra startuje od razu, a zapowiedź zamkniesz kliknięciem albo klawiszem.\n- Duże biblioteki działają lżej, bo Xylos rysuje tylko okładki blisko ekranu. Gdy grasz, sam ogranicza efekty.\n\n**Instalacja:** pobierz `Xylos_2.13.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
@@ -20,16 +30,6 @@
         "v": "2.11.0",
         "date": "2026-12-29T15:00:48Z",
         "notes": "Jedenastka: piłka nożna w zakładce „Od twórcy”.\r\n\r\n- Nowa gra do pobrania dla każdego. Zainstalujesz ją jednym kliknięciem, a Xylos sam pilnuje aktualizacji.\r\n- Grasz z komputerem, w pucharze albo ze znajomymi z Xylosa. Zaproszenie przychodzi w grze i na czacie.\r\n- Nakładka (Shift+Tab) z czatem działa też w Jedenastce.\n\n**Instalacja:** pobierz `Xylos_2.11.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
-      },
-      {
-        "v": "2.10.0",
-        "date": "2026-12-29T00:47:10Z",
-        "notes": "Licznik FPS w grze.\r\n\r\n- W nakładce (Shift+Tab) jest nowy przełącznik „Licznik FPS”. Po włączeniu liczba klatek na sekundę zostaje w rogu ekranu także po powrocie do gry.\r\n- Działa z Mad Packiem 1.0.9. Zaktualizuj go w zakładce „Od twórcy”.\r\n\n**Instalacja:** pobierz `Xylos_2.10.0_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
-      },
-      {
-        "v": "2.9.1",
-        "date": "2026-12-29T00:35:48Z",
-        "notes": "Naprawiona nakładka w grze.\r\n\r\n- Shift+Tab w Mad Packu otwiera nakładkę nad grą i zamyka ją z powrotem. Wcześniej gra się minimalizowała.\r\n- Zaktualizuj też Mad Packa do wersji 1.0.8 w zakładce „Od twórcy”. Dopiero wtedy gra zostaje widoczna pod nakładką.\r\n\n**Instalacja:** pobierz `Xylos_2.9.1_x64-setup.exe` poniżej. Jeśli masz już Xylosa, zaktualizuje się sam.\n"
       }
     ],
     "downloader-studio": [
